@@ -1,5 +1,5 @@
 # Clash Meta · FN 实测可用节点
-# 2026-11-21 20:56:12 北京时间
+# 2026-11-21 21:32:48 北京时间
 # 共 50 条，全部经内核实测可连通，按延迟升序编号
 
 mixed-port: 7890
@@ -24,412 +24,480 @@ dns:
     - "119.29.29.29"
 
 proxies:
-  - name: "01. 🇺🇸US-172.111.38.72-0193 [9ms]"
-    type: "ss"
-    server: "172.111.38.72"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "02. 🇺🇸US-185.230.230.18-0122 [9ms]"
-    type: "ss"
-    server: "185.230.230.18"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "03. 🇺🇸US-45.86.51.18-0117 [9ms]"
-    type: "ss"
-    server: "45.86.51.18"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "04. 🇺🇸_美国 (35) [9ms]"
-    type: "ss"
-    server: "172.111.38.72"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "05. 🇺🇸_美国 (31) [9ms]"
-    type: "ss"
-    server: "45.86.51.18"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "06. US 🇺🇸 | @Raydikalx | E6288C [9ms]"
-    type: "vmess"
-    server: "67.220.95.3"
-    port: 18000
-    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-  - name: "07. 🇺🇸_美国 (30) [10ms]"
-    type: "ss"
-    server: "185.230.230.18"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "08. US 🇺🇸 | @Raydikalx | B00608 [10ms]"
-    type: "vmess"
-    server: "67.220.95.3"
-    port: 18000
-    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
-    alterId: 0
-    cipher: "aes-128-gcm"
-    udp: true
-  - name: "09. US 🇺🇸 | @Raydikalx | F4B84A [10ms]"
-    type: "vmess"
-    server: "67.220.95.3"
-    port: 18000
-    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
-    alterId: 0
-    cipher: "none"
-    udp: true
-  - name: "10. US 🇺🇸 | @Raydikalx | D43BAC [11ms]"
-    type: "vmess"
-    server: "67.220.95.3"
-    port: 18000
-    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
-    alterId: 0
-    cipher: "aes-128-gcm"
-    udp: true
-  - name: "11. US 🇺🇸 | @Raydikalx | 943FAE [11ms]"
-    type: "vmess"
-    server: "38.107.226.5"
-    port: 1270
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    tls: true
-    servername: "xmfhlpy.com"
-  - name: "12. 🇺🇸_美国 (43) [12ms]"
-    type: "ss"
-    server: "135.148.42.13"
-    port: 8388
-    cipher: "aes-256-gcm"
-    password: "itzvpn@321"
-    udp: true
-  - name: "13. 🇺🇸_美国 (53) [12ms]"
-    type: "ss"
-    server: "15.204.247.244"
-    port: 443
-    cipher: "aes-256-gcm"
-    password: "pKEW8JPByTVTLtM"
-    udp: true
-  - name: "14. 🇺🇸_美国 (124) [13ms]"
-    type: "vmess"
-    server: "67.220.95.3"
-    port: 18000
-    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-  - name: "15. US 🇺🇸 | @Raydikalx | D57224 [13ms]"
-    type: "vmess"
-    server: "172.111.38.246"
-    port: 1270
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    tls: true
-    servername: "xmfhlpy.com"
-  - name: "16. 🇺🇸US-37.19.198.160-0185 [14ms]"
-    type: "ss"
-    server: "37.19.198.160"
-    port: 443
-    cipher: "aes-128-gcm"
-    password: "shadowsocks"
-    udp: true
-  - name: "17. 🇺🇸US-37.19.198.236-0199 [14ms]"
-    type: "ss"
-    server: "37.19.198.236"
-    port: 443
-    cipher: "aes-128-gcm"
-    password: "shadowsocks"
-    udp: true
-  - name: "18. 🇺🇸_美国 (19) [14ms]"
-    type: "ss"
-    server: "37.19.198.236"
-    port: 443
-    cipher: "aes-128-gcm"
-    password: "shadowsocks"
-    udp: true
-  - name: "19. 🇺🇸_美国 (21) [14ms]"
-    type: "ss"
-    server: "37.19.198.244"
-    port: 443
-    cipher: "aes-128-gcm"
-    password: "shadowsocks"
-    udp: true
-  - name: "20. 🇺🇸_美国 (54) [14ms]"
-    type: "ss"
-    server: "15.204.246.107"
-    port: 8888
-    cipher: "aes-256-gcm"
-    password: "Y6R9pAtvxxzmGC"
-    udp: true
-  - name: "21. 🇺🇸US-37.19.198.243-0177 [15ms]"
-    type: "ss"
-    server: "37.19.198.243"
-    port: 443
-    cipher: "aes-128-gcm"
-    password: "shadowsocks"
-    udp: true
-  - name: "22. 🇺🇸US-37.19.198.244-0182 [15ms]"
-    type: "ss"
-    server: "37.19.198.244"
-    port: 443
-    cipher: "aes-128-gcm"
-    password: "shadowsocks"
-    udp: true
-  - name: "23. 🇺🇸_美国 (16) [15ms]"
-    type: "ss"
-    server: "37.19.198.243"
-    port: 443
-    cipher: "aes-128-gcm"
-    password: "shadowsocks"
-    udp: true
-  - name: "24. 🇺🇸_美国 (51) [15ms]"
-    type: "ss"
-    server: "40.160.86.43"
-    port: 8388
-    cipher: "aes-256-gcm"
-    password: "itzvpn@321"
-    udp: true
-  - name: "25. 🆔ar14n24b 🔒 VL-TCP- ❔ XX 8ms [16ms]"
-    type: "vless"
-    server: "159.89.87.21"
-    port: 28190
-    uuid: "14c80e0e-f7ce-4991-94fc-99a1db4a9b1e"
-    udp: true
-    tls: true
-    servername: "aws.amazon.com"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno"
-    flow: "xtls-rprx-vision"
-  - name: "26. 🇩🇪_德国 (61) [16ms]"
-    type: "vless"
-    server: "169.40.42.231"
-    port: 443
-    uuid: "d65cc14c-f53f-4fe2-b262-97856601319c"
-    udp: true
-    tls: true
-    servername: "yahoo.com"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg"
-      short-id: "c39cc7310a"
-    flow: "xtls-rprx-vision"
-  - name: "27. 🆔capoit 🔒 VL-TCP- ❔ XX 7ms [16ms]"
-    type: "vless"
-    server: "169.40.42.89"
-    port: 443
-    uuid: "d65cc14c-f53f-4fe2-b262-97856601319c"
-    udp: true
-    tls: true
-    servername: "yahoo.com"
-    client-fingerprint: "ios"
-    reality-opts:
-      public-key: "e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg"
-      short-id: "c39cc7310a"
-    flow: "xtls-rprx-vision"
-  - name: "28. 🇺🇸US-149.40.57.133-0261 [17ms]"
-    type: "ss"
-    server: "149.40.57.133"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "29. 🇩🇪_德国 (62) [17ms]"
-    type: "vless"
-    server: "169.40.42.90"
-    port: 443
-    uuid: "d65cc14c-f53f-4fe2-b262-97856601319c"
-    udp: true
-    tls: true
-    servername: "yahoo.com"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg"
-      short-id: "c39cc7310a"
-    flow: "xtls-rprx-vision"
-  - name: "30. 🇺🇸US-149.40.57.138-0187 [18ms]"
-    type: "ss"
-    server: "149.40.57.138"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "31. 🇺🇸_美国 (17) [18ms]"
-    type: "ss"
-    server: "200.102.179.179"
-    port: 8388
-    cipher: "aes-256-gcm"
-    password: "itzvpn@321"
-    udp: true
-  - name: "32. 🇺🇸_美国 (179) [18ms]"
-    type: "vless"
-    server: "45.138.100.248"
-    port: 14430
-    uuid: "ae908ff5-f749-402c-af25-e6e9aef4d6bb"
-    udp: true
-    network: "ws"
-    ws-opts:
-      path: "/vless"
-  - name: "33. 🇺🇸_美国 (10) [19ms]"
-    type: "ss"
-    server: "198.98.53.130"
-    port: 443
-    cipher: "chacha20-ietf-poly1305"
-    password: "eDfN7SODQceIOmIAbtJJtK"
-    udp: true
-  - name: "34. 🇺🇸US-149.40.57.134-0155 [19ms]"
-    type: "ss"
-    server: "149.40.57.134"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "35. 🇺🇸_美国 (25) [19ms]"
-    type: "ss"
-    server: "149.40.57.133"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "36. 🇺🇸_美国 (20) [19ms]"
-    type: "ss"
-    server: "149.40.57.138"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "37. 🇺🇸US-198.98.53.130-0277 [20ms]"
-    type: "ss"
-    server: "198.98.53.130"
-    port: 443
-    cipher: "chacha20-ietf-poly1305"
-    password: "eDfN7SODQceIOmIAbtJJtK"
-    udp: true
-  - name: "38. 🇺🇸_美国 (15) [20ms]"
-    type: "ss"
-    server: "37.19.198.160"
-    port: 443
-    cipher: "aes-128-gcm"
-    password: "shadowsocks"
-    udp: true
-  - name: "39. 🆔ar14n24b 🔒 VL-TCP- ❔ XX 7ms [21ms]"
-    type: "vless"
-    server: "169.40.42.163"
-    port: 443
-    uuid: "d65cc14c-f53f-4fe2-b262-97856601319c"
-    udp: true
-    tls: true
-    servername: "yahoo.com"
-    client-fingerprint: "chrome"
-    alpn: ["h2", "http/1.1"]
-    reality-opts:
-      public-key: "e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg"
-      short-id: "c39cc7310a"
-    flow: "xtls-rprx-vision"
-  - name: "40. 🇺🇸_美国 (23) [22ms]"
-    type: "ss"
-    server: "149.40.57.134"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "41. 🇺🇸_美国 (50) [22ms]"
-    type: "ss"
-    server: "15.204.247.206"
-    port: 4444
-    cipher: "aes-256-gcm"
-    password: "pKEW8JPByTVTLtM"
-    udp: true
-  - name: "42. 🆔ar14n24b 🔒 VL-TCP- ❔ XX 8ms 2 [22ms]"
-    type: "vless"
-    server: "185.95.231.156"
-    port: 443
-    uuid: "1f8cf47a-b66a-4916-979f-26edfcf44eea"
-    udp: true
-    tls: true
-    servername: "www.apple.com"
-    client-fingerprint: "random"
-    reality-opts:
-      public-key: "8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To"
-      short-id: "a3a578ab"
-    flow: "xtls-rprx-vision"
-  - name: "43. 🇺🇸US-15.204.247.206-0224 [24ms]"
-    type: "ss"
-    server: "15.204.247.206"
-    port: 4444
-    cipher: "aes-256-gcm"
-    password: "pKEW8JPByTVTLtM"
-    udp: true
-  - name: "44. 🇺🇸_美国 (113) [25ms]"
-    type: "vmess"
-    server: "67.220.85.46"
-    port: 18000
-    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-  - name: "45. 🇺🇸_美国 (18) [26ms]"
-    type: "ss"
-    server: "67.220.73.247"
-    port: 443
-    cipher: "chacha20-ietf-poly1305"
-    password: "DGjtV63aPW3E"
-    udp: true
-  - name: "46. 🇺🇸US-216.106.178.169-0175 [26ms]"
-    type: "ss"
-    server: "216.106.178.169"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "47. 🇺🇸US-38.128.66.32-0152 [26ms]"
+  - name: "01. 🇺🇸US-38.128.66.32-0152 [5ms]"
     type: "ss"
     server: "38.128.66.32"
     port: 19999
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
-  - name: "48. 🇺🇸_美国 (12) [26ms]"
-    type: "ss"
-    server: "38.128.66.32"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "49. 🇺🇸_美国 (14) [26ms]"
+    skip-cert-verify: true
+  - name: "02. 🇺🇸_美国 (14) [5ms]"
     type: "ss"
     server: "67.220.73.178"
     port: 19999
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
-  - name: "50. 🇺🇸_美国 (114) [26ms]"
-    type: "vless"
-    server: "167.17.69.171"
-    port: 443
-    uuid: "00144519-7e0d-476b-8d28-435576af9262"
+    skip-cert-verify: true
+  - name: "03. US 🇺🇸 | @Raydikalx | 072F29 [5ms]"
+    type: "vmess"
+    server: "162.251.61.46"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
     udp: true
     tls: true
-    servername: "www.cloudflare.com"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "ALT8hIGeZEhi0sQFbXP_ntBg8Xo-v7i0YCLrqTnBxRk"
-      short-id: "0990d22f"
-    flow: "xtls-rprx-vision"
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+  - name: "04. 🇺🇸_美国 (12) [6ms]"
+    type: "ss"
+    server: "38.128.66.32"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+  - name: "05. 🇺🇸_美国 (110) [6ms]"
+    type: "trojan"
+    server: "216.152.155.158"
+    port: 443
+    password: "0ab6c98dae3b48e8b9c4a776b6c9c19a"
+    udp: true
+    tls: true
+    servername: "resources.nextjobopportunityandclaimyouridealrole.com"
+    skip-cert-verify: true
+  - name: "06. 🇺🇸_美国 (105) [6ms]"
+    type: "trojan"
+    server: "216.152.155.59"
+    port: 443
+    password: "0ab6c98dae3b48e8b9c4a776b6c9c19a"
+    udp: true
+    tls: true
+    servername: "api.nextjobopportunityandclaimyouridealrole.com"
+    skip-cert-verify: true
+  - name: "07. US 🇺🇸 | @Raydikalx | 7DD8C0 [6ms]"
+    type: "vmess"
+    server: "38.128.66.241"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+  - name: "08. US 🇺🇸 | @Raydikalx | C3E30F [6ms]"
+    type: "vmess"
+    server: "162.251.60.97"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+  - name: "09. US 🇺🇸 | @Raydikalx | 377EA9 [6ms]"
+    type: "vmess"
+    server: "38.64.138.135"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+  - name: "10. US 🇺🇸 | @Raydikalx | 64D2F8 [6ms]"
+    type: "vmess"
+    server: "38.64.138.187"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+  - name: "11. US 🇺🇸 | @Raydikalx | 882A7F [6ms]"
+    type: "vmess"
+    server: "38.128.66.212"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+  - name: "12. US 🇺🇸 | @Raydikalx | 572B79 [6ms]"
+    type: "vmess"
+    server: "38.128.66.249"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+  - name: "13. 🇺🇸_美国 (11) [7ms]"
+    type: "ss"
+    server: "216.106.178.169"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+  - name: "14. 🇺🇸_美国 (109) [7ms]"
+    type: "trojan"
+    server: "216.152.155.50"
+    port: 443
+    password: "0ab6c98dae3b48e8b9c4a776b6c9c19a"
+    udp: true
+    tls: true
+    servername: "cdn.nextjobopportunityandclaimyouridealrole.com"
+    skip-cert-verify: true
+  - name: "15. 🇺🇸_美国 (106) [8ms]"
+    type: "trojan"
+    server: "216.152.155.23"
+    port: 443
+    password: "0ab6c98dae3b48e8b9c4a776b6c9c19a"
+    udp: true
+    tls: true
+    servername: "courses.nextjobopportunityandclaimyouridealrole.com"
+    skip-cert-verify: true
+  - name: "16. US 🇺🇸 | @Raydikalx | FC978E [8ms]"
+    type: "vmess"
+    server: "38.64.138.135"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+  - name: "17. 🇺🇸_美国 (103) [9ms]"
+    type: "trojan"
+    server: "216.152.155.176"
+    port: 443
+    password: "0ab6c98dae3b48e8b9c4a776b6c9c19a"
+    udp: true
+    tls: true
+    servername: "blog.nextjobopportunityandclaimyouridealrole.com"
+    skip-cert-verify: true
+  - name: "18. US 🇺🇸 | @Raydikalx | 5B5B73 [9ms]"
+    type: "vmess"
+    server: "162.251.60.97"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+  - name: "19. US 🇺🇸 | @Raydikalx | A18BA0 [9ms]"
+    type: "vmess"
+    server: "162.251.61.46"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+  - name: "20. US 🇺🇸 | @Raydikalx | 674BDB [9ms]"
+    type: "vmess"
+    server: "38.128.66.249"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+  - name: "21. 🇺🇸_美国 (18) [10ms]"
+    type: "ss"
+    server: "67.220.73.247"
+    port: 443
+    cipher: "chacha20-ietf-poly1305"
+    password: "DGjtV63aPW3E"
+    udp: true
+    skip-cert-verify: true
+  - name: "22. 🇺🇸US-216.106.178.169-0175 [10ms]"
+    type: "ss"
+    server: "216.106.178.169"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+  - name: "23. 🇺🇸_美国 (130) [14ms]"
+    type: "trojan"
+    server: "170.101.101.67"
+    port: 443
+    password: "0ab6c98dae3b48e8b9c4a776b6c9c19a"
+    udp: true
+    tls: true
+    servername: "courses.explorecreativejobsandenhanceyourcareerportfolio.com"
+    skip-cert-verify: true
+  - name: "24. 🇺🇸_美国 (117) [15ms]"
+    type: "trojan"
+    server: "170.101.101.53"
+    port: 443
+    password: "0ab6c98dae3b48e8b9c4a776b6c9c19a"
+    udp: true
+    tls: true
+    servername: "www.explorecreativejobsandenhanceyourcareerportfolio.com"
+    skip-cert-verify: true
+  - name: "25. CA 🇨🇦 | @Raydikalx | CD4179 [16ms]"
+    type: "vmess"
+    server: "134.195.196.211"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "26. CA 🇨🇦 | @Raydikalx | 02EBF1 [16ms]"
+    type: "vmess"
+    server: "134.195.196.211"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "27. CA 🇨🇦 | @Raydikalx | 3E7C3F [16ms]"
+    type: "vmess"
+    server: "134.195.196.154"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+  - name: "28. CA 🇨🇦 | @Raydikalx | F2383C [16ms]"
+    type: "vmess"
+    server: "134.195.196.154"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+  - name: "29. 🇺🇸_美国 (116) [17ms]"
+    type: "trojan"
+    server: "170.101.101.211"
+    port: 443
+    password: "0ab6c98dae3b48e8b9c4a776b6c9c19a"
+    udp: true
+    tls: true
+    servername: "api.explorecreativejobsandenhanceyourcareerportfolio.com"
+    skip-cert-verify: true
+  - name: "30. 🇺🇸_美国 (112) [17ms]"
+    type: "trojan"
+    server: "170.101.101.131"
+    port: 443
+    password: "0ab6c98dae3b48e8b9c4a776b6c9c19a"
+    udp: true
+    tls: true
+    servername: "blog.explorecreativejobsandenhanceyourcareerportfolio.com"
+    skip-cert-verify: true
+  - name: "31. 🇺🇸_美国 (119) [17ms]"
+    type: "trojan"
+    server: "170.101.101.237"
+    port: 443
+    password: "0ab6c98dae3b48e8b9c4a776b6c9c19a"
+    udp: true
+    tls: true
+    servername: "cdn.explorecreativejobsandenhanceyourcareerportfolio.com"
+    skip-cert-verify: true
+  - name: "32. 🇺🇸_美国 (118) [17ms]"
+    type: "trojan"
+    server: "170.101.101.19"
+    port: 443
+    password: "0ab6c98dae3b48e8b9c4a776b6c9c19a"
+    udp: true
+    tls: true
+    servername: "learn.explorecreativejobsandenhanceyourcareerportfolio.com"
+    skip-cert-verify: true
+  - name: "33. CA 🇨🇦 | @Raydikalx | 8F8AB8 [17ms]"
+    type: "vmess"
+    server: "134.195.196.211"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "34. CA 🇨🇦 | @Raydikalx | A53DAC [17ms]"
+    type: "vmess"
+    server: "134.195.196.211"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "35. CA 🇨🇦 | @Raydikalx | 4BA3A6 [17ms]"
+    type: "vmess"
+    server: "23.162.200.198"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "36. CA 🇨🇦 | @Raydikalx | 3B92E3 [17ms]"
+    type: "vmess"
+    server: "23.162.200.198"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "37. 未知79 [18ms]"
+    type: "vmess"
+    server: "134.195.196.154"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+  - name: "38. CA 🇨🇦 | @Raydikalx | 391CAA [18ms]"
+    type: "vmess"
+    server: "23.162.200.198"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "39. 🇨🇦_加拿大 (17) [19ms]"
+    type: "vmess"
+    server: "134.195.196.211"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "40. 🇨🇦_加拿大 (13) [19ms]"
+    type: "vmess"
+    server: "23.162.200.198"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "41. CA 🇨🇦 | @Raydikalx | 91E816 [19ms]"
+    type: "vmess"
+    server: "134.195.196.211"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "42. CA 🇨🇦 | @Raydikalx | 592D34 [19ms]"
+    type: "vmess"
+    server: "23.162.200.198"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "43. CA 🇨🇦 | @Raydikalx | 0940F6 [19ms]"
+    type: "vmess"
+    server: "23.162.200.198"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "44. 🇺🇸US-172.111.38.72-0193 [20ms]"
+    type: "ss"
+    server: "172.111.38.72"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+  - name: "45. 🇺🇸US-45.86.51.18-0117 [20ms]"
+    type: "ss"
+    server: "45.86.51.18"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+  - name: "46. 🇺🇸_美国 (124) [20ms]"
+    type: "vmess"
+    server: "67.220.95.3"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "47. US 🇺🇸 | @Raydikalx | 602935 [20ms]"
+    type: "vmess"
+    server: "67.220.95.3"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "48. US 🇺🇸 | @Raydikalx | 2314F7 [20ms]"
+    type: "vmess"
+    server: "67.220.95.49"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+  - name: "49. CA 🇨🇦 | @Raydikalx | 21FE1C [20ms]"
+    type: "vmess"
+    server: "172.66.0.1"
+    port: 443
+    uuid: "0cf6d970-3f1d-4aae-a989-92a8f76ae3db"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "vmess.lbw666.dpdns.org"
+    network: "ws"
+    ws-opts:
+      path: "/ws"
+      headers:
+        Host: "vmess.lbw666.dpdns.org"
+    skip-cert-verify: true
+  - name: "50. CA 🇨🇦 | @Raydikalx | BA5E42 [20ms]"
+    type: "vmess"
+    server: "23.162.200.198"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
 
 proxy-groups:
   - name: "🚀 节点选择"
@@ -438,72 +506,72 @@ proxy-groups:
       - "⚡ 最快 10"
       - "♻️ 自动选择"
       - "DIRECT"
-      - "01. 🇺🇸US-172.111.38.72-0193 [9ms]"
-      - "02. 🇺🇸US-185.230.230.18-0122 [9ms]"
-      - "03. 🇺🇸US-45.86.51.18-0117 [9ms]"
-      - "04. 🇺🇸_美国 (35) [9ms]"
-      - "05. 🇺🇸_美国 (31) [9ms]"
-      - "06. US 🇺🇸 | @Raydikalx | E6288C [9ms]"
-      - "07. 🇺🇸_美国 (30) [10ms]"
-      - "08. US 🇺🇸 | @Raydikalx | B00608 [10ms]"
-      - "09. US 🇺🇸 | @Raydikalx | F4B84A [10ms]"
-      - "10. US 🇺🇸 | @Raydikalx | D43BAC [11ms]"
-      - "11. US 🇺🇸 | @Raydikalx | 943FAE [11ms]"
-      - "12. 🇺🇸_美国 (43) [12ms]"
-      - "13. 🇺🇸_美国 (53) [12ms]"
-      - "14. 🇺🇸_美国 (124) [13ms]"
-      - "15. US 🇺🇸 | @Raydikalx | D57224 [13ms]"
-      - "16. 🇺🇸US-37.19.198.160-0185 [14ms]"
-      - "17. 🇺🇸US-37.19.198.236-0199 [14ms]"
-      - "18. 🇺🇸_美国 (19) [14ms]"
-      - "19. 🇺🇸_美国 (21) [14ms]"
-      - "20. 🇺🇸_美国 (54) [14ms]"
-      - "21. 🇺🇸US-37.19.198.243-0177 [15ms]"
-      - "22. 🇺🇸US-37.19.198.244-0182 [15ms]"
-      - "23. 🇺🇸_美国 (16) [15ms]"
-      - "24. 🇺🇸_美国 (51) [15ms]"
-      - "25. 🆔ar14n24b 🔒 VL-TCP- ❔ XX 8ms [16ms]"
-      - "26. 🇩🇪_德国 (61) [16ms]"
-      - "27. 🆔capoit 🔒 VL-TCP- ❔ XX 7ms [16ms]"
-      - "28. 🇺🇸US-149.40.57.133-0261 [17ms]"
-      - "29. 🇩🇪_德国 (62) [17ms]"
-      - "30. 🇺🇸US-149.40.57.138-0187 [18ms]"
-      - "31. 🇺🇸_美国 (17) [18ms]"
-      - "32. 🇺🇸_美国 (179) [18ms]"
-      - "33. 🇺🇸_美国 (10) [19ms]"
-      - "34. 🇺🇸US-149.40.57.134-0155 [19ms]"
-      - "35. 🇺🇸_美国 (25) [19ms]"
-      - "36. 🇺🇸_美国 (20) [19ms]"
-      - "37. 🇺🇸US-198.98.53.130-0277 [20ms]"
-      - "38. 🇺🇸_美国 (15) [20ms]"
-      - "39. 🆔ar14n24b 🔒 VL-TCP- ❔ XX 7ms [21ms]"
-      - "40. 🇺🇸_美国 (23) [22ms]"
-      - "41. 🇺🇸_美国 (50) [22ms]"
-      - "42. 🆔ar14n24b 🔒 VL-TCP- ❔ XX 8ms 2 [22ms]"
-      - "43. 🇺🇸US-15.204.247.206-0224 [24ms]"
-      - "44. 🇺🇸_美国 (113) [25ms]"
-      - "45. 🇺🇸_美国 (18) [26ms]"
-      - "46. 🇺🇸US-216.106.178.169-0175 [26ms]"
-      - "47. 🇺🇸US-38.128.66.32-0152 [26ms]"
-      - "48. 🇺🇸_美国 (12) [26ms]"
-      - "49. 🇺🇸_美国 (14) [26ms]"
-      - "50. 🇺🇸_美国 (114) [26ms]"
+      - "01. 🇺🇸US-38.128.66.32-0152 [5ms]"
+      - "02. 🇺🇸_美国 (14) [5ms]"
+      - "03. US 🇺🇸 | @Raydikalx | 072F29 [5ms]"
+      - "04. 🇺🇸_美国 (12) [6ms]"
+      - "05. 🇺🇸_美国 (110) [6ms]"
+      - "06. 🇺🇸_美国 (105) [6ms]"
+      - "07. US 🇺🇸 | @Raydikalx | 7DD8C0 [6ms]"
+      - "08. US 🇺🇸 | @Raydikalx | C3E30F [6ms]"
+      - "09. US 🇺🇸 | @Raydikalx | 377EA9 [6ms]"
+      - "10. US 🇺🇸 | @Raydikalx | 64D2F8 [6ms]"
+      - "11. US 🇺🇸 | @Raydikalx | 882A7F [6ms]"
+      - "12. US 🇺🇸 | @Raydikalx | 572B79 [6ms]"
+      - "13. 🇺🇸_美国 (11) [7ms]"
+      - "14. 🇺🇸_美国 (109) [7ms]"
+      - "15. 🇺🇸_美国 (106) [8ms]"
+      - "16. US 🇺🇸 | @Raydikalx | FC978E [8ms]"
+      - "17. 🇺🇸_美国 (103) [9ms]"
+      - "18. US 🇺🇸 | @Raydikalx | 5B5B73 [9ms]"
+      - "19. US 🇺🇸 | @Raydikalx | A18BA0 [9ms]"
+      - "20. US 🇺🇸 | @Raydikalx | 674BDB [9ms]"
+      - "21. 🇺🇸_美国 (18) [10ms]"
+      - "22. 🇺🇸US-216.106.178.169-0175 [10ms]"
+      - "23. 🇺🇸_美国 (130) [14ms]"
+      - "24. 🇺🇸_美国 (117) [15ms]"
+      - "25. CA 🇨🇦 | @Raydikalx | CD4179 [16ms]"
+      - "26. CA 🇨🇦 | @Raydikalx | 02EBF1 [16ms]"
+      - "27. CA 🇨🇦 | @Raydikalx | 3E7C3F [16ms]"
+      - "28. CA 🇨🇦 | @Raydikalx | F2383C [16ms]"
+      - "29. 🇺🇸_美国 (116) [17ms]"
+      - "30. 🇺🇸_美国 (112) [17ms]"
+      - "31. 🇺🇸_美国 (119) [17ms]"
+      - "32. 🇺🇸_美国 (118) [17ms]"
+      - "33. CA 🇨🇦 | @Raydikalx | 8F8AB8 [17ms]"
+      - "34. CA 🇨🇦 | @Raydikalx | A53DAC [17ms]"
+      - "35. CA 🇨🇦 | @Raydikalx | 4BA3A6 [17ms]"
+      - "36. CA 🇨🇦 | @Raydikalx | 3B92E3 [17ms]"
+      - "37. 未知79 [18ms]"
+      - "38. CA 🇨🇦 | @Raydikalx | 391CAA [18ms]"
+      - "39. 🇨🇦_加拿大 (17) [19ms]"
+      - "40. 🇨🇦_加拿大 (13) [19ms]"
+      - "41. CA 🇨🇦 | @Raydikalx | 91E816 [19ms]"
+      - "42. CA 🇨🇦 | @Raydikalx | 592D34 [19ms]"
+      - "43. CA 🇨🇦 | @Raydikalx | 0940F6 [19ms]"
+      - "44. 🇺🇸US-172.111.38.72-0193 [20ms]"
+      - "45. 🇺🇸US-45.86.51.18-0117 [20ms]"
+      - "46. 🇺🇸_美国 (124) [20ms]"
+      - "47. US 🇺🇸 | @Raydikalx | 602935 [20ms]"
+      - "48. US 🇺🇸 | @Raydikalx | 2314F7 [20ms]"
+      - "49. CA 🇨🇦 | @Raydikalx | 21FE1C [20ms]"
+      - "50. CA 🇨🇦 | @Raydikalx | BA5E42 [20ms]"
 
   - name: "⚡ 最快 10"
     type: fallback
     url: http://cp.cloudflare.com/generate_204
     interval: 300
     proxies:
-      - "01. 🇺🇸US-172.111.38.72-0193 [9ms]"
-      - "02. 🇺🇸US-185.230.230.18-0122 [9ms]"
-      - "03. 🇺🇸US-45.86.51.18-0117 [9ms]"
-      - "04. 🇺🇸_美国 (35) [9ms]"
-      - "05. 🇺🇸_美国 (31) [9ms]"
-      - "06. US 🇺🇸 | @Raydikalx | E6288C [9ms]"
-      - "07. 🇺🇸_美国 (30) [10ms]"
-      - "08. US 🇺🇸 | @Raydikalx | B00608 [10ms]"
-      - "09. US 🇺🇸 | @Raydikalx | F4B84A [10ms]"
-      - "10. US 🇺🇸 | @Raydikalx | D43BAC [11ms]"
+      - "01. 🇺🇸US-38.128.66.32-0152 [5ms]"
+      - "02. 🇺🇸_美国 (14) [5ms]"
+      - "03. US 🇺🇸 | @Raydikalx | 072F29 [5ms]"
+      - "04. 🇺🇸_美国 (12) [6ms]"
+      - "05. 🇺🇸_美国 (110) [6ms]"
+      - "06. 🇺🇸_美国 (105) [6ms]"
+      - "07. US 🇺🇸 | @Raydikalx | 7DD8C0 [6ms]"
+      - "08. US 🇺🇸 | @Raydikalx | C3E30F [6ms]"
+      - "09. US 🇺🇸 | @Raydikalx | 377EA9 [6ms]"
+      - "10. US 🇺🇸 | @Raydikalx | 64D2F8 [6ms]"
 
   - name: "♻️ 自动选择"
     type: url-test
@@ -512,56 +580,56 @@ proxy-groups:
     tolerance: 50
     lazy: true
     proxies:
-      - "01. 🇺🇸US-172.111.38.72-0193 [9ms]"
-      - "02. 🇺🇸US-185.230.230.18-0122 [9ms]"
-      - "03. 🇺🇸US-45.86.51.18-0117 [9ms]"
-      - "04. 🇺🇸_美国 (35) [9ms]"
-      - "05. 🇺🇸_美国 (31) [9ms]"
-      - "06. US 🇺🇸 | @Raydikalx | E6288C [9ms]"
-      - "07. 🇺🇸_美国 (30) [10ms]"
-      - "08. US 🇺🇸 | @Raydikalx | B00608 [10ms]"
-      - "09. US 🇺🇸 | @Raydikalx | F4B84A [10ms]"
-      - "10. US 🇺🇸 | @Raydikalx | D43BAC [11ms]"
-      - "11. US 🇺🇸 | @Raydikalx | 943FAE [11ms]"
-      - "12. 🇺🇸_美国 (43) [12ms]"
-      - "13. 🇺🇸_美国 (53) [12ms]"
-      - "14. 🇺🇸_美国 (124) [13ms]"
-      - "15. US 🇺🇸 | @Raydikalx | D57224 [13ms]"
-      - "16. 🇺🇸US-37.19.198.160-0185 [14ms]"
-      - "17. 🇺🇸US-37.19.198.236-0199 [14ms]"
-      - "18. 🇺🇸_美国 (19) [14ms]"
-      - "19. 🇺🇸_美国 (21) [14ms]"
-      - "20. 🇺🇸_美国 (54) [14ms]"
-      - "21. 🇺🇸US-37.19.198.243-0177 [15ms]"
-      - "22. 🇺🇸US-37.19.198.244-0182 [15ms]"
-      - "23. 🇺🇸_美国 (16) [15ms]"
-      - "24. 🇺🇸_美国 (51) [15ms]"
-      - "25. 🆔ar14n24b 🔒 VL-TCP- ❔ XX 8ms [16ms]"
-      - "26. 🇩🇪_德国 (61) [16ms]"
-      - "27. 🆔capoit 🔒 VL-TCP- ❔ XX 7ms [16ms]"
-      - "28. 🇺🇸US-149.40.57.133-0261 [17ms]"
-      - "29. 🇩🇪_德国 (62) [17ms]"
-      - "30. 🇺🇸US-149.40.57.138-0187 [18ms]"
-      - "31. 🇺🇸_美国 (17) [18ms]"
-      - "32. 🇺🇸_美国 (179) [18ms]"
-      - "33. 🇺🇸_美国 (10) [19ms]"
-      - "34. 🇺🇸US-149.40.57.134-0155 [19ms]"
-      - "35. 🇺🇸_美国 (25) [19ms]"
-      - "36. 🇺🇸_美国 (20) [19ms]"
-      - "37. 🇺🇸US-198.98.53.130-0277 [20ms]"
-      - "38. 🇺🇸_美国 (15) [20ms]"
-      - "39. 🆔ar14n24b 🔒 VL-TCP- ❔ XX 7ms [21ms]"
-      - "40. 🇺🇸_美国 (23) [22ms]"
-      - "41. 🇺🇸_美国 (50) [22ms]"
-      - "42. 🆔ar14n24b 🔒 VL-TCP- ❔ XX 8ms 2 [22ms]"
-      - "43. 🇺🇸US-15.204.247.206-0224 [24ms]"
-      - "44. 🇺🇸_美国 (113) [25ms]"
-      - "45. 🇺🇸_美国 (18) [26ms]"
-      - "46. 🇺🇸US-216.106.178.169-0175 [26ms]"
-      - "47. 🇺🇸US-38.128.66.32-0152 [26ms]"
-      - "48. 🇺🇸_美国 (12) [26ms]"
-      - "49. 🇺🇸_美国 (14) [26ms]"
-      - "50. 🇺🇸_美国 (114) [26ms]"
+      - "01. 🇺🇸US-38.128.66.32-0152 [5ms]"
+      - "02. 🇺🇸_美国 (14) [5ms]"
+      - "03. US 🇺🇸 | @Raydikalx | 072F29 [5ms]"
+      - "04. 🇺🇸_美国 (12) [6ms]"
+      - "05. 🇺🇸_美国 (110) [6ms]"
+      - "06. 🇺🇸_美国 (105) [6ms]"
+      - "07. US 🇺🇸 | @Raydikalx | 7DD8C0 [6ms]"
+      - "08. US 🇺🇸 | @Raydikalx | C3E30F [6ms]"
+      - "09. US 🇺🇸 | @Raydikalx | 377EA9 [6ms]"
+      - "10. US 🇺🇸 | @Raydikalx | 64D2F8 [6ms]"
+      - "11. US 🇺🇸 | @Raydikalx | 882A7F [6ms]"
+      - "12. US 🇺🇸 | @Raydikalx | 572B79 [6ms]"
+      - "13. 🇺🇸_美国 (11) [7ms]"
+      - "14. 🇺🇸_美国 (109) [7ms]"
+      - "15. 🇺🇸_美国 (106) [8ms]"
+      - "16. US 🇺🇸 | @Raydikalx | FC978E [8ms]"
+      - "17. 🇺🇸_美国 (103) [9ms]"
+      - "18. US 🇺🇸 | @Raydikalx | 5B5B73 [9ms]"
+      - "19. US 🇺🇸 | @Raydikalx | A18BA0 [9ms]"
+      - "20. US 🇺🇸 | @Raydikalx | 674BDB [9ms]"
+      - "21. 🇺🇸_美国 (18) [10ms]"
+      - "22. 🇺🇸US-216.106.178.169-0175 [10ms]"
+      - "23. 🇺🇸_美国 (130) [14ms]"
+      - "24. 🇺🇸_美国 (117) [15ms]"
+      - "25. CA 🇨🇦 | @Raydikalx | CD4179 [16ms]"
+      - "26. CA 🇨🇦 | @Raydikalx | 02EBF1 [16ms]"
+      - "27. CA 🇨🇦 | @Raydikalx | 3E7C3F [16ms]"
+      - "28. CA 🇨🇦 | @Raydikalx | F2383C [16ms]"
+      - "29. 🇺🇸_美国 (116) [17ms]"
+      - "30. 🇺🇸_美国 (112) [17ms]"
+      - "31. 🇺🇸_美国 (119) [17ms]"
+      - "32. 🇺🇸_美国 (118) [17ms]"
+      - "33. CA 🇨🇦 | @Raydikalx | 8F8AB8 [17ms]"
+      - "34. CA 🇨🇦 | @Raydikalx | A53DAC [17ms]"
+      - "35. CA 🇨🇦 | @Raydikalx | 4BA3A6 [17ms]"
+      - "36. CA 🇨🇦 | @Raydikalx | 3B92E3 [17ms]"
+      - "37. 未知79 [18ms]"
+      - "38. CA 🇨🇦 | @Raydikalx | 391CAA [18ms]"
+      - "39. 🇨🇦_加拿大 (17) [19ms]"
+      - "40. 🇨🇦_加拿大 (13) [19ms]"
+      - "41. CA 🇨🇦 | @Raydikalx | 91E816 [19ms]"
+      - "42. CA 🇨🇦 | @Raydikalx | 592D34 [19ms]"
+      - "43. CA 🇨🇦 | @Raydikalx | 0940F6 [19ms]"
+      - "44. 🇺🇸US-172.111.38.72-0193 [20ms]"
+      - "45. 🇺🇸US-45.86.51.18-0117 [20ms]"
+      - "46. 🇺🇸_美国 (124) [20ms]"
+      - "47. US 🇺🇸 | @Raydikalx | 602935 [20ms]"
+      - "48. US 🇺🇸 | @Raydikalx | 2314F7 [20ms]"
+      - "49. CA 🇨🇦 | @Raydikalx | 21FE1C [20ms]"
+      - "50. CA 🇨🇦 | @Raydikalx | BA5E42 [20ms]"
 
 rules:
   - "GEOIP,CN,DIRECT"

@@ -1,26 +1,26 @@
 {
   "count": 50,
-  "rawTotal": 11170,
-  "tcpAlive": 3570,
-  "measuredAlive": 758,
+  "rawTotal": 11174,
+  "tcpAlive": 3567,
+  "measuredAlive": 918,
   "published": 50,
-  "fastestMs": 9,
+  "fastestMs": 5,
   "medianMs": 16,
-  "slowestMs": 26,
+  "slowestMs": 20,
   "protoAll": {
-    "hysteria2": 68,
-    "ss": 2500,
+    "hysteria2": 69,
+    "ss": 2501,
     "ssr": 64,
-    "trojan": 927,
-    "vless": 1008,
-    "vmess": 6603
+    "trojan": 925,
+    "vless": 1009,
+    "vmess": 6606
   },
   "protoAlive": {
-    "ss": 467,
-    "hysteria2": 3,
-    "trojan": 4,
-    "vless": 119,
-    "vmess": 165
+    "ss": 461,
+    "hysteria2": 4,
+    "trojan": 110,
+    "vless": 111,
+    "vmess": 232
   },
   "clashCount": 50,
   "clashSkipped": 33,
@@ -48,7 +48,7 @@
     {
       "url": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
       "ok": true,
-      "count": 4829,
+      "count": 4832,
       "error": ""
     },
     {
@@ -84,7 +84,7 @@
     {
       "url": "https://raw.githubusercontent.com/mfuu/FreeProxies/master/sub",
       "ok": true,
-      "count": 72,
+      "count": 73,
       "error": ""
     },
     {
@@ -124,9 +124,9 @@
       "error": ""
     }
   ],
-  "generatedAt": "2026-11-21T12:56:12.585Z",
-  "generatedAtBJ": "2026-11-21 20:56:12",
-  "elapsedSec": 813,
+  "generatedAt": "2026-11-21T13:32:48.587Z",
+  "generatedAtBJ": "2026-11-21 21:32:48",
+  "elapsedSec": 1017,
   "method": {
     "stage1": "TCP probe x500, 1200ms",
     "stage2": "mihomo v1.19.34 delay x100, 2200ms",
