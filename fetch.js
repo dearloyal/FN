@@ -18,11 +18,13 @@ const path = require("path");
 const http = require("http");
 const https = require("https");
 const { URL } = require("url");
+const { buildClashConfig } = require("./clash");
 
 const ROOT = __dirname;
 const SOURCES_FILE = path.join(ROOT, "sources.json");
 const OUT_RAW = path.join(ROOT, "sub.txt");
 const OUT_B64 = path.join(ROOT, "sub.base64.txt");
+const OUT_CLASH = path.join(ROOT, "clash.yaml");
 const OUT_META = path.join(ROOT, "meta.json");
 
 // 单源超时、整体并发
@@ -169,8 +171,14 @@ async function main() {
     "utf8"
   );
 
+  // Clash Meta 配置
+  const clash = buildClashConfig(nodes);
+  fs.writeFileSync(OUT_CLASH, clash.yaml, "utf8");
+
   const meta = {
     count: nodes.length,
+    clashCount: clash.ok,
+    clashSkipped: clash.skipped,
     generatedAt: new Date().toISOString(),
     generatedAtBJ: new Date(Date.now() + 8 * 3600 * 1000)
       .toISOString()
@@ -183,8 +191,8 @@ async function main() {
   };
   fs.writeFileSync(OUT_META, JSON.stringify(meta, null, 2), "utf8");
 
-  log(`完成：${nodes.length} 条唯一节点，${meta.elapsedSec}s`);
-  log(`明文 ${fs.statSync(OUT_RAW).size} B ｜ base64 ${fs.statSync(OUT_B64).size} B`);
+  log(`完成：${nodes.length} 条唯一节点，Clash 可用 ${clash.ok} 条（跳过 ${clash.skipped}），${meta.elapsedSec}s`);
+  log(`明文 ${fs.statSync(OUT_RAW).size} B ｜ base64 ${fs.statSync(OUT_B64).size} B ｜ clash ${fs.statSync(OUT_CLASH).size} B`);
 
   if (nodes.length < 50) {
     console.error("节点数过少，判定失败，不覆盖线上产物");
