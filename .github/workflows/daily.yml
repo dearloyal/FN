@@ -16,7 +16,7 @@ concurrency:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
 
     steps:
       - name: Checkout
@@ -33,16 +33,26 @@ jobs:
           FN_CONCURRENCY: "8"
         run: node fetch.js
 
+      - name: Speed test and filter
+        env:
+          SPEED_BATCH: "400"
+          SPEED_CONCURRENCY: "100"
+          SPEED_TIMEOUT: "2500"
+          SPEED_MAX_DELAY: "3000"
+          SPEED_KEEP_MAX: "300"
+          MIHOMO_VERSION: "v1.19.34"
+        run: node speedtest.js
+
       - name: Commit results
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sub.txt sub.base64.txt clash.yaml meta.json
           if git diff --staged --quiet; then
-            echo "无变更，跳过提交"
+            echo "no changes"
           else
             COUNT=$(node -e "console.log(require('./meta.json').count)")
-            git commit -m "chore: refresh nodes (${COUNT})"
+            git commit -m "chore: refresh nodes (${COUNT} alive)"
             git push
           fi
 
@@ -52,13 +62,25 @@ jobs:
           if [ -f meta.json ]; then
             node -e "
               const m=require('./meta.json');
-              console.log('### FN crawl');
+              console.log('### FN crawl + speedtest');
               console.log('| 项 | 值 |');
               console.log('|---|---|');
-              console.log('| 唯一节点 | '+m.count+' |');
-              console.log('| Clash 可用 | '+(m.clashCount||0)+' |');
-              console.log('| 源成功 | '+m.sourceOk+'/'+m.sourceTotal+' |');
+              console.log('| 抓取原始 | '+(m.measuredTotal||m.count)+' |');
+              console.log('| 实测可用 | '+(m.aliveCount||0)+' |');
+              console.log('| 发布条数 | '+(m.publishedCount||m.count)+' |');
+              console.log('| 最快延迟 | '+(m.fastestMs||'-')+' ms |');
+              console.log('| 中位延迟 | '+(m.medianMs||'-')+' ms |');
               console.log('| 耗时 | '+m.elapsedSec+'s |');
               console.log('| 北京时间 | '+m.generatedAtBJ+' |');
+              if (m.protoAlive && m.protoAll) {
+                console.log('');
+                console.log('**协议存活率**');
+                console.log('');
+                console.log('| 协议 | 可用/总数 |');
+                console.log('|---|---|');
+                Object.keys(m.protoAlive).sort((a,b)=>m.protoAlive[b]-m.protoAlive[a]).forEach(k=>{
+                  console.log('| '+k+' | '+m.protoAlive[k]+'/'+m.protoAll[k]+' |');
+                });
+              }
             " >> $GITHUB_STEP_SUMMARY
           fi
