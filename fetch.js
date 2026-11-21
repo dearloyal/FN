@@ -170,12 +170,21 @@ async function main() {
   // 全量候选池（明文，speedtest 不会覆盖）；应用侧 fetch_file 有分块读，大文件没问题
   fs.writeFileSync(OUT_POOL, nodes.join("\n") + (nodes.length ? "\n" : ""), "utf8");
   // 预解析成 mihomo proxy dict 的 JSON，应用侧无需重写协议解析。
-  // gzip 后 base64 存，压到 1MB 以下，避开 GitHub contents API 对大文件不返回 content 的限制。
+  // 按 server:port 去重（拨测只认端点，同端点不同凭证只需一条），大幅缩小体积。
+  // gzip 后 base64 存，避开 contents API 1MB 限制和沙箱网关对大响应的截断。
   const zlib = require("zlib");
-  const poolParsed = buildProxies(nodes).proxies.map((x, i) => ({ name: "N" + i, proxy: x.proxy }));
+  const seenEp = new Set();
+  const poolParsed = [];
+  for (const x of buildProxies(nodes).proxies) {
+    const p = x.proxy;
+    const k = [p.server, p.port].join("|").toLowerCase();
+    if (seenEp.has(k)) continue;
+    seenEp.add(k);
+    poolParsed.push({ name: "N" + poolParsed.length, proxy: p });
+  }
   const poolGz = zlib.gzipSync(Buffer.from(JSON.stringify(poolParsed), "utf8"), { level: 9 });
   fs.writeFileSync(path.join(ROOT, "pool.json"), poolGz.toString("base64"), "utf8");
-  log(`候选池 pool.json ${poolGz.length} B（gzip+base64）`);
+  log(`候选池 pool.json ${poolParsed.length} 端点，${poolGz.length} B（gzip+base64）`);
   fs.writeFileSync(
     OUT_B64,
     Buffer.from(nodes.join("\n"), "utf8").toString("base64"),
