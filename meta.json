@@ -1,7 +1,9 @@
 {
-  "count": 11190,
-  "generatedAt": "2026-11-21T01:05:03.568Z",
-  "generatedAtBJ": "2026-11-21 09:05:03",
+  "count": 11193,
+  "clashCount": 11162,
+  "clashSkipped": 31,
+  "generatedAt": "2026-11-21T01:46:58.539Z",
+  "generatedAtBJ": "2026-11-21 09:46:58",
   "elapsedSec": 1,
   "sourceTotal": 16,
   "sourceOk": 16,
@@ -69,7 +71,7 @@
     {
       "url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub",
       "ok": true,
-      "count": 39,
+      "count": 41,
       "error": ""
     },
     {
@@ -87,7 +89,7 @@
     {
       "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
       "ok": true,
-      "count": 11,
+      "count": 12,
       "error": ""
     },
     {
