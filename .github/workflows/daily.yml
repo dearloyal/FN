@@ -37,16 +37,20 @@ jobs:
         env:
           MIHOMO_VERSION: "v1.19.34"
           # 阶段1 TCP 探活
-          TCP_CONCURRENCY: "500"
-          TCP_TIMEOUT: "1200"
-          # 阶段2 真实拨测
-          PROBE_CONCURRENCY: "100"
-          PROBE_TIMEOUT: "2200"
-          PROBE_BATCH: "500"
+          TCP_CONCURRENCY: "600"
+          TCP_TIMEOUT: "1000"
+          # 阶段2 真实拨测（亚洲优先入测，攒够目标即停）
+          PROBE_CONCURRENCY: "300"
+          PROBE_TIMEOUT: "1800"
+          PROBE_BATCH: "800"
+          PROBE_TARGET: "220"
           # 阶段3 发布
           PUBLISH_COUNT: "50"
           MAX_DELAY_MS: "3000"
+          MIN_DELAY_MS: "30"
+          MAX_PER_CRED: "3"
           MIN_ALIVE: "30"
+          BLOCK_REGIONS: "US,United States,美国,CA,Canada,加拿大"
         run: node speedtest.js
 
       - name: Commit results
