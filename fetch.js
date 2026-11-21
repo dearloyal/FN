@@ -169,9 +169,13 @@ async function main() {
   fs.writeFileSync(OUT_RAW, nodes.join("\n") + (nodes.length ? "\n" : ""), "utf8");
   // 全量候选池（明文，speedtest 不会覆盖）；应用侧 fetch_file 有分块读，大文件没问题
   fs.writeFileSync(OUT_POOL, nodes.join("\n") + (nodes.length ? "\n" : ""), "utf8");
-  // 预解析成 mihomo proxy dict 的 JSON，应用侧无需重写协议解析
+  // 预解析成 mihomo proxy dict 的 JSON，应用侧无需重写协议解析。
+  // gzip 后 base64 存，压到 1MB 以下，避开 GitHub contents API 对大文件不返回 content 的限制。
+  const zlib = require("zlib");
   const poolParsed = buildProxies(nodes).proxies.map((x, i) => ({ name: "N" + i, proxy: x.proxy }));
-  fs.writeFileSync(path.join(ROOT, "pool.json"), JSON.stringify(poolParsed), "utf8");
+  const poolGz = zlib.gzipSync(Buffer.from(JSON.stringify(poolParsed), "utf8"), { level: 9 });
+  fs.writeFileSync(path.join(ROOT, "pool.json"), poolGz.toString("base64"), "utf8");
+  log(`候选池 pool.json ${poolGz.length} B（gzip+base64）`);
   fs.writeFileSync(
     OUT_B64,
     Buffer.from(nodes.join("\n"), "utf8").toString("base64"),
