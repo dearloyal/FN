@@ -41,10 +41,10 @@ const TCP_CONCURRENCY = Number(process.env.TCP_CONCURRENCY || 500);
 const TCP_TIMEOUT = Number(process.env.TCP_TIMEOUT || 1200);
 
 // 阶段 2：真实拨测
-const PROBE_CONCURRENCY = Number(process.env.PROBE_CONCURRENCY || 100);
-const PROBE_TIMEOUT = Number(process.env.PROBE_TIMEOUT || 2200);
+const PROBE_CONCURRENCY = Number(process.env.PROBE_CONCURRENCY || 300);
+const PROBE_TIMEOUT = Number(process.env.PROBE_TIMEOUT || 1800);
 const PROBE_URL = process.env.PROBE_URL || "http://cp.cloudflare.com/generate_204";
-const PROBE_BATCH = Number(process.env.PROBE_BATCH || 500);
+const PROBE_BATCH = Number(process.env.PROBE_BATCH || 800);
 
 // 阶段 3：发布
 const PUBLISH_COUNT = Number(process.env.PUBLISH_COUNT || 50);
@@ -65,6 +65,19 @@ const BLOCK_REGIONS = (process.env.BLOCK_REGIONS || "US,United States,美国,CA,
   .map((x) => x.trim())
   .filter(Boolean);
 const MIN_ALIVE = Number(process.env.MIN_ALIVE || 30);
+// 拨测提前停止阈值：攒够这么多可用节点就不再测后续批次（大幅压缩耗时）
+const PROBE_TARGET = Number(process.env.PROBE_TARGET || 220);
+// 同一端点（协议+地址+端口+凭证）只保留一条，避免同一节点换个名字重复出现
+function endpointKey(p) {
+  return [p.type, p.server, p.port, p.password || p.uuid || ""].join("|").toLowerCase();
+}
+// 地区打分：优先亚洲，排除美加，未知居中
+function regionScoreOf(name) {
+  const n = String(name || "").toUpperCase();
+  for (const r of PREFER_REGIONS) if (n.includes(r.toUpperCase())) return 10;
+  for (const r of BLOCK_REGIONS) if (n.includes(r.toUpperCase())) return -10;
+  return 0;
+}
 
 const BASE_PORT = Number(process.env.CORE_BASE_PORT || 19100)
 const TMP = path.join(os.tmpdir(), "fn-speed");
@@ -403,8 +416,21 @@ async function main() {
     .filter(Boolean);
   log(`原始节点 ${lines.length}`);
 
-  const { proxies: parsed, skipped } = buildProxies(lines);
-  log(`可解析 ${parsed.length}（跳过 ${skipped}）`);
+  const { proxies: parsedRaw, skipped } = buildProxies(lines);
+
+  // 端点去重：同一协议+地址+端口+凭证只留一条
+  const seenEp = new Set();
+  const parsed = [];
+  for (const p of parsedRaw) {
+    const k = endpointKey(p.proxy);
+    if (seenEp.has(k)) continue;
+    seenEp.add(k);
+    parsed.push(p);
+  }
+  // 按地区排序：亚洲节点先进队列，拨测就能最早攒够目标并提前停止
+  parsed.sort((a, b) => regionScoreOf(b.name) - regionScoreOf(a.name));
+
+  log(`可解析 ${parsedRaw.length}（端点去重后 ${parsed.length}，跳过 ${skipped}）`);
   if (!parsed.length) process.exit(1);
 
   // ── 阶段 1 ──
@@ -420,8 +446,11 @@ async function main() {
 
   // ── 阶段 2 ──
   const bin = ensureMihomo();
-  let candidates = tcpAlive;
-  log(`阶段 2 · 真实拨测 ${candidates.length} 条（并发 ${PROBE_CONCURRENCY}，超时 ${PROBE_TIMEOUT}ms）`);
+  // 按地区重排：亚洲优先入测，能最早攒够 PROBE_TARGET 提前收工
+  const candidates = [...tcpAlive].sort(
+    (a, b) => regionScoreOf(b.name) - regionScoreOf(a.name)
+  );
+  log(`阶段 2 · 真实拨测 ${candidates.length} 条（并发 ${PROBE_CONCURRENCY}，超时 ${PROBE_TIMEOUT}ms，目标 ${PROBE_TARGET}）`);
   const t2 = Date.now();
 
   const batches = [];
@@ -434,6 +463,10 @@ async function main() {
     const res = await stage2(bin, batches[i]);
     alive.push(...res);
     log(`  批次 ${i + 1}/${batches.length}：${res.length}/${batches[i].length} 可用，累计 ${alive.length}`);
+    if (alive.length >= PROBE_TARGET) {
+      log(`  已达目标 ${PROBE_TARGET} 条，跳过剩余 ${batches.length - i - 1} 批（省时）`);
+      break;
+    }
   }
 
   // 回退：探活误杀导致太少时，对原始列表做抽样真实拨测补量
@@ -490,20 +523,35 @@ async function main() {
       return a.delay - b.delay;
     });
 
-  // 同凭证去重
+  // 同凭证限流 + 同端点去重
   const credCount = {};
+  const seenFinal = new Set();
   const final = [];
   for (const x of stage3Candidates) {
     const k = credKey(x);
     if ((credCount[k] || 0) >= MAX_PER_CRED) continue;
+    const ek = endpointKey(x.item.proxy);
+    if (seenFinal.has(ek)) continue;
+    seenFinal.add(ek);
     credCount[k] = (credCount[k] || 0) + 1;
     final.push(x);
     if (final.length >= PUBLISH_COUNT) break;
   }
 
-  log(`阶段 3 · 发布前 ${final.length} 条（MIN_DELAY ${MIN_DELAY}ms，MAX_DELAY ${MAX_DELAY}ms，MAX_PER_CRED ${MAX_PER_CRED}）`);
-  log(`  地区分布：${JSON.stringify(final.reduce((a, x) => { const n = x.item.name; let r = "其他"; for (const k of ["HK","JP","SG","KR","TW","US","CA"]) if (n.toUpperCase().includes(k) || n.includes({HK:"香港",JP:"日本",SG:"新加坡",KR:"韩国",TW:"台湾",US:"美国",CA:"加拿大"}[k]||k)) {r=k;break;} a[r]=(a[r]||0)+1; return a;}, {}))}`);
-  log(`  凭证去重后来源数：${Object.keys(credCount).length}`);
+  const regionDist = final.reduce((a, x) => {
+    const n = String(x.item.name || "").toUpperCase();
+    let r = "其他";
+    for (const k of ["HK", "JP", "SG", "KR", "TW", "US", "CA"]) {
+      const zh = { HK: "香港", JP: "日本", SG: "新加坡", KR: "韩国", TW: "台湾", US: "美国", CA: "加拿大" }[k];
+      if (n.includes(k) || n.includes(zh)) { r = k; break; }
+    }
+    a[r] = (a[r] || 0) + 1;
+    return a;
+  }, {});
+
+  log(`阶段 3 · 发布 ${final.length} 条（MIN_DELAY ${MIN_DELAY}ms，MAX_DELAY ${MAX_DELAY}ms，MAX_PER_CRED ${MAX_PER_CRED}）`);
+  log(`  地区分布：${JSON.stringify(regionDist)}`);
+  log(`  独立凭证：${Object.keys(credCount).length} 个`);
 
   const renamed = final.map((x, i) => {
     let base = String(x.item.name || "")
@@ -540,9 +588,11 @@ async function main() {
     tcpAlive: tcpAlive.length,
     measuredAlive: alive.length,
     published: raws.length,
-    fastestMs: renamed.length ? renamed[0].delay : null,
-    medianMs: renamed.length ? renamed[Math.floor(renamed.length / 2)].delay : null,
-    slowestMs: renamed.length ? renamed[renamed.length - 1].delay : null,
+    fastestMs: renamed.length ? Math.min(...renamed.map((x) => x.delay)) : null,
+    medianMs: renamed.length
+      ? [...renamed.map((x) => x.delay)].sort((a, b) => a - b)[Math.floor(renamed.length / 2)]
+      : null,
+    slowestMs: renamed.length ? Math.max(...renamed.map((x) => x.delay)) : null,
     protoAll,
     protoAlive,
     clashCount: raws.length,
