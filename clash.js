@@ -449,10 +449,11 @@ function emit(key, val, indent, out) {
 }
 
 /**
- * @param {string[]} nodes  节点 URI 列表
- * @returns {{yaml: string, total: number, ok: number, skipped: number}}
+ * 构建 proxy 列表（含唯一化名称），供 YAML 输出与测速过滤共用同一套命名
+ * @param {string[]} nodes
+ * @returns {{proxies: {name:string, proxy:object, raw:string}[], skipped:number}}
  */
-function buildClashConfig(nodes) {
+function buildProxies(nodes) {
   const proxies = [];
   const names = new Set();
   let skipped = 0;
@@ -463,7 +464,6 @@ function buildClashConfig(nodes) {
       skipped++;
       continue;
     }
-    // 名称去重
     let base = String(r.name || "")
       .replace(/[\r\n\t]/g, " ")
       .replace(/[",{}\[\]]/g, "")
@@ -476,10 +476,18 @@ function buildClashConfig(nodes) {
       name = `${base} ${i++}`;
     }
     names.add(name);
-
-    const p = { name, ...r.proxy };
-    proxies.push(p);
+    proxies.push({ name, proxy: r.proxy, raw });
   }
+  return { proxies, skipped };
+}
+
+/**
+ * @param {string[]} nodes  节点 URI 列表
+ * @returns {{yaml: string, total: number, ok: number, skipped: number}}
+ */
+function buildClashConfig(nodes) {
+  const { proxies: built, skipped } = buildProxies(nodes);
+  const proxies = built.map((x) => ({ name: x.name, ...x.proxy }));
 
   const allNames = proxies.map((p) => p.name);
   const out = [];
@@ -550,4 +558,4 @@ function buildClashConfig(nodes) {
   };
 }
 
-module.exports = { buildClashConfig, convertOne };
+module.exports = { buildClashConfig, buildProxies, convertOne };
