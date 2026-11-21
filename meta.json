@@ -1,15 +1,15 @@
 {
-  "count": 11971,
-  "generatedAt": "2026-11-21T00:59:07.725Z",
-  "generatedAtBJ": "2026-11-21 08:59:07",
-  "elapsedSec": 0,
-  "sourceTotal": 28,
-  "sourceOk": 21,
+  "count": 11190,
+  "generatedAt": "2026-11-21T01:05:03.568Z",
+  "generatedAtBJ": "2026-11-21 09:05:03",
+  "elapsedSec": 1,
+  "sourceTotal": 16,
+  "sourceOk": 16,
   "sources": [
     {
       "url": "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt",
       "ok": true,
-      "count": 2672,
+      "count": 2696,
       "error": ""
     },
     {
@@ -25,9 +25,21 @@
       "error": ""
     },
     {
+      "url": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+      "ok": true,
+      "count": 4824,
+      "error": ""
+    },
+    {
       "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
       "ok": true,
       "count": 319,
+      "error": ""
+    },
+    {
+      "url": "https://raw.githubusercontent.com/w1770946466/Auto_proxy/main/Long_term_subscription_num",
+      "ok": true,
+      "count": 560,
       "error": ""
     },
     {
@@ -43,33 +55,9 @@
       "error": ""
     },
     {
-      "url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub",
+      "url": "https://raw.githubusercontent.com/ts-sf/fly/main/v2",
       "ok": true,
-      "count": 39,
-      "error": ""
-    },
-    {
-      "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt",
-      "ok": true,
-      "count": 0,
-      "error": ""
-    },
-    {
-      "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
-      "ok": true,
-      "count": 11,
-      "error": ""
-    },
-    {
-      "url": "https://raw.githubusercontent.com/freefq/free/master/v2",
-      "ok": true,
-      "count": 15,
-      "error": ""
-    },
-    {
-      "url": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub",
-      "ok": true,
-      "count": 12,
+      "count": 201,
       "error": ""
     },
     {
@@ -79,64 +67,10 @@
       "error": ""
     },
     {
-      "url": "https://raw.githubusercontent.com/mfuu/FreeProxies/master/list.json",
+      "url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub",
       "ok": true,
-      "count": 0,
+      "count": 39,
       "error": ""
-    },
-    {
-      "url": "https://raw.githubusercontent.com/Alvin9999/pac2/master/README.md",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 404"
-    },
-    {
-      "url": "https://raw.githubusercontent.com/vveg26/chromego_merge/main/sub/merged_proxies_new.txt",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 404"
-    },
-    {
-      "url": "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt",
-      "ok": true,
-      "count": 4,
-      "error": ""
-    },
-    {
-      "url": "https://raw.githubusercontent.com/ts-sf/fly/main/v2",
-      "ok": true,
-      "count": 201,
-      "error": ""
-    },
-    {
-      "url": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
-      "ok": true,
-      "count": 4824,
-      "error": ""
-    },
-    {
-      "url": "https://raw.githubusercontent.com/w1770946466/Auto_proxy/main/Long_term_subscription_num",
-      "ok": true,
-      "count": 560,
-      "error": ""
-    },
-    {
-      "url": "https://raw.githubusercontent.com/shopingvpn/shopingvpn.github.io/main/sub/sub_merge_base64.txt",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 404"
-    },
-    {
-      "url": "https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 404"
-    },
-    {
-      "url": "https://raw.githubusercontent.com/ndsphonemy/proxy-sub/main/v2ray.txt",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 404"
     },
     {
       "url": "https://raw.githubusercontent.com/ermaozi01/free_clash_vpn/main/subscribe/v2ray.txt",
@@ -145,33 +79,27 @@
       "error": ""
     },
     {
-      "url": "https://raw.githubusercontent.com/Flik6/getNode/main/v2ray.txt",
+      "url": "https://raw.githubusercontent.com/freefq/free/master/v2",
       "ok": true,
-      "count": 0,
+      "count": 15,
       "error": ""
     },
     {
-      "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/trojan.txt",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 404"
-    },
-    {
-      "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/ss.txt",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 404"
-    },
-    {
-      "url": "https://raw.githubusercontent.com/a2470982985/getNode/main/v2ray.txt",
+      "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
       "ok": true,
-      "count": 0,
+      "count": 11,
       "error": ""
     },
     {
-      "url": "https://raw.githubusercontent.com/ZywChannel/free/main/sub",
+      "url": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub",
       "ok": true,
-      "count": 0,
+      "count": 12,
+      "error": ""
+    },
+    {
+      "url": "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt",
+      "ok": true,
+      "count": 3,
       "error": ""
     }
   ]
