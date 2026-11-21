@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sub.txt sub.base64.txt meta.json
+          git add sub.txt sub.base64.txt clash.yaml meta.json
           if git diff --staged --quiet; then
             echo "无变更，跳过提交"
           else
@@ -56,6 +56,7 @@ jobs:
               console.log('| 项 | 值 |');
               console.log('|---|---|');
               console.log('| 唯一节点 | '+m.count+' |');
+              console.log('| Clash 可用 | '+(m.clashCount||0)+' |');
               console.log('| 源成功 | '+m.sourceOk+'/'+m.sourceTotal+' |');
               console.log('| 耗时 | '+m.elapsedSec+'s |');
               console.log('| 北京时间 | '+m.generatedAtBJ+' |');
