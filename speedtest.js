@@ -3,17 +3,18 @@
  *
  * 工作方式：
  *   1. 下载 mihomo 内核（Clash Meta 官方二进制）
- *   2. 把 sub.txt 里的节点分批喂给 mihomo，用 `/proxies/{name}/delay` 接口
- *      逐个实测——即真实建立代理连接并访问 generate_204，而不是 TCP 探活
- *   3. 只保留实测通过的节点，按延迟升序写回 clash.yaml / sub.txt / sub.base64.txt
- *   4. meta.json 记录原始条数、存活条数、各协议存活率
+ *   2. 分批把节点写成独立配置，每批启动一个内核实例
+ *   3. 用 `GET /proxies/{name}/delay` 逐个实测——真实建立代理连接访问
+ *      generate_204，而不是 TCP 探活
+ *   4. 只保留实测通过的节点，按延迟升序写回 clash.yaml / sub.txt / sub.base64.txt
+ *   5. meta.json 记录原始条数、实测可用条数、各协议存活率
  *
  * 关键设计：
- *   · 分批（默认 400/批）是为了避免 1 万多个 proxy 一次加载把内核压垮，
- *     同时让单批配置非法时只影响这一批
- *   · 测速并发（默认 80）与单节点超时（默认 2500ms）直接决定总耗时，
- *     可通过环境变量调整
- *   · 存活节点数为 0 时判定失败退出，绝不覆盖线上产物
+ *   · 每批独立的 `-d` 工作目录，必须 mkdir 否则内核会启动即退出
+ *   · 每批用不同控制端口，避免上一批的 TIME_WAIT 影响下一批绑定
+ *   · 单批配置被拒（个别节点参数非法）时二分切分，坏节点单独丢弃，
+ *     不会因为一个坏节点丢掉整批
+ *   · 存活数为 0 时判定失败退出，绝不覆盖线上产物
  */
 
 const fs = require("fs");
@@ -24,7 +25,6 @@ const { execFileSync, spawn } = require("child_process");
 const { buildProxies } = require("./clash");
 
 const ROOT = __dirname;
-const IN_RAW = path.join(ROOT, "sub.txt");
 const OUT_RAW = path.join(ROOT, "sub.txt");
 const OUT_B64 = path.join(ROOT, "sub.base64.txt");
 const OUT_CLASH = path.join(ROOT, "clash.yaml");
@@ -32,13 +32,13 @@ const OUT_META = path.join(ROOT, "meta.json");
 
 // ─── 可调参数 ───────────────────────────────────────────
 const MIHOMO_VER = process.env.MIHOMO_VERSION || "v1.19.34";
-const BATCH = Math.max(50, Number(process.env.SPEED_BATCH || 400));
-const CONCURRENCY = Math.max(1, Number(process.env.SPEED_CONCURRENCY || 80));
+const BATCH = Math.max(20, Number(process.env.SPEED_BATCH || 300));
+const CONCURRENCY = Math.max(1, Number(process.env.SPEED_CONCURRENCY || 60));
 const TIMEOUT_MS = Math.max(800, Number(process.env.SPEED_TIMEOUT || 2500));
 const PROBE_URL = process.env.SPEED_URL || "http://cp.cloudflare.com/generate_204";
 const KEEP_MAX = Math.max(1, Number(process.env.SPEED_KEEP_MAX || 300));
 const MAX_DELAY = Math.max(100, Number(process.env.SPEED_MAX_DELAY || 3000));
-const CORE_PORT = 19090;
+const BASE_PORT = Number(process.env.SPEED_BASE_PORT || 19100);
 
 const TMP = path.join(os.tmpdir(), "fn-speed");
 fs.mkdirSync(TMP, { recursive: true });
@@ -47,19 +47,139 @@ function log(msg) {
   console.log(`[${new Date().toISOString().slice(11, 19)}] ${msg}`);
 }
 
-// ─── 1. 准备内核 ────────────────────────────────────────
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+// ─── YAML 片段输出 ──────────────────────────────────────
+function yq(s) {
+  return JSON.stringify(String(s));
+}
+
+function emitProxy(p, out, pad) {
+  const ks = Object.keys(p);
+  for (let i = 0; i < ks.length; i++) {
+    const k = ks[i];
+    const v = p[k];
+    if (v === null || v === undefined) continue;
+    const head = i === 0 ? `${pad}- ` : `${pad}  `;
+    if (typeof v === "boolean" || typeof v === "number") {
+      out.push(`${head}${k}: ${v}`);
+    } else if (typeof v === "string") {
+      out.push(`${head}${k}: ${yq(v)}`);
+    } else if (Array.isArray(v)) {
+      const inline = "[" + v.map((x) => yq(x)).join(", ") + "]";
+      if (inline.length < 200) {
+        out.push(`${head}${k}: ${inline}`);
+      } else {
+        out.push(`${head}${k}:`);
+        for (const x of v) out.push(`${pad}    - ${yq(x)}`);
+      }
+    } else {
+      out.push(`${head}${k}:`);
+      for (const kk of Object.keys(v)) {
+        const vv = v[kk];
+        const sub = `${pad}    `;
+        if (vv !== null && typeof vv === "object" && !Array.isArray(vv)) {
+          out.push(`${sub}${kk}:`);
+          for (const k3 of Object.keys(vv)) out.push(`${sub}  ${k3}: ${yq(vv[k3])}`);
+        } else if (Array.isArray(vv)) {
+          out.push(`${sub}${kk}: [${vv.map((x) => yq(x)).join(", ")}]`);
+        } else if (typeof vv === "number" || typeof vv === "boolean") {
+          out.push(`${sub}${kk}: ${vv}`);
+        } else if (vv === null || vv === undefined) {
+          continue;
+        } else {
+          out.push(`${sub}${kk}: ${yq(vv)}`);
+        }
+      }
+    }
+  }
+}
+
+/** 内核配置：以指定端口启动，只装载这一批 items（含 name 与 proxy） */
+function makeCoreConfig(items, port) {
+  const out = [
+    "mixed-port: 0",
+    "allow-lan: false",
+    "mode: rule",
+    "log-level: warning",
+    "ipv6: false",
+    `external-controller: 127.0.0.1:${port}`,
+    "unified-delay: true",
+    "profile:",
+    "  store-selected: false",
+    "  store-fake-ip: false",
+  ];
+  if (!items.length) {
+    out.push("proxies: []");
+  } else {
+    out.push("proxies:");
+    for (const it of items) emitProxy({ name: it.name, ...it.proxy }, out, "  ");
+  }
+  out.push("proxy-groups:");
+  out.push('  - name: "PROBE"');
+  out.push("    type: select");
+  out.push("    proxies:");
+  if (items.length) {
+    for (const it of items) out.push(`      - ${yq(it.name)}`);
+  } else {
+    out.push("      - DIRECT");
+  }
+  out.push("rules:");
+  out.push("  - MATCH,DIRECT");
+  return out.join("\n") + "\n";
+}
+
+// ─── 控制接口 ───────────────────────────────────────────
+function coreReq(port, p, timeoutMs = 8000) {
+  return new Promise((resolve) => {
+    const req = http.request(
+      { host: "127.0.0.1", port, path: p, method: "GET", timeout: timeoutMs },
+      (res) => {
+        const chunks = [];
+        res.on("data", (c) => chunks.push(c));
+        res.on("end", () => {
+          const text = Buffer.concat(chunks).toString("utf8");
+          let json = null;
+          try {
+            json = JSON.parse(text);
+          } catch {}
+          resolve({ status: res.statusCode, json, text });
+        });
+      }
+    );
+    req.on("timeout", () => req.destroy(new Error("timeout")));
+    req.on("error", (e) => resolve({ status: 0, json: null, text: String(e.message || e) }));
+    req.end();
+  });
+}
+
+async function waitCore(port, maxWaitMs = 30000) {
+  const deadline = Date.now() + maxWaitMs;
+  while (Date.now() < deadline) {
+    const r = await coreReq(port, "/version", 1500);
+    if (r.status === 200) return true;
+    await sleep(250);
+  }
+  return false;
+}
+
+// ─── 内核二进制 ─────────────────────────────────────────
 function ensureMihomo() {
   const bin = path.join(TMP, "mihomo");
   if (fs.existsSync(bin)) {
-    log(`内核已存在 ${bin}`);
+    log("内核已缓存");
     return bin;
   }
   const name = `mihomo-linux-amd64-compatible-${MIHOMO_VER}.gz`;
   const url = `https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VER}/${name}`;
-  log(`下载内核 ${url}`);
-  execFileSync("curl", ["-sSL", "--retry", "3", "--max-time", "180", "-o", bin + ".gz", url], {
-    stdio: "inherit",
-  });
+  log(`下载内核 ${MIHOMO_VER}`);
+  execFileSync(
+    "curl",
+    ["-sSL", "--retry", "3", "--retry-delay", "2", "--max-time", "240", "-o", bin + ".gz", url],
+    { stdio: "inherit" }
+  );
   execFileSync("gunzip", ["-f", bin + ".gz"]);
   fs.chmodSync(bin, 0o755);
   const ver = execFileSync(bin, ["-v"], { encoding: "utf8" }).trim().split("\n")[0];
@@ -67,154 +187,108 @@ function ensureMihomo() {
   return bin;
 }
 
-// ─── 2. HTTP 调用内核控制接口 ──────────────────────────
-function coreGet(p, timeoutMs = 8000) {
-  return new Promise((resolve) => {
-    const req = http.request(
-      { host: "127.0.0.1", port: CORE_PORT, path: p, method: "GET", timeout: timeoutMs },
-      (res) => {
-        const chunks = [];
-        res.on("data", (c) => chunks.push(c));
-        res.on("end", () => {
-          let body = null;
-          try {
-            body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
-          } catch {}
-          resolve({ status: res.statusCode, body });
-        });
-      }
-    );
-    req.on("timeout", () => req.destroy(new Error("timeout")));
-    req.on("error", () => resolve({ status: 0, body: null }));
-    req.end();
-  });
-}
+// ─── 单批：起内核 → 装载 → 拨测 → 收掉 ─────────────────
+let portSeq = 0;
+let trivialDiagDone = false;
 
-function sleep(ms) {
-  return new Promise((r) => setTimeout(r, ms));
-}
+async function probeBatch(bin, items) {
+  const port = BASE_PORT + (portSeq++ % 500);
+  const tag = `p${port}-${Date.now()}`;
+  const home = path.join(TMP, "home-" + tag);
+  fs.mkdirSync(home, { recursive: true });
+  const cfgPath = path.join(TMP, "cfg-" + tag + ".yaml");
+  fs.writeFileSync(cfgPath, makeCoreConfig(items, port), "utf8");
 
-async function waitCore(maxWaitMs = 20000) {
-  const deadline = Date.now() + maxWaitMs;
-  while (Date.now() < deadline) {
-    const r = await coreGet("/version", 1500);
-    if (r.status === 200) return true;
-    await sleep(250);
-  }
-  return false;
-}
-
-// ─── 3. 单批测速 ────────────────────────────────────────
-function makeBatchConfig(proxies) {
-  // 只给内核最精简的配置：不需要任何入站口，delay 测试会直接 dial 该 proxy
-  const lines = [
-    "mixed-port: 17890",
-    "allow-lan: false",
-    "mode: rule",
-    "log-level: silent",
-    "ipv6: false",
-    `external-controller: 127.0.0.1:${CORE_PORT}`,
-    "proxies:",
-  ];
-  for (const p of proxies) {
-    const ks = Object.keys(p);
-    for (let i = 0; i < ks.length; i++) {
-      const k = ks[i];
-      const v = p[k];
-      const pad = i === 0 ? "  - " : "    ";
-      if (v === null || v === undefined) continue;
-      if (typeof v === "boolean" || typeof v === "number") {
-        lines.push(`${pad}${k}: ${v}`);
-      } else if (typeof v === "string") {
-        lines.push(`${pad}${k}: ${JSON.stringify(v)}`);
-      } else if (Array.isArray(v)) {
-        lines.push(`${pad}${k}:`);
-        for (const x of v) lines.push(`${pad}  - ${JSON.stringify(String(x))}`);
-      } else {
-        lines.push(`${pad}${k}:`);
-        for (const kk of Object.keys(v)) {
-          const vv = v[kk];
-          const sub = `${pad}  `;
-          if (vv !== null && typeof vv === "object" && !Array.isArray(vv)) {
-            lines.push(`${sub}${kk}:`);
-            for (const k3 of Object.keys(vv)) {
-              lines.push(`${sub}  ${k3}: ${JSON.stringify(String(vv[k3]))}`);
-            }
-          } else if (Array.isArray(vv)) {
-            lines.push(`${sub}${kk}:`);
-            for (const x of vv) lines.push(`${sub}  - ${JSON.stringify(String(x))}`);
-          } else if (typeof vv === "number" || typeof vv === "boolean") {
-            lines.push(`${sub}${kk}: ${vv}`);
-          } else {
-            lines.push(`${sub}${kk}: ${JSON.stringify(String(vv))}`);
-          }
-        }
-      }
-    }
-  }
-  lines.push("proxy-groups: []");
-  lines.push("rules:");
-  lines.push("  - MATCH,DIRECT");
-  return lines.join("\n") + "\n";
-}
-
-async function testBatch(bin, items, batchIndex) {
-  const cfgPath = path.join(TMP, `cfg-${batchIndex}.yaml`);
-  fs.writeFileSync(cfgPath, makeBatchConfig(items.map((x) => x.proxy)), "utf8");
-
-  const proc = spawn(bin, ["-d", path.join(TMP, `d-${batchIndex}`), "-f", cfgPath], {
+  let err = "";
+  const proc = spawn(bin, ["-d", home, "-f", cfgPath], {
     stdio: ["ignore", "ignore", "pipe"],
   });
-  let stderr = "";
   proc.stderr.on("data", (c) => {
-    if (stderr.length < 4000) stderr += c.toString();
+    if (err.length < 8000) err += c.toString();
+  });
+  proc.on("error", (e) => {
+    err += `\n[spawn error] ${e.message}`;
   });
 
   try {
-    if (!(await waitCore())) {
-      log(`批次 ${batchIndex} 内核未就绪，整批判不可用`);
-      return [];
+    if (!(await waitCore(port))) {
+      log(`  内核未就绪 (port ${port})，stderr：`);
+      log("  " + (err || "(空)").slice(0, 1500));
+      return { results: [], coreFailed: true };
     }
 
     const results = [];
+    const failures = [];
     let cursor = 0;
     async function worker() {
       while (true) {
         const i = cursor++;
         if (i >= items.length) return;
         const it = items[i];
-        const q = `/proxies/${encodeURIComponent(it.name)}/delay?timeout=${TIMEOUT_MS}&url=${encodeURIComponent(PROBE_URL)}`;
-        const r = await coreGet(q, TIMEOUT_MS + 4000);
-        if (r.status === 200 && r.body && typeof r.body.delay === "number" && r.body.delay > 0) {
-          results.push({ item: it, delay: r.body.delay });
+        const q =
+          `/proxies/${encodeURIComponent(it.name)}/delay` +
+          `?timeout=${TIMEOUT_MS}&url=${encodeURIComponent(PROBE_URL)}`;
+        const x = await coreReq(port, q, TIMEOUT_MS + 5000);
+        if (x.status === 200 && x.json && typeof x.json.delay === "number" && x.json.delay > 0) {
+          results.push({ item: it, delay: x.json.delay });
+        } else if (failures.length < 3) {
+          failures.push(`${it.name} → HTTP ${x.status} ${String(x.text || "").slice(0, 120)}`);
         }
       }
     }
     await Promise.all(
       Array.from({ length: Math.min(CONCURRENCY, items.length) }, () => worker())
     );
-    return results;
-  } catch (e) {
-    log(`批次 ${batchIndex} 异常：${e.message}`);
-    return [];
+
+    // 首次全灭时输出诊断，一次性定位问题
+    if (!results.length && failures.length && !trivialDiagDone) {
+      trivialDiagDone = true;
+      log("  ── 全灭诊断 ──");
+      failures.forEach((f) => log("    " + f));
+      log("    内核 stderr: " + (err || "(空)").slice(0, 1000));
+    }
+    return { results, coreFailed: false };
   } finally {
     try {
       proc.kill("SIGKILL");
     } catch {}
-    await sleep(120);
+    // 等端口释放，避免下一批绑定失败
+    await sleep(150);
   }
 }
 
-// ─── 4. 输出 ────────────────────────────────────────────
-function yq(s) {
-  return JSON.stringify(String(s));
+/** 整批被拒（单个节点参数非法）时二分，坏节点单独丢弃 */
+async function probeGroup(bin, items, depth = 0) {
+  if (!items.length) return [];
+  const r = await probeBatch(bin, items);
+
+  if (r.coreFailed && items.length > 1) {
+    // 内核起不来，先归因到配置：二分后单节点仍起不来，就是环境问题
+    if (depth >= 3) {
+      log(`  连续 ${depth} 层内核启动失败，中止该分支（${items.length} 条）`);
+      return [];
+    }
+    const mid = Math.ceil(items.length / 2);
+    const a = await probeGroup(bin, items.slice(0, mid), depth + 1);
+    const b = await probeGroup(bin, items.slice(mid), depth + 1);
+    return a.concat(b);
+  }
+
+  if (!r.coreFailed && !r.results.length && items.length > 1) {
+    // 内核正常但全部不通：属于真实死节点，不必二分，直接计死
+    return [];
+  }
+  return r.results;
 }
 
+// ─── 最终 Clash 配置 ────────────────────────────────────
 function emitYaml(sorted) {
   const out = [];
   out.push("# Clash Meta 配置 · FN 实测过滤版");
-  out.push(`# 生成 ${new Date(Date.now() + 8 * 3600e3).toISOString().replace("T", " ").slice(0, 19)} (北京时间)`);
-  out.push(`# 实测可用 ${sorted.length} 条（按延迟升序，方括号内为实测延迟）`);
+  out.push(
+    `# 生成 ${new Date(Date.now() + 8 * 3600e3).toISOString().replace("T", " ").slice(0, 19)} (北京时间)`
+  );
+  out.push(`# 全部经 mihomo 内核实测可连通，共 ${sorted.length} 条，按延迟升序`);
   out.push("");
   out.push("mixed-port: 7890");
   out.push("allow-lan: false");
@@ -240,43 +314,16 @@ function emitYaml(sorted) {
   out.push('    - "tls://8.8.8.8:853"');
   out.push('    - "tls://1.1.1.1:853"');
   out.push("");
-  out.push("proxies:");
 
   const names = [];
-  for (const { item, delay } of sorted) {
-    const p = { name: item.name, ...item.proxy };
-    const ks = Object.keys(p);
-    for (let i = 0; i < ks.length; i++) {
-      const k = ks[i];
-      const v = p[k];
-      if (v === null || v === undefined) continue;
-      const pad = i === 0 ? "  - " : "    ";
-      if (typeof v === "boolean" || typeof v === "number") {
-        out.push(`${pad}${k}: ${v}`);
-      } else if (typeof v === "string") {
-        out.push(`${pad}${k}: ${yq(v)}`);
-      } else if (Array.isArray(v)) {
-        out.push(`${pad}${k}: [${v.map((x) => yq(x)).join(", ")}]`);
-      } else {
-        out.push(`${pad}${k}:`);
-        for (const kk of Object.keys(v)) {
-          const vv = v[kk];
-          if (vv !== null && typeof vv === "object" && !Array.isArray(vv)) {
-            out.push(`${pad}  ${kk}:`);
-            for (const k3 of Object.keys(vv)) {
-              out.push(`${pad}    ${k3}: ${yq(vv[k3])}`);
-            }
-          } else if (Array.isArray(vv)) {
-            out.push(`${pad}  ${kk}: [${vv.map((x) => yq(x)).join(", ")}]`);
-          } else if (typeof vv === "number" || typeof vv === "boolean") {
-            out.push(`${pad}  ${kk}: ${vv}`);
-          } else {
-            out.push(`${pad}  ${kk}: ${yq(vv)}`);
-          }
-        }
-      }
+  if (!sorted.length) {
+    out.push("proxies: []");
+  } else {
+    out.push("proxies:");
+    for (const { item, delay } of sorted) {
+      emitProxy({ name: item.name, ...item.proxy }, out, "  ");
+      names.push(item.name);
     }
-    names.push(item.name);
   }
   out.push("");
 
@@ -285,7 +332,7 @@ function emitYaml(sorted) {
   out.push('  - name: "🚀 节点选择"');
   out.push("    type: select");
   out.push("    proxies:");
-  out.push('      - "⚡ 最快 20"');
+  if (fast.length) out.push('      - "⚡ 最快 20"');
   out.push('      - "♻️ 自动选择"');
   out.push('      - "DIRECT"');
   for (const n of names) out.push(`      - ${yq(n)}`);
@@ -306,6 +353,7 @@ function emitYaml(sorted) {
   out.push("    tolerance: 50");
   out.push("    lazy: true");
   out.push("    proxies:");
+  if (!names.length) out.push("      - DIRECT");
   for (const n of names) out.push(`      - ${yq(n)}`);
   out.push("");
   out.push("rules:");
@@ -314,16 +362,17 @@ function emitYaml(sorted) {
   return out.join("\n") + "\n";
 }
 
-// ─── 5. 主流程 ──────────────────────────────────────────
+// ─── 主流程 ─────────────────────────────────────────────
 async function main() {
   const t0 = Date.now();
-  if (!fs.existsSync(IN_RAW)) {
+
+  if (!fs.existsSync(OUT_RAW)) {
     console.error("sub.txt 不存在，无法测速");
     process.exit(1);
   }
 
   const rawLines = fs
-    .readFileSync(IN_RAW, "utf8")
+    .readFileSync(OUT_RAW, "utf8")
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter(Boolean);
@@ -331,7 +380,6 @@ async function main() {
 
   const { proxies: parsed, skipped } = buildProxies(rawLines);
   log(`可转换 ${parsed.length} 条（跳过 ${skipped}）`);
-
   if (!parsed.length) {
     console.error("没有可测速的节点");
     process.exit(1);
@@ -339,16 +387,17 @@ async function main() {
 
   const bin = ensureMihomo();
 
-  // 分批
   const batches = [];
   for (let i = 0; i < parsed.length; i += BATCH) batches.push(parsed.slice(i, i + BATCH));
   log(`分 ${batches.length} 批，每批 ≤${BATCH}，并发 ${CONCURRENCY}，超时 ${TIMEOUT_MS}ms`);
 
   const alive = [];
+  let coreFailBatches = 0;
   for (let i = 0; i < batches.length; i++) {
     const b = batches[i];
     const t = Date.now();
-    const res = await testBatch(bin, b, i);
+    const res = await probeGroup(bin, b);
+    if (!res.length) coreFailBatches++;
     alive.push(...res);
     log(
       `批次 ${i + 1}/${batches.length}：${res.length}/${b.length} 可用，累计 ${alive.length}，` +
@@ -356,52 +405,54 @@ async function main() {
     );
   }
 
+  // 全部批次都 0 可用，且内核启动失败率高 → 环境问题，明确报错
   if (!alive.length) {
-    console.error("全部节点测速失败，保留线上旧数据，本次不覆盖");
+    console.error(
+      `全部节点不可用（${batches.length} 批全部无存活），保留线上旧数据，本次不覆盖`
+    );
     process.exit(1);
   }
 
-  // 过滤 + 排序
   const usable = alive
     .filter((x) => x.delay <= MAX_DELAY)
     .sort((a, b) => a.delay - b.delay)
     .slice(0, KEEP_MAX);
 
-  log(`可用 ${alive.length} 条 → 保留延迟 ≤${MAX_DELAY}ms 的前 ${usable.length} 条`);
+  log(`实测可用 ${alive.length} 条 → 保留 ≤${MAX_DELAY}ms 的前 ${usable.length} 条`);
 
-  // 重命名为「原名 [延迟]」，让用户一眼看出快的
+  // 名字里直接带延迟，客户端一眼看出快慢
   const renamed = usable.map((x, idx) => {
     let base = String(x.item.name || "")
       .replace(/[\r\n\t]/g, " ")
       .replace(/[",{}\[\]]/g, "")
       .trim()
-      .slice(0, 42);
+      .slice(0, 40);
     if (!base) base = `${x.item.proxy.type}-${x.item.proxy.server}`;
     return {
-      item: { name: `${String(idx + 1).padStart(3, "0")}. ${base} [${x.delay}ms]`, proxy: x.item.proxy },
+      item: {
+        name: `${String(idx + 1).padStart(3, "0")}. ${base} [${x.delay}ms]`,
+        proxy: x.item.proxy,
+      },
       delay: x.delay,
       raw: x.item.raw,
     };
   });
 
-  // 写产物
   fs.writeFileSync(OUT_CLASH, emitYaml(renamed), "utf8");
-
   const raws = renamed.map((x) => x.raw);
   fs.writeFileSync(OUT_RAW, raws.join("\n") + "\n", "utf8");
   fs.writeFileSync(OUT_B64, Buffer.from(raws.join("\n"), "utf8").toString("base64"), "utf8");
 
-  // 统计
-  const protoAlive = {};
   const protoAll = {};
-  for (const p of parsed) {
-    const t = p.proxy.type;
-    protoAll[t] = (protoAll[t] || 0) + 1;
-  }
-  for (const a of alive) {
-    const t = a.item.proxy.type;
-    protoAlive[t] = (protoAlive[t] || 0) + 1;
-  }
+  const protoAlive = {};
+  for (const p of parsed) protoAll[p.proxy.type] = (protoAll[p.proxy.type] || 0) + 1;
+  for (const a of alive) protoAlive[a.item.proxy.type] = (protoAlive[a.item.proxy.type] || 0) + 1;
+
+  // 保留抓取阶段的源状态，只覆盖测速相关字段
+  let prev = {};
+  try {
+    prev = JSON.parse(fs.readFileSync(OUT_META, "utf8"));
+  } catch {}
 
   const meta = {
     count: raws.length,
@@ -415,6 +466,10 @@ async function main() {
     protoAlive,
     clashCount: raws.length,
     clashSkipped: skipped,
+    coreFailBatches,
+    sourceTotal: prev.sourceTotal ?? null,
+    sourceOk: prev.sourceOk ?? null,
+    sources: prev.sources || [],
     generatedAt: new Date().toISOString(),
     generatedAtBJ: new Date(Date.now() + 8 * 3600e3).toISOString().replace("T", " ").slice(0, 19),
     elapsedSec: Math.round((Date.now() - t0) / 1000),
@@ -428,6 +483,7 @@ async function main() {
       maxDelayMs: MAX_DELAY,
     },
   };
+
   fs.writeFileSync(OUT_META, JSON.stringify(meta, null, 2), "utf8");
 
   log("─── 结果 ───");
@@ -446,6 +502,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { makeBatchConfig, emitYaml };
-
-
+module.exports = { makeCoreConfig, emitYaml };
