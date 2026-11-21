@@ -1,0 +1,63 @@
+name: FN daily crawl
+
+on:
+  schedule:
+    # 每天北京时间 06:10 抓一次（UTC 22:10）
+    - cron: "10 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fn-crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Crawl nodes
+        env:
+          FN_TIMEOUT_MS: "45000"
+          FN_CONCURRENCY: "8"
+        run: node fetch.js
+
+      - name: Commit results
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sub.txt sub.base64.txt meta.json
+          if git diff --staged --quiet; then
+            echo "无变更，跳过提交"
+          else
+            COUNT=$(node -e "console.log(require('./meta.json').count)")
+            git commit -m "chore: refresh nodes (${COUNT})"
+            git push
+          fi
+
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f meta.json ]; then
+            node -e "
+              const m=require('./meta.json');
+              console.log('### FN crawl');
+              console.log('| 项 | 值 |');
+              console.log('|---|---|');
+              console.log('| 唯一节点 | '+m.count+' |');
+              console.log('| 源成功 | '+m.sourceOk+'/'+m.sourceTotal+' |');
+              console.log('| 耗时 | '+m.elapsedSec+'s |');
+              console.log('| 北京时间 | '+m.generatedAtBJ+' |');
+            " >> $GITHUB_STEP_SUMMARY
+          fi
