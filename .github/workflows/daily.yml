@@ -16,7 +16,7 @@ concurrency:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 25
 
     steps:
       - name: Checkout
@@ -33,14 +33,20 @@ jobs:
           FN_CONCURRENCY: "8"
         run: node fetch.js
 
-      - name: Speed test and filter
+      - name: Speed test funnel
         env:
-          SPEED_BATCH: "400"
-          SPEED_CONCURRENCY: "100"
-          SPEED_TIMEOUT: "2500"
-          SPEED_MAX_DELAY: "3000"
-          SPEED_KEEP_MAX: "300"
           MIHOMO_VERSION: "v1.19.34"
+          # 阶段1 TCP 探活
+          TCP_CONCURRENCY: "500"
+          TCP_TIMEOUT: "1200"
+          # 阶段2 真实拨测
+          PROBE_CONCURRENCY: "100"
+          PROBE_TIMEOUT: "2200"
+          PROBE_BATCH: "500"
+          # 阶段3 发布
+          PUBLISH_COUNT: "50"
+          MAX_DELAY_MS: "3000"
+          MIN_ALIVE: "30"
         run: node speedtest.js
 
       - name: Commit results
@@ -62,21 +68,23 @@ jobs:
           if [ -f meta.json ]; then
             node -e "
               const m=require('./meta.json');
-              console.log('### FN crawl + speedtest');
-              console.log('| 项 | 值 |');
+              console.log('### FN 抓取 + 测速漏斗');
+              console.log('');
+              console.log('| 阶段 | 数量 |');
               console.log('|---|---|');
-              console.log('| 抓取原始 | '+(m.measuredTotal||m.count)+' |');
-              console.log('| 实测可用 | '+(m.aliveCount||0)+' |');
-              console.log('| 发布条数 | '+(m.publishedCount||m.count)+' |');
-              console.log('| 最快延迟 | '+(m.fastestMs||'-')+' ms |');
-              console.log('| 中位延迟 | '+(m.medianMs||'-')+' ms |');
-              console.log('| 耗时 | '+m.elapsedSec+'s |');
-              console.log('| 北京时间 | '+m.generatedAtBJ+' |');
+              console.log('| 抓取去重 | '+(m.rawTotal||m.count)+' |');
+              console.log('| TCP 端口可达 | '+(m.tcpAlive||'-')+' |');
+              console.log('| 实测能上外网 | '+(m.measuredAlive||'-')+' |');
+              console.log('| 最终发布 | '+(m.published||m.count)+' |');
+              console.log('');
+              console.log('发布节点的延迟：最快 '+m.fastestMs+'ms ｜ 中位 '+m.medianMs+'ms ｜ 最慢 '+m.slowestMs+'ms');
+              console.log('');
+              console.log('总耗时 '+m.elapsedSec+'s ｜ 数据时间 '+m.generatedAtBJ+'（北京）');
               if (m.protoAlive && m.protoAll) {
                 console.log('');
-                console.log('**协议存活率**');
+                console.log('**各协议实测存活率**');
                 console.log('');
-                console.log('| 协议 | 可用/总数 |');
+                console.log('| 协议 | 存活/抓取 |');
                 console.log('|---|---|');
                 Object.keys(m.protoAlive).sort((a,b)=>m.protoAlive[b]-m.protoAlive[a]).forEach(k=>{
                   console.log('| '+k+' | '+m.protoAlive[k]+'/'+m.protoAll[k]+' |');
