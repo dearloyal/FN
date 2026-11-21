@@ -1,25 +1,28 @@
 /**
- * FN 节点测速过滤（在 GitHub Actions 中运行）
+ * FN 节点测速过滤 · 两阶段漏斗
  *
- * 工作方式：
- *   1. 下载 mihomo 内核（Clash Meta 官方二进制）
- *   2. 分批把节点写成独立配置，每批启动一个内核实例
- *   3. 用 `GET /proxies/{name}/delay` 逐个实测——真实建立代理连接访问
- *      generate_204，而不是 TCP 探活
- *   4. 只保留实测通过的节点，按延迟升序写回 clash.yaml / sub.txt / sub.base64.txt
- *   5. meta.json 记录原始条数、实测可用条数、各协议存活率
+ * 为什么要漏斗：一万多条节点全部真实拨测，在 GitHub Actions 上要跑 40 分钟，
+ * 而且绝大部分是死节点，白烧时间。所以先用 TCP 探活把范围压下来。
  *
- * 关键设计：
- *   · 每批独立的 `-d` 工作目录，必须 mkdir 否则内核会启动即退出
- *   · 每批用不同控制端口，避免上一批的 TIME_WAIT 影响下一批绑定
- *   · 单批配置被拒（个别节点参数非法）时二分切分，坏节点单独丢弃，
- *     不会因为一个坏节点丢掉整批
- *   · 存活数为 0 时判定失败退出，绝不覆盖线上产物
+ * 阶段 1 · TCP 探活（廉价）
+ *   直接对 server:port 建 TCP 连接，500 并发，1.2 秒超时。
+ *   这一步只能证明"端口开着"，不能证明代理能用，但足以剔除 80% 以上的死节点。
+ *
+ * 阶段 2 · mihomo 真实拨测（准确）
+ *   只对阶段 1 存活的节点真实建立代理连接、访问 generate_204。
+ *   这一步才是"能不能上外网"的判定，并按实测延迟排序。
+ *
+ * 阶段 3 · 发布
+ *   取最快 N 条（默认 50），名字里直接写延迟，用户装进去就是能用的。
+ *
+ * 若阶段 2 存活数低于下限（默认 30），自动回退到"全量真实拨测"的部分批次，
+ * 保证不会因为探活误杀而给出一个空订阅。
  */
 
 const fs = require("fs");
 const path = require("path");
 const os = require("os");
+const net = require("net");
 const http = require("http");
 const { execFileSync, spawn } = require("child_process");
 const { buildProxies } = require("./clash");
@@ -30,31 +33,36 @@ const OUT_B64 = path.join(ROOT, "sub.base64.txt");
 const OUT_CLASH = path.join(ROOT, "clash.yaml");
 const OUT_META = path.join(ROOT, "meta.json");
 
-// ─── 可调参数 ───────────────────────────────────────────
+// ─── 参数 ───────────────────────────────────────────────
 const MIHOMO_VER = process.env.MIHOMO_VERSION || "v1.19.34";
-const BATCH = Math.max(20, Number(process.env.SPEED_BATCH || 300));
-const CONCURRENCY = Math.max(1, Number(process.env.SPEED_CONCURRENCY || 60));
-const TIMEOUT_MS = Math.max(800, Number(process.env.SPEED_TIMEOUT || 2500));
-const PROBE_URL = process.env.SPEED_URL || "http://cp.cloudflare.com/generate_204";
-const KEEP_MAX = Math.max(1, Number(process.env.SPEED_KEEP_MAX || 300));
-const MAX_DELAY = Math.max(100, Number(process.env.SPEED_MAX_DELAY || 3000));
-const BASE_PORT = Number(process.env.SPEED_BASE_PORT || 19100);
 
+// 阶段 1：TCP 探活
+const TCP_CONCURRENCY = Number(process.env.TCP_CONCURRENCY || 500);
+const TCP_TIMEOUT = Number(process.env.TCP_TIMEOUT || 1200);
+
+// 阶段 2：真实拨测
+const PROBE_CONCURRENCY = Number(process.env.PROBE_CONCURRENCY || 100);
+const PROBE_TIMEOUT = Number(process.env.PROBE_TIMEOUT || 2200);
+const PROBE_URL = process.env.PROBE_URL || "http://cp.cloudflare.com/generate_204";
+const PROBE_BATCH = Number(process.env.PROBE_BATCH || 500);
+
+// 阶段 3：发布
+const PUBLISH_COUNT = Number(process.env.PUBLISH_COUNT || 50);
+const MAX_DELAY = Number(process.env.MAX_DELAY_MS || 3000);
+const MIN_ALIVE = Number(process.env.MIN_ALIVE || 30);
+
+const BASE_PORT = Number(process.env.CORE_BASE_PORT || 19100)
 const TMP = path.join(os.tmpdir(), "fn-speed");
 fs.mkdirSync(TMP, { recursive: true });
 
-function log(msg) {
-  console.log(`[${new Date().toISOString().slice(11, 19)}] ${msg}`);
+const t0 = Date.now();
+function log(m) {
+  console.log(`[${new Date().toISOString().slice(11, 19)}] [${((Date.now() - t0) / 1000).toFixed(0)}s] ${m}`);
 }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function sleep(ms) {
-  return new Promise((r) => setTimeout(r, ms));
-}
-
-// ─── YAML 片段输出 ──────────────────────────────────────
-function yq(s) {
-  return JSON.stringify(String(s));
-}
+// ─── YAML 输出 ──────────────────────────────────────────
+const yq = (s) => JSON.stringify(String(s));
 
 function emitProxy(p, out, pad) {
   const ks = Object.keys(p);
@@ -68,10 +76,9 @@ function emitProxy(p, out, pad) {
     } else if (typeof v === "string") {
       out.push(`${head}${k}: ${yq(v)}`);
     } else if (Array.isArray(v)) {
-      const inline = "[" + v.map((x) => yq(x)).join(", ") + "]";
-      if (inline.length < 200) {
-        out.push(`${head}${k}: ${inline}`);
-      } else {
+      const inline = "[" + v.map(yq).join(", ") + "]";
+      if (inline.length < 200) out.push(`${head}${k}: ${inline}`);
+      else {
         out.push(`${head}${k}:`);
         for (const x of v) out.push(`${pad}    - ${yq(x)}`);
       }
@@ -84,7 +91,7 @@ function emitProxy(p, out, pad) {
           out.push(`${sub}${kk}:`);
           for (const k3 of Object.keys(vv)) out.push(`${sub}  ${k3}: ${yq(vv[k3])}`);
         } else if (Array.isArray(vv)) {
-          out.push(`${sub}${kk}: [${vv.map((x) => yq(x)).join(", ")}]`);
+          out.push(`${sub}${kk}: [${vv.map(yq).join(", ")}]`);
         } else if (typeof vv === "number" || typeof vv === "boolean") {
           out.push(`${sub}${kk}: ${vv}`);
         } else if (vv === null || vv === undefined) {
@@ -97,7 +104,6 @@ function emitProxy(p, out, pad) {
   }
 }
 
-/** 内核配置：以指定端口启动，只装载这一批 items（含 name 与 proxy） */
 function makeCoreConfig(items, port) {
   const out = [
     "mixed-port: 0",
@@ -111,9 +117,8 @@ function makeCoreConfig(items, port) {
     "  store-selected: false",
     "  store-fake-ip: false",
   ];
-  if (!items.length) {
-    out.push("proxies: []");
-  } else {
+  if (!items.length) out.push("proxies: []");
+  else {
     out.push("proxies:");
     for (const it of items) emitProxy({ name: it.name, ...it.proxy }, out, "  ");
   }
@@ -121,26 +126,70 @@ function makeCoreConfig(items, port) {
   out.push('  - name: "PROBE"');
   out.push("    type: select");
   out.push("    proxies:");
-  if (items.length) {
-    for (const it of items) out.push(`      - ${yq(it.name)}`);
-  } else {
-    out.push("      - DIRECT");
-  }
+  if (items.length) for (const it of items) out.push(`      - ${yq(it.name)}`);
+  else out.push("      - DIRECT");
   out.push("rules:");
   out.push("  - MATCH,DIRECT");
   return out.join("\n") + "\n";
 }
 
-// ─── 控制接口 ───────────────────────────────────────────
-function coreReq(port, p, timeoutMs = 8000) {
+// ─── 阶段 1：TCP 探活 ───────────────────────────────────
+function tcpProbe(host, port, timeoutMs) {
+  return new Promise((resolve) => {
+    const sock = new net.Socket();
+    let done = false;
+    const finish = (ok) => {
+      if (done) return;
+      done = true;
+      try {
+        sock.destroy();
+      } catch {}
+      resolve(ok);
+    };
+    sock.setTimeout(timeoutMs);
+    sock.once("connect", () => finish(true));
+    sock.once("timeout", () => finish(false));
+    sock.once("error", () => finish(false));
+    try {
+      sock.connect(port, host);
+    } catch {
+      finish(false);
+    }
+  });
+}
+
+async function stage1(items) {
+  const alive = [];
+  let cursor = 0;
+  let done = 0;
+  const total = items.length;
+
+  async function worker() {
+    while (true) {
+      const i = cursor++;
+      if (i >= total) return;
+      const it = items[i];
+      const ok = await tcpProbe(it.proxy.server, it.proxy.port, TCP_TIMEOUT);
+      if (ok) alive.push(it);
+      if (++done % 1000 === 0) {
+        log(`  探活进度 ${done}/${total}，存活 ${alive.length}`);
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(TCP_CONCURRENCY, total) }, () => worker()));
+  return alive;
+}
+
+// ─── 阶段 2：mihomo 真实拨测 ────────────────────────────
+function coreGet(port, p, timeoutMs) {
   return new Promise((resolve) => {
     const req = http.request(
       { host: "127.0.0.1", port, path: p, method: "GET", timeout: timeoutMs },
       (res) => {
-        const chunks = [];
-        res.on("data", (c) => chunks.push(c));
+        const c = [];
+        res.on("data", (x) => c.push(x));
         res.on("end", () => {
-          const text = Buffer.concat(chunks).toString("utf8");
+          const text = Buffer.concat(c).toString("utf8");
           let json = null;
           try {
             json = JSON.parse(text);
@@ -150,22 +199,21 @@ function coreReq(port, p, timeoutMs = 8000) {
       }
     );
     req.on("timeout", () => req.destroy(new Error("timeout")));
-    req.on("error", (e) => resolve({ status: 0, json: null, text: String(e.message || e) }));
+    req.on("error", () => resolve({ status: 0, json: null, text: "" }));
     req.end();
   });
 }
 
-async function waitCore(port, maxWaitMs = 30000) {
-  const deadline = Date.now() + maxWaitMs;
-  while (Date.now() < deadline) {
-    const r = await coreReq(port, "/version", 1500);
+async function waitCore(port, maxMs = 25000) {
+  const end = Date.now() + maxMs;
+  while (Date.now() < end) {
+    const r = await coreGet(port, "/version", 1200);
     if (r.status === 200) return true;
-    await sleep(250);
+    await sleep(200);
   }
   return false;
 }
 
-// ─── 内核二进制 ─────────────────────────────────────────
 function ensureMihomo() {
   const bin = path.join(TMP, "mihomo");
   if (fs.existsSync(bin)) {
@@ -182,43 +230,33 @@ function ensureMihomo() {
   );
   execFileSync("gunzip", ["-f", bin + ".gz"]);
   fs.chmodSync(bin, 0o755);
-  const ver = execFileSync(bin, ["-v"], { encoding: "utf8" }).trim().split("\n")[0];
-  log(`内核就绪：${ver}`);
+  log(`内核就绪：${execFileSync(bin, ["-v"], { encoding: "utf8" }).trim().split("\n")[0]}`);
   return bin;
 }
 
-// ─── 单批：起内核 → 装载 → 拨测 → 收掉 ─────────────────
 let portSeq = 0;
-let trivialDiagDone = false;
 
 async function probeBatch(bin, items) {
-  const port = BASE_PORT + (portSeq++ % 500);
-  const tag = `p${port}-${Date.now()}`;
-  const home = path.join(TMP, "home-" + tag);
+  const port = BASE_PORT + (portSeq++ % 400);
+  const tag = `p${port}-${portSeq}`;
+  const home = path.join(TMP, "h-" + tag);
   fs.mkdirSync(home, { recursive: true });
-  const cfgPath = path.join(TMP, "cfg-" + tag + ".yaml");
-  fs.writeFileSync(cfgPath, makeCoreConfig(items, port), "utf8");
+  const cfg = path.join(TMP, "c-" + tag + ".yaml");
+  fs.writeFileSync(cfg, makeCoreConfig(items, port), "utf8");
 
   let err = "";
-  const proc = spawn(bin, ["-d", home, "-f", cfgPath], {
-    stdio: ["ignore", "ignore", "pipe"],
-  });
+  const proc = spawn(bin, ["-d", home, "-f", cfg], { stdio: ["ignore", "ignore", "pipe"] });
   proc.stderr.on("data", (c) => {
-    if (err.length < 8000) err += c.toString();
-  });
-  proc.on("error", (e) => {
-    err += `\n[spawn error] ${e.message}`;
+    if (err.length < 6000) err += c.toString();
   });
 
   try {
     if (!(await waitCore(port))) {
-      log(`  内核未就绪 (port ${port})，stderr：`);
-      log("  " + (err || "(空)").slice(0, 1500));
-      return { results: [], coreFailed: true };
+      log(`  内核启动失败（端口 ${port}）：${(err || "(无输出)").slice(0, 600)}`);
+      return null; // null = 内核问题，交给调用方二分
     }
 
     const results = [];
-    const failures = [];
     let cursor = 0;
     async function worker() {
       while (true) {
@@ -227,201 +265,197 @@ async function probeBatch(bin, items) {
         const it = items[i];
         const q =
           `/proxies/${encodeURIComponent(it.name)}/delay` +
-          `?timeout=${TIMEOUT_MS}&url=${encodeURIComponent(PROBE_URL)}`;
-        const x = await coreReq(port, q, TIMEOUT_MS + 5000);
-        if (x.status === 200 && x.json && typeof x.json.delay === "number" && x.json.delay > 0) {
-          results.push({ item: it, delay: x.json.delay });
-        } else if (failures.length < 3) {
-          failures.push(`${it.name} → HTTP ${x.status} ${String(x.text || "").slice(0, 120)}`);
+          `?timeout=${PROBE_TIMEOUT}&url=${encodeURIComponent(PROBE_URL)}`;
+        const r = await coreGet(port, q, PROBE_TIMEOUT + 4000);
+        if (r.status === 200 && r.json && typeof r.json.delay === "number" && r.json.delay > 0) {
+          results.push({ item: it, delay: r.json.delay });
         }
       }
     }
     await Promise.all(
-      Array.from({ length: Math.min(CONCURRENCY, items.length) }, () => worker())
+      Array.from({ length: Math.min(PROBE_CONCURRENCY, items.length) }, () => worker())
     );
-
-    // 首次全灭时输出诊断，一次性定位问题
-    if (!results.length && failures.length && !trivialDiagDone) {
-      trivialDiagDone = true;
-      log("  ── 全灭诊断 ──");
-      failures.forEach((f) => log("    " + f));
-      log("    内核 stderr: " + (err || "(空)").slice(0, 1000));
-    }
-    return { results, coreFailed: false };
+    return results;
   } finally {
     try {
       proc.kill("SIGKILL");
     } catch {}
-    // 等端口释放，避免下一批绑定失败
-    await sleep(150);
+    await sleep(100);
   }
 }
 
-/** 整批被拒（单个节点参数非法）时二分，坏节点单独丢弃 */
-async function probeGroup(bin, items, depth = 0) {
+async function stage2(bin, items, depth = 0) {
   if (!items.length) return [];
   const r = await probeBatch(bin, items);
 
-  if (r.coreFailed && items.length > 1) {
-    // 内核起不来，先归因到配置：二分后单节点仍起不来，就是环境问题
-    if (depth >= 3) {
-      log(`  连续 ${depth} 层内核启动失败，中止该分支（${items.length} 条）`);
-      return [];
-    }
+  if (r === null) {
+    // 内核起不来：二分定位坏配置
+    if (items.length === 1 || depth >= 4) return [];
     const mid = Math.ceil(items.length / 2);
-    const a = await probeGroup(bin, items.slice(0, mid), depth + 1);
-    const b = await probeGroup(bin, items.slice(mid), depth + 1);
+    const a = await stage2(bin, items.slice(0, mid), depth + 1);
+    const b = await stage2(bin, items.slice(mid), depth + 1);
     return a.concat(b);
   }
-
-  if (!r.coreFailed && !r.results.length && items.length > 1) {
-    // 内核正常但全部不通：属于真实死节点，不必二分，直接计死
-    return [];
-  }
-  return r.results;
+  return r;
 }
 
-// ─── 最终 Clash 配置 ────────────────────────────────────
-function emitYaml(sorted) {
-  const out = [];
-  out.push("# Clash Meta 配置 · FN 实测过滤版");
-  out.push(
-    `# 生成 ${new Date(Date.now() + 8 * 3600e3).toISOString().replace("T", " ").slice(0, 19)} (北京时间)`
-  );
-  out.push(`# 全部经 mihomo 内核实测可连通，共 ${sorted.length} 条，按延迟升序`);
-  out.push("");
-  out.push("mixed-port: 7890");
-  out.push("allow-lan: false");
-  out.push("mode: rule");
-  out.push("log-level: warning");
-  out.push("ipv6: false");
-  out.push("unified-delay: true");
-  out.push("tcp-concurrent: true");
-  out.push("external-controller: 127.0.0.1:9090");
-  out.push("");
-  out.push("dns:");
-  out.push("  enable: true");
-  out.push("  ipv6: false");
-  out.push("  enhanced-mode: fake-ip");
-  out.push('  fake-ip-range: "198.18.0.1/16"');
-  out.push("  fake-ip-filter:");
-  out.push('    - "*.lan"');
-  out.push('    - "*.local"');
-  out.push("  nameserver:");
-  out.push('    - "223.5.5.5"');
-  out.push('    - "119.29.29.29"');
-  out.push("  fallback:");
-  out.push('    - "tls://8.8.8.8:853"');
-  out.push('    - "tls://1.1.1.1:853"');
-  out.push("");
+// ─── 最终配置 ───────────────────────────────────────────
+function emitYaml(list) {
+  const o = [];
+  o.push("# Clash Meta · FN 实测可用节点");
+  o.push(`# ${new Date(Date.now() + 8 * 3600e3).toISOString().replace("T", " ").slice(0, 19)} 北京时间`);
+  o.push(`# 共 ${list.length} 条，全部经内核实测可连通，按延迟升序编号`);
+  o.push("");
+  o.push("mixed-port: 7890");
+  o.push("allow-lan: false");
+  o.push("mode: rule");
+  o.push("log-level: warning");
+  o.push("ipv6: false");
+  o.push("unified-delay: true");
+  o.push("tcp-concurrent: true");
+  o.push("external-controller: 127.0.0.1:9090");
+  o.push("");
+  o.push("dns:");
+  o.push("  enable: true");
+  o.push("  ipv6: false");
+  o.push("  enhanced-mode: fake-ip");
+  o.push('  fake-ip-range: "198.18.0.1/16"');
+  o.push("  fake-ip-filter:");
+  o.push('    - "*.lan"');
+  o.push('    - "*.local"');
+  o.push("  nameserver:");
+  o.push('    - "223.5.5.5"');
+  o.push('    - "119.29.29.29"');
+  o.push("");
 
   const names = [];
-  if (!sorted.length) {
-    out.push("proxies: []");
-  } else {
-    out.push("proxies:");
-    for (const { item, delay } of sorted) {
-      emitProxy({ name: item.name, ...item.proxy }, out, "  ");
+  if (!list.length) o.push("proxies: []");
+  else {
+    o.push("proxies:");
+    for (const { item } of list) {
+      emitProxy({ name: item.name, ...item.proxy }, o, "  ");
       names.push(item.name);
     }
   }
-  out.push("");
+  o.push("");
 
-  const fast = names.slice(0, Math.min(20, names.length));
-  out.push("proxy-groups:");
-  out.push('  - name: "🚀 节点选择"');
-  out.push("    type: select");
-  out.push("    proxies:");
-  if (fast.length) out.push('      - "⚡ 最快 20"');
-  out.push('      - "♻️ 自动选择"');
-  out.push('      - "DIRECT"');
-  for (const n of names) out.push(`      - ${yq(n)}`);
-  out.push("");
-  if (fast.length) {
-    out.push('  - name: "⚡ 最快 20"');
-    out.push("    type: fallback");
-    out.push("    url: http://cp.cloudflare.com/generate_204");
-    out.push("    interval: 300");
-    out.push("    proxies:");
-    for (const n of fast) out.push(`      - ${yq(n)}`);
-    out.push("");
+  const fastest = names.slice(0, Math.min(10, names.length));
+  o.push("proxy-groups:");
+  o.push('  - name: "🚀 节点选择"');
+  o.push("    type: select");
+  o.push("    proxies:");
+  if (fastest.length) o.push('      - "⚡ 最快 10"');
+  o.push('      - "♻️ 自动选择"');
+  o.push('      - "DIRECT"');
+  for (const n of names) o.push(`      - ${yq(n)}`);
+  o.push("");
+  if (fastest.length) {
+    o.push('  - name: "⚡ 最快 10"');
+    o.push("    type: fallback");
+    o.push("    url: http://cp.cloudflare.com/generate_204");
+    o.push("    interval: 300");
+    o.push("    proxies:");
+    for (const n of fastest) o.push(`      - ${yq(n)}`);
+    o.push("");
   }
-  out.push('  - name: "♻️ 自动选择"');
-  out.push("    type: url-test");
-  out.push("    url: http://cp.cloudflare.com/generate_204");
-  out.push("    interval: 600");
-  out.push("    tolerance: 50");
-  out.push("    lazy: true");
-  out.push("    proxies:");
-  if (!names.length) out.push("      - DIRECT");
-  for (const n of names) out.push(`      - ${yq(n)}`);
-  out.push("");
-  out.push("rules:");
-  out.push('  - "GEOIP,CN,DIRECT"');
-  out.push('  - "MATCH,🚀 节点选择"');
-  return out.join("\n") + "\n";
+  o.push('  - name: "♻️ 自动选择"');
+  o.push("    type: url-test");
+  o.push("    url: http://cp.cloudflare.com/generate_204");
+  o.push("    interval: 600");
+  o.push("    tolerance: 50");
+  o.push("    lazy: true");
+  o.push("    proxies:");
+  if (!names.length) o.push("      - DIRECT");
+  for (const n of names) o.push(`      - ${yq(n)}`);
+  o.push("");
+  o.push("rules:");
+  o.push('  - "GEOIP,CN,DIRECT"');
+  o.push('  - "MATCH,🚀 节点选择"');
+  return o.join("\n") + "\n";
 }
 
 // ─── 主流程 ─────────────────────────────────────────────
 async function main() {
-  const t0 = Date.now();
-
   if (!fs.existsSync(OUT_RAW)) {
-    console.error("sub.txt 不存在，无法测速");
+    console.error("sub.txt 不存在");
     process.exit(1);
   }
 
-  const rawLines = fs
+  const lines = fs
     .readFileSync(OUT_RAW, "utf8")
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter(Boolean);
-  log(`原始节点 ${rawLines.length} 条`);
+  log(`原始节点 ${lines.length}`);
 
-  const { proxies: parsed, skipped } = buildProxies(rawLines);
-  log(`可转换 ${parsed.length} 条（跳过 ${skipped}）`);
-  if (!parsed.length) {
-    console.error("没有可测速的节点");
+  const { proxies: parsed, skipped } = buildProxies(lines);
+  log(`可解析 ${parsed.length}（跳过 ${skipped}）`);
+  if (!parsed.length) process.exit(1);
+
+  // ── 阶段 1 ──
+  log(`阶段 1 · TCP 探活（并发 ${TCP_CONCURRENCY}，超时 ${TCP_TIMEOUT}ms）`);
+  const t1 = Date.now();
+  const tcpAlive = await stage1(parsed);
+  log(`阶段 1 完成：${tcpAlive.length}/${parsed.length} 端口可达，${((Date.now() - t1) / 1000).toFixed(0)}s`);
+
+  if (!tcpAlive.length) {
+    console.error("TCP 探活全灭，疑似 runner 网络异常，保留旧数据");
     process.exit(1);
   }
 
+  // ── 阶段 2 ──
   const bin = ensureMihomo();
+  let candidates = tcpAlive;
+  log(`阶段 2 · 真实拨测 ${candidates.length} 条（并发 ${PROBE_CONCURRENCY}，超时 ${PROBE_TIMEOUT}ms）`);
+  const t2 = Date.now();
 
   const batches = [];
-  for (let i = 0; i < parsed.length; i += BATCH) batches.push(parsed.slice(i, i + BATCH));
-  log(`分 ${batches.length} 批，每批 ≤${BATCH}，并发 ${CONCURRENCY}，超时 ${TIMEOUT_MS}ms`);
-
-  const alive = [];
-  let coreFailBatches = 0;
-  for (let i = 0; i < batches.length; i++) {
-    const b = batches[i];
-    const t = Date.now();
-    const res = await probeGroup(bin, b);
-    if (!res.length) coreFailBatches++;
-    alive.push(...res);
-    log(
-      `批次 ${i + 1}/${batches.length}：${res.length}/${b.length} 可用，累计 ${alive.length}，` +
-        `${((Date.now() - t) / 1000).toFixed(1)}s`
-    );
+  for (let i = 0; i < candidates.length; i += PROBE_BATCH) {
+    batches.push(candidates.slice(i, i + PROBE_BATCH));
   }
 
-  // 全部批次都 0 可用，且内核启动失败率高 → 环境问题，明确报错
+  let alive = [];
+  for (let i = 0; i < batches.length; i++) {
+    const res = await stage2(bin, batches[i]);
+    alive.push(...res);
+    log(`  批次 ${i + 1}/${batches.length}：${res.length}/${batches[i].length} 可用，累计 ${alive.length}`);
+  }
+
+  // 回退：探活误杀导致太少时，对原始列表做抽样真实拨测补量
+  if (alive.length < MIN_ALIVE) {
+    log(`实测仅 ${alive.length} 条（低于 ${MIN_ALIVE}），启动回退补测`);
+    const seen = new Set(alive.map((x) => x.item.name));
+    const rest = parsed.filter((p) => !seen.has(p.name)).slice(0, 3000);
+    log(`  回退补测 ${rest.length} 条`);
+    const reBatches = [];
+    for (let i = 0; i < rest.length; i += PROBE_BATCH) reBatches.push(rest.slice(i, i + PROBE_BATCH));
+    for (let i = 0; i < reBatches.length; i++) {
+      const res = await stage2(bin, reBatches[i]);
+      alive.push(...res);
+      log(`  补测 ${i + 1}/${reBatches.length}：+${res.length}，累计 ${alive.length}`);
+      if (alive.length >= MIN_ALIVE * 3) {
+        log("  已达补测目标，提前结束");
+        break;
+      }
+    }
+  }
+
+  log(`阶段 2 完成：${alive.length} 条实测可用，${((Date.now() - t2) / 1000).toFixed(0)}s`);
+
   if (!alive.length) {
-    console.error(
-      `全部节点不可用（${batches.length} 批全部无存活），保留线上旧数据，本次不覆盖`
-    );
+    console.error("真实拨测全灭，保留旧数据");
     process.exit(1);
   }
 
-  const usable = alive
+  // ── 阶段 3 ──
+  const final = alive
     .filter((x) => x.delay <= MAX_DELAY)
     .sort((a, b) => a.delay - b.delay)
-    .slice(0, KEEP_MAX);
+    .slice(0, PUBLISH_COUNT);
 
-  log(`实测可用 ${alive.length} 条 → 保留 ≤${MAX_DELAY}ms 的前 ${usable.length} 条`);
+  log(`阶段 3 · 发布前 ${final.length} 条（≤${MAX_DELAY}ms）`);
 
-  // 名字里直接带延迟，客户端一眼看出快慢
-  const renamed = usable.map((x, idx) => {
+  const renamed = final.map((x, i) => {
     let base = String(x.item.name || "")
       .replace(/[\r\n\t]/g, " ")
       .replace(/[",{}\[\]]/g, "")
@@ -429,10 +463,7 @@ async function main() {
       .slice(0, 40);
     if (!base) base = `${x.item.proxy.type}-${x.item.proxy.server}`;
     return {
-      item: {
-        name: `${String(idx + 1).padStart(3, "0")}. ${base} [${x.delay}ms]`,
-        proxy: x.item.proxy,
-      },
+      item: { name: `${String(i + 1).padStart(2, "0")}. ${base} [${x.delay}ms]`, proxy: x.item.proxy },
       delay: x.delay,
       raw: x.item.raw,
     };
@@ -448,7 +479,6 @@ async function main() {
   for (const p of parsed) protoAll[p.proxy.type] = (protoAll[p.proxy.type] || 0) + 1;
   for (const a of alive) protoAlive[a.item.proxy.type] = (protoAlive[a.item.proxy.type] || 0) + 1;
 
-  // 保留抓取阶段的源状态，只覆盖测速相关字段
   let prev = {};
   try {
     prev = JSON.parse(fs.readFileSync(OUT_META, "utf8"));
@@ -456,9 +486,10 @@ async function main() {
 
   const meta = {
     count: raws.length,
-    measuredTotal: parsed.length,
-    aliveCount: alive.length,
-    publishedCount: raws.length,
+    rawTotal: parsed.length,
+    tcpAlive: tcpAlive.length,
+    measuredAlive: alive.length,
+    published: raws.length,
     fastestMs: renamed.length ? renamed[0].delay : null,
     medianMs: renamed.length ? renamed[Math.floor(renamed.length / 2)].delay : null,
     slowestMs: renamed.length ? renamed[renamed.length - 1].delay : null,
@@ -466,33 +497,24 @@ async function main() {
     protoAlive,
     clashCount: raws.length,
     clashSkipped: skipped,
-    coreFailBatches,
     sourceTotal: prev.sourceTotal ?? null,
     sourceOk: prev.sourceOk ?? null,
     sources: prev.sources || [],
     generatedAt: new Date().toISOString(),
     generatedAtBJ: new Date(Date.now() + 8 * 3600e3).toISOString().replace("T", " ").slice(0, 19),
     elapsedSec: Math.round((Date.now() - t0) / 1000),
-    speedTest: {
-      core: `mihomo ${MIHOMO_VER}`,
-      probeUrl: PROBE_URL,
-      timeoutMs: TIMEOUT_MS,
-      concurrency: CONCURRENCY,
-      batch: BATCH,
-      keepMax: KEEP_MAX,
-      maxDelayMs: MAX_DELAY,
+    method: {
+      stage1: `TCP probe x${TCP_CONCURRENCY}, ${TCP_TIMEOUT}ms`,
+      stage2: `mihomo ${MIHOMO_VER} delay x${PROBE_CONCURRENCY}, ${PROBE_TIMEOUT}ms`,
+      publish: `top ${PUBLISH_COUNT} by delay, max ${MAX_DELAY}ms`,
     },
   };
-
   fs.writeFileSync(OUT_META, JSON.stringify(meta, null, 2), "utf8");
 
-  log("─── 结果 ───");
-  log(`实测可用 ${alive.length} / ${parsed.length}`);
-  log(`发布 ${raws.length} 条，最快 ${meta.fastestMs}ms，中位 ${meta.medianMs}ms`);
+  log("─── 完成 ───");
+  log(`发布 ${raws.length} 条，最快 ${meta.fastestMs}ms，中位 ${meta.medianMs}ms，最慢 ${meta.slowestMs}ms`);
   log(`总耗时 ${meta.elapsedSec}s`);
-  for (const t of Object.keys(protoAlive).sort((a, b) => protoAlive[b] - protoAlive[a])) {
-    log(`  ${t}: ${protoAlive[t]}/${protoAll[t]} 可用`);
-  }
+  log(`漏斗：${parsed.length} → TCP ${tcpAlive.length} → 实测 ${alive.length} → 发布 ${raws.length}`);
 }
 
 if (require.main === module) {
