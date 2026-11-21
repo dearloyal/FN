@@ -1,26 +1,27 @@
 {
   "count": 50,
-  "rawTotal": 11174,
-  "tcpAlive": 3567,
-  "measuredAlive": 918,
+  "rawTotal": 11173,
+  "tcpAlive": 3561,
+  "measuredAlive": 909,
   "published": 50,
-  "fastestMs": 5,
-  "medianMs": 16,
-  "slowestMs": 20,
+  "fastestMs": 108,
+  "medianMs": 174,
+  "slowestMs": 47,
   "protoAll": {
     "hysteria2": 69,
-    "ss": 2501,
+    "ss": 2500,
     "ssr": 64,
     "trojan": 925,
-    "vless": 1009,
-    "vmess": 6606
+    "vless": 1010,
+    "vmess": 6605
   },
   "protoAlive": {
-    "ss": 461,
+    "ss": 450,
     "hysteria2": 4,
-    "trojan": 110,
-    "vless": 111,
-    "vmess": 232
+    "trojan": 89,
+    "ssr": 1,
+    "vless": 110,
+    "vmess": 255
   },
   "clashCount": 50,
   "clashSkipped": 33,
@@ -120,13 +121,13 @@
     {
       "url": "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt",
       "ok": true,
-      "count": 3,
+      "count": 2,
       "error": ""
     }
   ],
-  "generatedAt": "2026-11-21T13:32:48.587Z",
-  "generatedAtBJ": "2026-11-21 21:32:48",
-  "elapsedSec": 1017,
+  "generatedAt": "2026-11-21T14:27:34.353Z",
+  "generatedAtBJ": "2026-11-21 22:27:34",
+  "elapsedSec": 865,
   "method": {
     "stage1": "TCP probe x500, 1200ms",
     "stage2": "mihomo v1.19.34 delay x100, 2200ms",
