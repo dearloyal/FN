@@ -1,27 +1,26 @@
 {
   "count": 50,
-  "rawTotal": 11173,
-  "tcpAlive": 3561,
-  "measuredAlive": 909,
+  "rawTotal": 8746,
+  "tcpAlive": 2334,
+  "measuredAlive": 239,
   "published": 50,
-  "fastestMs": 108,
-  "medianMs": 174,
-  "slowestMs": 47,
+  "fastestMs": 34,
+  "medianMs": 150,
+  "slowestMs": 553,
   "protoAll": {
-    "hysteria2": 69,
-    "ss": 2500,
-    "ssr": 64,
-    "trojan": 925,
-    "vless": 1010,
-    "vmess": 6605
+    "hysteria2": 52,
+    "ss": 2113,
+    "ssr": 63,
+    "trojan": 815,
+    "vless": 731,
+    "vmess": 4972
   },
   "protoAlive": {
-    "ss": 450,
-    "hysteria2": 4,
-    "trojan": 89,
-    "ssr": 1,
-    "vless": 110,
-    "vmess": 255
+    "vmess": 7,
+    "ss": 152,
+    "trojan": 30,
+    "vless": 49,
+    "ssr": 1
   },
   "clashCount": 50,
   "clashSkipped": 33,
@@ -49,7 +48,7 @@
     {
       "url": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
       "ok": true,
-      "count": 4832,
+      "count": 4833,
       "error": ""
     },
     {
@@ -125,12 +124,12 @@
       "error": ""
     }
   ],
-  "generatedAt": "2026-11-21T14:27:34.353Z",
-  "generatedAtBJ": "2026-11-21 22:27:34",
-  "elapsedSec": 865,
+  "generatedAt": "2026-11-21T14:39:53.910Z",
+  "generatedAtBJ": "2026-11-21 22:39:53",
+  "elapsedSec": 146,
   "method": {
-    "stage1": "TCP probe x500, 1200ms",
-    "stage2": "mihomo v1.19.34 delay x100, 2200ms",
+    "stage1": "TCP probe x600, 1000ms",
+    "stage2": "mihomo v1.19.34 delay x300, 1800ms",
     "publish": "top 50 by delay, max 3000ms"
   }
 }
