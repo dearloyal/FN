@@ -1,25 +1,25 @@
 {
   "count": 50,
-  "rawTotal": 8746,
-  "tcpAlive": 2334,
-  "measuredAlive": 239,
+  "rawTotal": 8744,
+  "tcpAlive": 2329,
+  "measuredAlive": 230,
   "published": 50,
-  "fastestMs": 34,
-  "medianMs": 150,
-  "slowestMs": 553,
+  "fastestMs": 33,
+  "medianMs": 172,
+  "slowestMs": 650,
   "protoAll": {
     "hysteria2": 52,
     "ss": 2113,
     "ssr": 63,
     "trojan": 815,
-    "vless": 731,
+    "vless": 729,
     "vmess": 4972
   },
   "protoAlive": {
-    "vmess": 7,
-    "ss": 152,
-    "trojan": 30,
-    "vless": 49,
+    "vmess": 9,
+    "ss": 140,
+    "trojan": 33,
+    "vless": 47,
     "ssr": 1
   },
   "clashCount": 50,
@@ -108,7 +108,7 @@
     {
       "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
       "ok": true,
-      "count": 10,
+      "count": 12,
       "error": ""
     },
     {
@@ -120,12 +120,12 @@
     {
       "url": "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt",
       "ok": true,
-      "count": 2,
+      "count": 4,
       "error": ""
     }
   ],
-  "generatedAt": "2026-11-21T14:39:53.910Z",
-  "generatedAtBJ": "2026-11-21 22:39:53",
+  "generatedAt": "2026-11-21T15:14:19.557Z",
+  "generatedAtBJ": "2026-11-21 23:14:19",
   "elapsedSec": 146,
   "method": {
     "stage1": "TCP probe x600, 1000ms",
