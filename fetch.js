@@ -26,6 +26,8 @@ const OUT_RAW = path.join(ROOT, "sub.txt");
 const OUT_B64 = path.join(ROOT, "sub.base64.txt");
 const OUT_CLASH = path.join(ROOT, "clash.yaml");
 const OUT_META = path.join(ROOT, "meta.json");
+// 全量协议有效候选池：给国内侧筛选用，speedtest 不会覆盖它
+const OUT_POOL = path.join(ROOT, "pool.txt");
 
 // 单源超时、整体并发
 const TIMEOUT_MS = Number(process.env.FN_TIMEOUT_MS || 45000);
@@ -165,6 +167,8 @@ async function main() {
   const nodes = [...all].sort();
 
   fs.writeFileSync(OUT_RAW, nodes.join("\n") + (nodes.length ? "\n" : ""), "utf8");
+  // 全量候选池（明文，speedtest 不会覆盖）；应用侧 fetch_file 有分块读，大文件没问题
+  fs.writeFileSync(OUT_POOL, nodes.join("\n") + (nodes.length ? "\n" : ""), "utf8");
   fs.writeFileSync(
     OUT_B64,
     Buffer.from(nodes.join("\n"), "utf8").toString("base64"),
