@@ -49,6 +49,21 @@ const PROBE_BATCH = Number(process.env.PROBE_BATCH || 500);
 // 阶段 3：发布
 const PUBLISH_COUNT = Number(process.env.PUBLISH_COUNT || 50);
 const MAX_DELAY = Number(process.env.MAX_DELAY_MS || 3000);
+// 跨境物理延迟下限：低于此值说明节点就在测速机（美国）旁边，国内用不了
+const MIN_DELAY = Number(process.env.MIN_DELAY_MS || 30);
+// 同一来源（凭证相同）最多保留几条，防止整个订阅被单源拖垮
+const MAX_PER_CRED = Number(process.env.MAX_PER_CRED || 3);
+// 优先地区关键字（节点名里出现即加分）
+const PREFER_REGIONS = (process.env.PREFER_REGIONS ||
+  "JP,Japan,日本,Japan,SG,Singapore,新加坡,KR,Korea,Korea,韩国,韩国,HK,Hong,Kong,香港,香港,TW,Taiwan,台湾,台湾,CN,China")
+  .split(",")
+  .map((x) => x.trim())
+  .filter(Boolean);
+// 排除地区：美加节点离 runner 近、延迟低，但国内用不了
+const BLOCK_REGIONS = (process.env.BLOCK_REGIONS || "US,United States,美国,CA,Canada,加拿大")
+  .split(",")
+  .map((x) => x.trim())
+  .filter(Boolean);
 const MIN_ALIVE = Number(process.env.MIN_ALIVE || 30);
 
 const BASE_PORT = Number(process.env.CORE_BASE_PORT || 19100)
@@ -447,13 +462,48 @@ async function main() {
     process.exit(1);
   }
 
-  // ── 阶段 3 ──
-  const final = alive
-    .filter((x) => x.delay <= MAX_DELAY)
-    .sort((a, b) => a.delay - b.delay)
-    .slice(0, PUBLISH_COUNT);
+  // ── 阶段 3：多样性 + 地理优先选择 ──
+  // 问题：所有节点都在 GitHub runner（美国）测速，延迟最低的永远是美加节点。
+  // 但美加节点从国内连不上，用户看到的就是"全部不能用"。
+  // 所以不能按延迟排序，而是：
+  //   1. 排除延迟异常低（< MIN_DELAY）的节点（runner 本地/同区域）
+  //   2. 排除地区在 BLOCK_REGIONS 里的节点（美加）
+  //   3. 优先地区在 PREFER_REGIONS 里的节点（亚洲）
+  //   4. 同一凭证最多保留 MAX_PER_CRED 条（防止单源拖垮）
+  //   5. 在剩余节点中按延迟升序取前 PUBLISH_COUNT 条
+  function credKey(x) {
+    return ((x.item.proxy.password || x.item.proxy.uuid || "") + "").slice(0, 24) || "none";
+  }
+  function regionScore(x) {
+    const n = String(x.item.name || "");
+    for (const r of PREFER_REGIONS) if (n.includes(r)) return 10;
+    for (const r of BLOCK_REGIONS) if (n.includes(r)) return -10;
+    return 0;
+  }
 
-  log(`阶段 3 · 发布前 ${final.length} 条（≤${MAX_DELAY}ms）`);
+  const stage3Candidates = alive
+    .filter((x) => x.delay >= MIN_DELAY && x.delay <= MAX_DELAY)
+    .sort((a, b) => {
+      const sa = regionScore(a);
+      const sb = regionScore(b);
+      if (sa !== sb) return sb - sa; // 优先地区在前
+      return a.delay - b.delay;
+    });
+
+  // 同凭证去重
+  const credCount = {};
+  const final = [];
+  for (const x of stage3Candidates) {
+    const k = credKey(x);
+    if ((credCount[k] || 0) >= MAX_PER_CRED) continue;
+    credCount[k] = (credCount[k] || 0) + 1;
+    final.push(x);
+    if (final.length >= PUBLISH_COUNT) break;
+  }
+
+  log(`阶段 3 · 发布前 ${final.length} 条（MIN_DELAY ${MIN_DELAY}ms，MAX_DELAY ${MAX_DELAY}ms，MAX_PER_CRED ${MAX_PER_CRED}）`);
+  log(`  地区分布：${JSON.stringify(final.reduce((a, x) => { const n = x.item.name; let r = "其他"; for (const k of ["HK","JP","SG","KR","TW","US","CA"]) if (n.toUpperCase().includes(k) || n.includes({HK:"香港",JP:"日本",SG:"新加坡",KR:"韩国",TW:"台湾",US:"美国",CA:"加拿大"}[k]||k)) {r=k;break;} a[r]=(a[r]||0)+1; return a;}, {}))}`);
+  log(`  凭证去重后来源数：${Object.keys(credCount).length}`);
 
   const renamed = final.map((x, i) => {
     let base = String(x.item.name || "")
