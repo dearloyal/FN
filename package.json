@@ -1,0 +1,14 @@
+{
+  "name": "fn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free node aggregator - crawled daily by GitHub Actions",
+  "main": "fetch.js",
+  "scripts": {
+    "fetch": "node fetch.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}
