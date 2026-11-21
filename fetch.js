@@ -18,7 +18,7 @@ const path = require("path");
 const http = require("http");
 const https = require("https");
 const { URL } = require("url");
-const { buildClashConfig } = require("./clash");
+const { buildClashConfig, buildProxies } = require("./clash");
 
 const ROOT = __dirname;
 const SOURCES_FILE = path.join(ROOT, "sources.json");
@@ -169,6 +169,9 @@ async function main() {
   fs.writeFileSync(OUT_RAW, nodes.join("\n") + (nodes.length ? "\n" : ""), "utf8");
   // 全量候选池（明文，speedtest 不会覆盖）；应用侧 fetch_file 有分块读，大文件没问题
   fs.writeFileSync(OUT_POOL, nodes.join("\n") + (nodes.length ? "\n" : ""), "utf8");
+  // 预解析成 mihomo proxy dict 的 JSON，应用侧无需重写协议解析
+  const poolParsed = buildProxies(nodes).proxies.map((x, i) => ({ name: "N" + i, proxy: x.proxy }));
+  fs.writeFileSync(path.join(ROOT, "pool.json"), JSON.stringify(poolParsed), "utf8");
   fs.writeFileSync(
     OUT_B64,
     Buffer.from(nodes.join("\n"), "utf8").toString("base64"),
