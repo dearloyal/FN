@@ -476,6 +476,8 @@ function buildProxies(nodes) {
       name = `${base} ${i++}`;
     }
     names.add(name);
+    // 免费节点普遍使用自签名证书，Clash Meta 默认严格校验证书会导致连接失败
+    r.proxy["skip-cert-verify"] = true;
     proxies.push({ name, proxy: r.proxy, raw });
   }
   return { proxies, skipped };
