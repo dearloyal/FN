@@ -1,5 +1,5 @@
 # Clash Meta · FN 实测可用节点
-# 2026-11-22 10:10:06 北京时间
+# 2026-11-23 10:44:38 北京时间
 # 共 50 条，全部经内核实测可连通，按延迟升序编号
 
 mixed-port: 7890
@@ -24,31 +24,7 @@ dns:
     - "119.29.29.29"
 
 proxies:
-  - name: "01. 🇯🇵www.v2nodes.com ss-JP-9223... [136ms]"
-    type: "ss"
-    server: "149.22.87.241"
-    port: 443
-    cipher: "aes-128-gcm"
-    password: "shadowsocks"
-    udp: true
-    skip-cert-verify: true
-  - name: "02. 🇯🇵www.v2nodes.com ss-JP-5141... [138ms]"
-    type: "ss"
-    server: "149.22.87.204"
-    port: 443
-    cipher: "aes-128-gcm"
-    password: "shadowsocks"
-    udp: true
-    skip-cert-verify: true
-  - name: "03. 🇯🇵JP-168.138.205.100-0258 [138ms]"
-    type: "ss"
-    server: "jpa.123069.xyz"
-    port: 53758
-    cipher: "aes-128-gcm"
-    password: "Bwlqh7GcFB"
-    udp: true
-    skip-cert-verify: true
-  - name: "04. 🇯🇵www.v2nodes.com ss-JP-1291... [140ms]"
+  - name: "01. 🇯🇵www.v2nodes.com ss-JP-1291... [154ms]"
     type: "ss"
     server: "149.22.87.240"
     port: 443
@@ -56,7 +32,23 @@ proxies:
     password: "shadowsocks"
     udp: true
     skip-cert-verify: true
-  - name: "05. 🇯🇵JP-168.138.205.100-0268 [142ms]"
+  - name: "02. 🇯🇵www.v2nodes.com ss-JP-9223... [154ms]"
+    type: "ss"
+    server: "149.22.87.241"
+    port: 443
+    cipher: "aes-128-gcm"
+    password: "shadowsocks"
+    udp: true
+    skip-cert-verify: true
+  - name: "03. 🇯🇵www.v2nodes.com ss-JP-5141... [154ms]"
+    type: "ss"
+    server: "149.22.87.204"
+    port: 443
+    cipher: "aes-128-gcm"
+    password: "shadowsocks"
+    udp: true
+    skip-cert-verify: true
+  - name: "04. 🇯🇵JP-168.138.205.100-0217 [156ms]"
     type: "ss"
     server: "168.138.205.100"
     port: 53758
@@ -64,34 +56,15 @@ proxies:
     password: "Bwlqh7GcFB"
     udp: true
     skip-cert-verify: true
-  - name: "06. 🇸🇬_新加坡 (21) [142ms]"
-    type: "vless"
-    server: "43.170.8.95"
-    port: 443
-    uuid: "4e4f1f70-5e56-4a76-bb9d-db087f4690c4"
+  - name: "05. 🇯🇵JP-168.138.205.100-0213 [158ms]"
+    type: "ss"
+    server: "jpa.123069.xyz"
+    port: 53758
+    cipher: "aes-128-gcm"
+    password: "Bwlqh7GcFB"
     udp: true
-    tls: true
-    servername: "jp3.yohototo.top"
-    client-fingerprint: "unsafe"
-    network: "ws"
-    ws-opts:
-      path: "/tyxyws"
-      headers:
-        Host: "jp3.yohototo.top"
     skip-cert-verify: true
-  - name: "07. 🇯🇵_日本 (11) [143ms]"
-    type: "vmess"
-    server: "168.138.43.75"
-    port: 80
-    uuid: "11c3627f-31e8-4695-dfbd-34076e2f1f5d"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    network: "ws"
-    ws-opts:
-      path: "/cctv13.m3u8"
-    skip-cert-verify: true
-  - name: "08. 🇯🇵_日本 (10) [147ms]"
+  - name: "06. JP 🇯🇵 | @Raydikalx | 8E5B58 [162ms]"
     type: "vmess"
     server: "64.176.34.102"
     port: 46130
@@ -100,50 +73,31 @@ proxies:
     cipher: "auto"
     udp: true
     skip-cert-verify: true
-  - name: "09. 🇭🇰HK-213.176.92.148-0238 [152ms]"
-    type: "ss"
-    server: "213.176.92.148"
-    port: 40647
-    cipher: "aes-256-gcm"
-    password: "DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY="
-    udp: true
-    skip-cert-verify: true
-  - name: "10. 韩国|@ripaojiedian 2 [161ms]"
-    type: "vless"
-    server: "43.108.109.112"
-    port: 443
-    uuid: "4ded3111-b418-475a-93de-0360932508b2"
-    udp: true
-    tls: true
-    servername: "www.samsung.com"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "vrFq4-k-eiTSyRF3T3e7Fqmlv4XSKmByKYsw55zeX3w"
-      short-id: "b79a86e2b1a586a0"
-    flow: "xtls-rprx-vision"
-    skip-cert-verify: true
-  - name: "11. 🇰🇷_韩国 (5) [166ms]"
+  - name: "07. JP 🇯🇵 | @Raydikalx | 98A489 [164ms]"
     type: "vmess"
-    server: "132.145.80.230"
-    port: 80
-    uuid: "5155860e-d07d-46c3-9128-3afbd84626c7"
+    server: "161.33.20.255"
+    port: 8880
+    uuid: "e0856508-d693-450a-a099-455091dc4f25"
     alterId: 0
     cipher: "auto"
     udp: true
     network: "ws"
     ws-opts:
-      path: "/cctv13.m3u8"
+      path: "e0856508-d693-450a-a099-455091dc4f25-vm"
     skip-cert-verify: true
-  - name: "12. 🇰🇷www.v2nodes.com trojan-KR-... [167ms]"
-    type: "trojan"
-    server: "158.247.253.243"
-    port: 443
-    password: "0ab6c98dae3b48e8b9c4a776b6c9c19a"
+  - name: "08. KR 🇰🇷 | @Raydikalx | 168118 [177ms]"
+    type: "vmess"
+    server: "217.142.138.61"
+    port: 80
+    uuid: "ac1b933d-afff-4487-93ef-f57130a55dff"
+    alterId: 0
+    cipher: "auto"
     udp: true
-    tls: true
-    servername: "connectgraduateswithjobopeningsandgrowprofessionally.com"
+    network: "http"
+    http-opts:
+      path: ["/"]
     skip-cert-verify: true
-  - name: "13. 🇰🇷_韩国 (2) [169ms]"
+  - name: "09. KR 🇰🇷 | @Raydikalx | E9F97A [181ms]"
     type: "vmess"
     server: "140.238.2.250"
     port: 443
@@ -152,16 +106,54 @@ proxies:
     cipher: "auto"
     udp: true
     skip-cert-verify: true
-  - name: "14. 🇭🇰www.v2nodes.com trojan-HK-... [179ms]"
-    type: "trojan"
-    server: "47.242.93.89"
-    port: 12012
-    password: "12012"
+  - name: "10. 🇰🇷www.v2nodes.com vless-KR-1... [196ms]"
+    type: "vless"
+    server: "152.69.226.63"
+    port: 25555
+    uuid: "27c5483f-17f4-48ae-9a04-def53d88440d"
     udp: true
-    tls: true
-    servername: "ali-hk.b-gfw.cfd"
+    network: "ws"
+    ws-opts:
+      path: "/"
     skip-cert-verify: true
-  - name: "15. 🇭🇰_香港 (12) [179ms]"
+  - name: "11. 🇯🇵JP-84.247.155.196-0242 [200ms]"
+    type: "ss"
+    server: "84.247.155.196"
+    port: 443
+    cipher: "aes-256-gcm"
+    password: "3eOFeNssde7PYYMv"
+    udp: true
+    skip-cert-verify: true
+  - name: "12. 🇰🇷KR-211.178.105.134-0202 [203ms]"
+    type: "ss"
+    server: "211.178.105.134"
+    port: 6123
+    cipher: "aes-256-cfb"
+    password: "qwerREWQ@@"
+    udp: true
+    skip-cert-verify: true
+  - name: "13. KR 🇰🇷 | @Raydikalx | 7E8798 [203ms]"
+    type: "vmess"
+    server: "129.154.61.196"
+    port: 800
+    uuid: "a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "14. HK 🇭🇰 | @Raydikalx | ACC2C3 [205ms]"
+    type: "vmess"
+    server: "47.244.120.197"
+    port: 36703
+    uuid: "45b83519-9c4f-4052-a11b-02e017b636d4"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    network: "ws"
+    ws-opts:
+      path: "/arki"
+    skip-cert-verify: true
+  - name: "15. 🇭🇰 香港 | HKG #2 2 [206ms]"
     type: "vmess"
     server: "47.244.120.197"
     port: 44867
@@ -175,78 +167,104 @@ proxies:
       headers:
         Host: "47.244.120.197"
     skip-cert-verify: true
-  - name: "16. 🇭🇰HK_2|2.5MB/s [179ms]"
-    type: "hysteria2"
-    server: "43.103.2.53"
+  - name: "16. 🇭🇰 香港 | HKG [210ms]"
+    type: "trojan"
+    server: "64.118.130.152"
     port: 443
-    password: "hAUdd15a7YGHUSgiPOUz"
-    udp: true
-    skip-cert-verify: true
-    obfs: "salamander"
-    obfs-password: "9veAh9pTbrAfDwM1fIYI"
-  - name: "17. 🇭🇰_香港 (10) [180ms]"
-    type: "vmess"
-    server: "47.244.120.197"
-    port: 23026
-    uuid: "b9de1bc9-baa7-41ac-86f7-ccd59695cb21"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    network: "ws"
-    ws-opts:
-      path: "/arki"
-    skip-cert-verify: true
-  - name: "18. 🇭🇰 香港 | HKG [181ms]"
-    type: "vless"
-    server: "8.217.1.203"
-    port: 8443
-    uuid: "8b17beac-b143-447d-aa68-14cbb121a602"
+    password: "57beeeb0-03fc-4fc9-94da-7604488a7134"
     udp: true
     tls: true
-    servername: "www.apple.com"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38"
-      short-id: "0bf55f64"
-    flow: "xtls-rprx-vision"
+    servername: "nb1hk.hikigo.com"
     skip-cert-verify: true
-  - name: "19. 🇭🇰_香港 (13) [182ms]"
+  - name: "17. 🇭🇰www.v2nodes.com vless-HK [215ms]"
+    type: "vless"
+    server: "45.133.73.167"
+    port: 443
+    uuid: "0fc0ded7-32b3-4e36-a623-6e7670225247"
+    udp: true
+    tls: true
+    servername: "zmxoo.de5.net"
+    network: "ws"
+    ws-opts:
+      path: "/html/order/torrentfp=chrome"
+      headers:
+        Host: "zmxoo.de5.net"
+    skip-cert-verify: true
+  - name: "18. HK 🇭🇰 | @Raydikalx | 6A0ADC [215ms]"
     type: "vmess"
-    server: "47.244.120.197"
-    port: 36703
-    uuid: "45b83519-9c4f-4052-a11b-02e017b636d4"
+    server: "156.239.224.107"
+    port: 57278
+    uuid: "1270bed5-f908-4ecc-f1c8-de246033b186"
     alterId: 0
     cipher: "auto"
     udp: true
     network: "ws"
     ws-opts:
-      path: "/arki?ed=2048"
+      path: "/"
     skip-cert-verify: true
-  - name: "20. 🇰🇷KR-211.178.105.134-0245 [190ms]"
-    type: "ss"
-    server: "211.178.105.134"
-    port: 6123
-    cipher: "aes-256-cfb"
-    password: "qwerREWQ@@"
+  - name: "19. SG 🇸🇬 | @Raydikalx | CAF34F [224ms]"
+    type: "vmess"
+    server: "149.88.23.207"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
     udp: true
     skip-cert-verify: true
-  - name: "21. 🇰🇷www.v2nodes.com ss-KR-1126... [194ms]"
+  - name: "20. 🇸🇬www.v2nodes.com ss-SG-1615... [225ms]"
     type: "ss"
-    server: "115.161.136.145"
-    port: 10099
-    cipher: "chacha20-ietf-poly1305"
-    password: "12242"
+    server: "15.235.164.133"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
     skip-cert-verify: true
-  - name: "22. 🇯🇵 日本 | JPN [194ms]"
-    type: "hysteria2"
-    server: "jpk.wentibuxiaobuda.xyz"
+  - name: "21. 🇸🇬www.v2nodes.com ss-SG-1616... #1 [225ms]"
+    type: "ss"
+    server: "15.235.182.183"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+  - name: "22. SG 🇸🇬 | @Raydikalx | 8EEE09 [227ms]"
+    type: "vmess"
+    server: "149.88.23.202"
+    port: 18000
+    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+  - name: "23. 🇸🇬SG-149.88.107.47-0159 [228ms]"
+    type: "ss"
+    server: "149.88.107.47"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+  - name: "24. 🇸🇬 新加坡 | SGP [229ms]"
+    type: "trojan"
+    server: "77.93.89.2"
     port: 443
-    password: "36187bef1c708c82fd4099b9d70116ffd8c0f1f5bfd19cbb319eeb67899714f6"
+    password: "57beeeb0-03fc-4fc9-94da-7604488a7134"
     udp: true
-    sni: "jpk.wentibuxiaobuda.xyz"
+    tls: true
+    servername: "bgsg1.hikigo.com"
     skip-cert-verify: true
-  - name: "23. 🇭🇰_香港 (11) [198ms]"
+  - name: "25. SG 🇸🇬 | @Raydikalx | 77AF8A [229ms]"
+    type: "vmess"
+    server: "15.235.144.92"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+  - name: "26. 🇭🇰HK-156.245.232.239-5748 [229ms]"
     type: "vmess"
     server: "156.245.232.239"
     port: 35043
@@ -258,72 +276,16 @@ proxies:
     ws-opts:
       path: "/"
     skip-cert-verify: true
-  - name: "24. 🇰🇷www.v2nodes.com vless-KR-1... [199ms]"
-    type: "vless"
-    server: "152.69.226.63"
-    port: 25555
-    uuid: "27c5483f-17f4-48ae-9a04-def53d88440d"
-    udp: true
-    network: "ws"
-    ws-opts:
-      path: "/"
-    skip-cert-verify: true
-  - name: "25. 🇸🇬www.v2nodes.com ss-SG-1615... #1 2 [200ms]"
-    type: "ss"
-    server: "149.88.107.74"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-    skip-cert-verify: true
-  - name: "26. 🇸🇬SG-68.183.227.4-0174 [200ms]"
-    type: "ss"
-    server: "68.183.227.4"
-    port: 8080
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-    udp: true
-    skip-cert-verify: true
-  - name: "27. 🇸🇬SG-149.88.106.73-0180 [200ms]"
-    type: "ss"
-    server: "149.88.106.73"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-    skip-cert-verify: true
-  - name: "28. 香港|@ripaojiedian [200ms]"
-    type: "vless"
-    server: "116.213.43.43"
-    port: 11103
-    uuid: "bb836d81-d0c5-4f01-a584-806cdf65e36a"
+  - name: "27. 🇹🇼 🇨🇳 台湾 | TWN [232ms]"
+    type: "trojan"
+    server: "161.114.15.215"
+    port: 30502
+    password: "5KdDtpoJI58OTsoG0PwEYunqB0mkAEDm"
     udp: true
     tls: true
-    servername: "www.apple.com"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "5NNdXPMTBLP-xeDKFwcG-j6u-c4DhXIfnlHMqMJZ4n4"
-      short-id: "9564e1a7a1cf8b3a"
-    flow: "xtls-rprx-vision"
+    servername: "www.cloudflare.com"
     skip-cert-verify: true
-  - name: "29. 🇸🇬www.v2nodes.com ss-SG-1616... [201ms]"
-    type: "ss"
-    server: "51.79.228.131"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-    skip-cert-verify: true
-  - name: "30. 🇸🇬_新加坡 (11) [201ms]"
-    type: "vmess"
-    server: "149.88.23.202"
-    port: 18000
-    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    skip-cert-verify: true
-  - name: "31. 🇸🇬www.v2nodes.com vless-SG-1... [201ms]"
+  - name: "28. 🇸🇬www.v2nodes.com vless-SG-1... #1 [235ms]"
     type: "vless"
     server: "207.148.124.12"
     port: 8443
@@ -333,90 +295,78 @@ proxies:
     servername: "www.bing.com"
     client-fingerprint: "chrome"
     skip-cert-verify: true
-  - name: "32. 🇯🇵 日本 | JPN 2 [201ms]"
+  - name: "29. 🇯🇵www.v2nodes.com ss-JP-1544... [251ms]"
+    type: "ss"
+    server: "84.247.155.196"
+    port: 80
+    cipher: "aes-256-gcm"
+    password: "3eOFeNssde7PYYMv"
+    udp: true
+    skip-cert-verify: true
+  - name: "30. 🆔soskeynet 🔒 VL-TCP-N/A 🇭🇰 HK 230ms [339ms]"
+    type: "vless"
+    server: "156.245.234.97"
+    port: 2096
+    uuid: "93c0244e-6eb2-41bc-ad9c-1a7606747e13"
+    udp: true
+    tls: true
+    servername: "lyhk.mihoyo.site"
+    client-fingerprint: "firefox"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+  - name: "31. 🇸🇬SG-68.183.227.4-0173 [449ms]"
+    type: "ss"
+    server: "68.183.227.4"
+    port: 8080
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+    udp: true
+    skip-cert-verify: true
+  - name: "32. 🇭🇰HK-20.187.85.198-5192 [609ms]"
     type: "trojan"
-    server: "156.246.93.237"
-    port: 17443
-    password: "LDSLDq9XlM4-92pvTPOUuklMb99BLOCrdyejsupEca4"
-    udp: true
-    tls: true
-    servername: "jpk.wentibuxiaobuda.xyz"
-    skip-cert-verify: true
-  - name: "33. 🇸🇬 新加坡 | SGP 2 [201ms]"
-    type: "vless"
-    server: "138.2.86.205"
+    server: "20.187.85.198"
     port: 443
-    uuid: "b2d4f6a8-1c3e-4a5b-9d7f-2e4a6c8b0d1f"
+    password: "b26e31e5-eac1-45b0-9069-83830bd69521"
     udp: true
     tls: true
-    servername: "www.microsoft.com"
-    client-fingerprint: "chrome"
-    network: "ws"
-    ws-opts:
-      path: "/7b9977b2af9da85fa86adc065c362efe"
+    servername: "hkt.iamnotagoodman.com"
     skip-cert-verify: true
-  - name: "34. 🇰🇷_韩国 (3) [202ms]"
-    type: "vmess"
-    server: "129.154.61.196"
-    port: 800
-    uuid: "a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    skip-cert-verify: true
-  - name: "35. 🇸🇬_新加坡 (12) [202ms]"
-    type: "vmess"
-    server: "149.88.23.207"
-    port: 18000
-    uuid: "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    skip-cert-verify: true
-  - name: "36. 🇸🇬_新加坡 (13) [202ms]"
-    type: "vless"
-    server: "47.84.226.221"
+  - name: "33. 🇸🇬SG-18.140.67.76-6175 [684ms]"
+    type: "trojan"
+    server: "18.140.67.76"
     port: 443
-    uuid: "49b91402-f8e3-4390-9d7b-b7eddc2684a4"
+    password: "iyinglong"
     udp: true
     tls: true
-    servername: "www.samsung.com"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "gVQsvRtzd77zlvKW4Gk0dAOJNPRa7cfN1-jVe_AJ8Bo"
-      short-id: "e1c483f9d4437d42"
-    flow: "xtls-rprx-vision"
     skip-cert-verify: true
-  - name: "37. 香港2|@ripaojiedian [203ms]"
-    type: "vless"
-    server: "116.213.43.43"
-    port: 11107
-    uuid: "08a37d1f-7bf1-4b5d-a2ec-5ced6a633d7f"
-    udp: true
-    tls: true
-    servername: "www.apple.com"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "6GRzkPbs12fKBdBBFzs5dmtmbSHCXMngUCBKLrXYm3U"
-      short-id: "e2ccd8eedcbee2ce"
-    flow: "xtls-rprx-vision"
-    skip-cert-verify: true
-  - name: "38. 🇸🇬 新加坡 | SGP 3 [206ms]"
-    type: "vless"
-    server: "168.107.79.37"
+  - name: "34. 🇭🇰HK-119.246.1.143-1030 [718ms]"
+    type: "trojan"
+    server: "119.246.1.143"
     port: 443
-    uuid: "c5e7a9b1-3d5f-4a6c-8b0d-2f4a6c8e0b2d"
+    password: "BxceQaOe"
     udp: true
     tls: true
-    servername: "www.microsoft.com"
-    client-fingerprint: "chrome"
-    network: "ws"
-    ws-opts:
-      path: "/7b9977b2af9da85fa86adc065c362efe"
+    servername: "t.me/ripaojiedian"
     skip-cert-verify: true
-  - name: "39. SG 🇸🇬 | @Raydikalx | 77AF8A [209ms]"
+  - name: "35. ⚙️73@oneclickvpnkeys [67ms]"
+    type: "hysteria2"
+    server: "172.87.24.53"
+    port: 8443
+    password: "fce629d692a7b1ad71a17dae29d8b3c6"
+    udp: true
+    sni: "hy2k2p.local"
+    skip-cert-verify: true
+  - name: "36. 🇬🇧GB-146.70.61.37-0258 [83ms]"
+    type: "ss"
+    server: "146.70.61.37"
+    port: 8080
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+    udp: true
+    skip-cert-verify: true
+  - name: "37. GB 🇬🇧 | @Raydikalx | C1EF8C [84ms]"
     type: "vmess"
-    server: "15.235.144.92"
+    server: "142.202.51.42"
     port: 1270
     uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
     alterId: 0
@@ -425,122 +375,119 @@ proxies:
     tls: true
     servername: "xmfhlpy.com"
     skip-cert-verify: true
-  - name: "40. 🇸🇬www.v2nodes.com ss-SG-1623... [211ms]"
-    type: "ss"
-    server: "168.138.177.98"
-    port: 56927
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "c11JMfCMQ3Y4aGlhMX5LrMpM13uvw+UVbjGfHP+eKkY="
-    udp: true
-    skip-cert-verify: true
-  - name: "41. 🇸🇬_新加坡 (14) [212ms]"
-    type: "vless"
-    server: "67.159.52.81"
-    port: 443
-    uuid: "a16bd0e2-ff2e-4e4c-a955-0c684255a065"
-    udp: true
-    tls: true
-    servername: "sg.fasti.win"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "-YTGWg5DjsLDyaDfr1D83kiUK22LVcrK3yC53lqqigs"
-      short-id: "feedbacc"
-    flow: "xtls-rprx-vision"
-    skip-cert-verify: true
-  - name: "42. 新加坡2|@ripaojiedian 2 [214ms]"
-    type: "vless"
-    server: "47.84.39.7"
-    port: 443
-    uuid: "a6fd460c-88bd-4425-bb56-2b73d29455cc"
-    udp: true
-    tls: true
-    servername: "www.amazon.com"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "EXPjsObdfDnKuRmw4-A9_G4k-WP2cUXuuvUo8It1sAo"
-      short-id: "4d1244cd42a20e6c"
-    flow: "xtls-rprx-vision"
-    skip-cert-verify: true
-  - name: "43. 台湾|@ripaojiedian 2 [222ms]"
-    type: "vless"
-    server: "116.213.43.43"
-    port: 11102
-    uuid: "530d31fc-2690-49e4-bfc9-3f991e145008"
-    udp: true
-    tls: true
-    servername: "www.apple.com"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "oW6HMjniDmBJdjGKwhBAIS2zMS1VvHORubh9vdazqQ0"
-      short-id: "ed571d022f7bc3bf"
-    flow: "xtls-rprx-vision"
-    skip-cert-verify: true
-  - name: "44. SG 🇸🇬 | @Raydikalx | 18AE85 [231ms]"
+  - name: "38. GB 🇬🇧 | @Raydikalx | 033C21 [84ms]"
     type: "vmess"
-    server: "43.228.126.187"
-    port: 47630
-    uuid: "9e5c6ebf-35f9-49a3-9f12-cba2b7cdbccb"
+    server: "149.7.16.228"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
     alterId: 0
     cipher: "auto"
     udp: true
-    skip-cert-verify: true
-  - name: "45. 🇯🇵JP-84.247.155.196-0240 [234ms]"
-    type: "ss"
-    server: "84.247.155.196"
-    port: 443
-    cipher: "aes-256-gcm"
-    password: "3eOFeNssde7PYYMv"
-    udp: true
-    skip-cert-verify: true
-  - name: "46. 🇯🇵www.v2nodes.com ss-JP-1544... [251ms]"
-    type: "ss"
-    server: "84.247.155.196"
-    port: 80
-    cipher: "aes-256-gcm"
-    password: "3eOFeNssde7PYYMv"
-    udp: true
-    skip-cert-verify: true
-  - name: "47. 🇭🇰www.v2nodes.com ss-HK-1621... [333ms]"
-    type: "ss"
-    server: "209.248.57.105"
-    port: 8388
-    cipher: "aes-256-gcm"
-    password: "AMok40FfaM+Ikwre16psBpVk6JHxsQZw"
-    udp: true
-    skip-cert-verify: true
-  - name: "48. 日本|@ripaojiedian 2 [383ms]"
-    type: "vless"
-    server: "116.213.43.43"
-    port: 11101
-    uuid: "ca69a29d-60ef-433a-91bc-27537be993c8"
-    udp: true
     tls: true
-    servername: "www.apple.com"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "2eUT-b2e2lghUKWM3qf8uI3_Dphg9whKrQ08o4S-bzw"
-      short-id: "82f99830e7b834e2"
-    flow: "xtls-rprx-vision"
+    servername: "xmfhlpy.com"
     skip-cert-verify: true
-  - name: "49. 🇯🇵JP-18.179.31.199-5402 [403ms]"
+  - name: "39. 🇪🇸ES-5.188.181.201-0232 [88ms]"
+    type: "ss"
+    server: "5.188.181.201"
+    port: 9054
+    cipher: "aes-256-cfb"
+    password: "VcFuyXvND2yQWSFY"
+    udp: true
+    skip-cert-verify: true
+  - name: "40. 🇪🇸ES-5.188.181.201-5714 [88ms]"
+    type: "ss"
+    server: "5.188.181.201"
+    port: 9011
+    cipher: "aes-256-cfb"
+    password: "M3t2ZEQcMGRWBjRa"
+    udp: true
+    skip-cert-verify: true
+  - name: "41. 🇪🇸ES-5.188.181.201-5659 [89ms]"
+    type: "ss"
+    server: "5.188.181.201"
+    port: 9014
+    cipher: "aes-256-cfb"
+    password: "KnJGad3FqTvjqbaX"
+    udp: true
+    skip-cert-verify: true
+  - name: "42. 🇬🇧www.v2nodes.com ss-GB-1247... [89ms]"
+    type: "ss"
+    server: "94.156.250.148"
+    port: 7001
+    cipher: "aes-256-gcm"
+    password: "RexnBgU7EV5ADxG"
+    udp: true
+    skip-cert-verify: true
+  - name: "43. 🇳🇱www.v2nodes.com trojan-NL-... #2 [90ms]"
     type: "trojan"
-    server: "18.179.31.199"
+    server: "66.163.127.215"
     port: 443
-    password: "ND91608427"
+    password: "0ab6c98dae3b48e8b9c4a776b6c9c19a"
     udp: true
     tls: true
     skip-cert-verify: true
-  - name: "50. 🇨🇳_CN_中国_IPV4 [427ms]"
-    type: "vmess"
-    server: "39.108.113.127"
-    port: 10086
-    uuid: "a625d148-e988-4008-b957-e9051a6371d2"
-    alterId: 0
-    cipher: "auto"
+  - name: "44. 🇪🇸ES-5.188.181.201-0231 [92ms]"
+    type: "ss"
+    server: "5.188.181.201"
+    port: 9031
+    cipher: "aes-256-cfb"
+    password: "BwcAUZk8hUFAkDGN"
     udp: true
-    network: "ws"
-    ws-opts:
-      path: "/"
+    skip-cert-verify: true
+  - name: "45. 🇪🇸ES-5.188.181.201-0216 [92ms]"
+    type: "ss"
+    server: "5.188.181.201"
+    port: 9041
+    cipher: "aes-256-cfb"
+    password: "U6qnYRhfyDmn8sgn"
+    udp: true
+    skip-cert-verify: true
+  - name: "46. 🇳🇱NL-66.163.127.225-0511 [92ms]"
+    type: "trojan"
+    server: "66.163.127.225"
+    port: 443
+    password: "0ab6c98dae3b48e8b9c4a776b6c9c19a"
+    udp: true
+    tls: true
+    servername: "cdn.indyourperfectremotetechjobfromthecomfortofhome.com"
+    skip-cert-verify: true
+  - name: "47. 🆔capoit 🔒 VL-TCP- ❔ XX 90ms [92ms]"
+    type: "vless"
+    server: "51.158.206.12"
+    port: 23576
+    uuid: "48ff2b70-e180-582f-8866-d9a2edeed5f5"
+    udp: true
+    tls: true
+    servername: "fuck.rkn"
+    client-fingerprint: "chrome"
+    reality-opts:
+      public-key: "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s"
+      short-id: "01"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+  - name: "48. 🇪🇸ES-5.188.181.201-5652 [93ms]"
+    type: "ss"
+    server: "5.188.181.201"
+    port: 9025
+    cipher: "aes-256-cfb"
+    password: "XPtzA9sCug3SPR4c"
+    udp: true
+    skip-cert-verify: true
+  - name: "49. 🇩🇪 德国 | DEU #7 [93ms]"
+    type: "ss"
+    server: "47.254.167.157"
+    port: 443
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+    udp: true
+    skip-cert-verify: true
+  - name: "50. 🇩🇪DE_1|3.2MB/s [94ms]"
+    type: "ss"
+    server: "3.66.166.72"
+    port: 443
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+    udp: true
     skip-cert-verify: true
 
 proxy-groups:
@@ -550,72 +497,72 @@ proxy-groups:
       - "⚡ 最快 10"
       - "♻️ 自动选择"
       - "DIRECT"
-      - "01. 🇯🇵www.v2nodes.com ss-JP-9223... [136ms]"
-      - "02. 🇯🇵www.v2nodes.com ss-JP-5141... [138ms]"
-      - "03. 🇯🇵JP-168.138.205.100-0258 [138ms]"
-      - "04. 🇯🇵www.v2nodes.com ss-JP-1291... [140ms]"
-      - "05. 🇯🇵JP-168.138.205.100-0268 [142ms]"
-      - "06. 🇸🇬_新加坡 (21) [142ms]"
-      - "07. 🇯🇵_日本 (11) [143ms]"
-      - "08. 🇯🇵_日本 (10) [147ms]"
-      - "09. 🇭🇰HK-213.176.92.148-0238 [152ms]"
-      - "10. 韩国|@ripaojiedian 2 [161ms]"
-      - "11. 🇰🇷_韩国 (5) [166ms]"
-      - "12. 🇰🇷www.v2nodes.com trojan-KR-... [167ms]"
-      - "13. 🇰🇷_韩国 (2) [169ms]"
-      - "14. 🇭🇰www.v2nodes.com trojan-HK-... [179ms]"
-      - "15. 🇭🇰_香港 (12) [179ms]"
-      - "16. 🇭🇰HK_2|2.5MB/s [179ms]"
-      - "17. 🇭🇰_香港 (10) [180ms]"
-      - "18. 🇭🇰 香港 | HKG [181ms]"
-      - "19. 🇭🇰_香港 (13) [182ms]"
-      - "20. 🇰🇷KR-211.178.105.134-0245 [190ms]"
-      - "21. 🇰🇷www.v2nodes.com ss-KR-1126... [194ms]"
-      - "22. 🇯🇵 日本 | JPN [194ms]"
-      - "23. 🇭🇰_香港 (11) [198ms]"
-      - "24. 🇰🇷www.v2nodes.com vless-KR-1... [199ms]"
-      - "25. 🇸🇬www.v2nodes.com ss-SG-1615... #1 2 [200ms]"
-      - "26. 🇸🇬SG-68.183.227.4-0174 [200ms]"
-      - "27. 🇸🇬SG-149.88.106.73-0180 [200ms]"
-      - "28. 香港|@ripaojiedian [200ms]"
-      - "29. 🇸🇬www.v2nodes.com ss-SG-1616... [201ms]"
-      - "30. 🇸🇬_新加坡 (11) [201ms]"
-      - "31. 🇸🇬www.v2nodes.com vless-SG-1... [201ms]"
-      - "32. 🇯🇵 日本 | JPN 2 [201ms]"
-      - "33. 🇸🇬 新加坡 | SGP 2 [201ms]"
-      - "34. 🇰🇷_韩国 (3) [202ms]"
-      - "35. 🇸🇬_新加坡 (12) [202ms]"
-      - "36. 🇸🇬_新加坡 (13) [202ms]"
-      - "37. 香港2|@ripaojiedian [203ms]"
-      - "38. 🇸🇬 新加坡 | SGP 3 [206ms]"
-      - "39. SG 🇸🇬 | @Raydikalx | 77AF8A [209ms]"
-      - "40. 🇸🇬www.v2nodes.com ss-SG-1623... [211ms]"
-      - "41. 🇸🇬_新加坡 (14) [212ms]"
-      - "42. 新加坡2|@ripaojiedian 2 [214ms]"
-      - "43. 台湾|@ripaojiedian 2 [222ms]"
-      - "44. SG 🇸🇬 | @Raydikalx | 18AE85 [231ms]"
-      - "45. 🇯🇵JP-84.247.155.196-0240 [234ms]"
-      - "46. 🇯🇵www.v2nodes.com ss-JP-1544... [251ms]"
-      - "47. 🇭🇰www.v2nodes.com ss-HK-1621... [333ms]"
-      - "48. 日本|@ripaojiedian 2 [383ms]"
-      - "49. 🇯🇵JP-18.179.31.199-5402 [403ms]"
-      - "50. 🇨🇳_CN_中国_IPV4 [427ms]"
+      - "01. 🇯🇵www.v2nodes.com ss-JP-1291... [154ms]"
+      - "02. 🇯🇵www.v2nodes.com ss-JP-9223... [154ms]"
+      - "03. 🇯🇵www.v2nodes.com ss-JP-5141... [154ms]"
+      - "04. 🇯🇵JP-168.138.205.100-0217 [156ms]"
+      - "05. 🇯🇵JP-168.138.205.100-0213 [158ms]"
+      - "06. JP 🇯🇵 | @Raydikalx | 8E5B58 [162ms]"
+      - "07. JP 🇯🇵 | @Raydikalx | 98A489 [164ms]"
+      - "08. KR 🇰🇷 | @Raydikalx | 168118 [177ms]"
+      - "09. KR 🇰🇷 | @Raydikalx | E9F97A [181ms]"
+      - "10. 🇰🇷www.v2nodes.com vless-KR-1... [196ms]"
+      - "11. 🇯🇵JP-84.247.155.196-0242 [200ms]"
+      - "12. 🇰🇷KR-211.178.105.134-0202 [203ms]"
+      - "13. KR 🇰🇷 | @Raydikalx | 7E8798 [203ms]"
+      - "14. HK 🇭🇰 | @Raydikalx | ACC2C3 [205ms]"
+      - "15. 🇭🇰 香港 | HKG #2 2 [206ms]"
+      - "16. 🇭🇰 香港 | HKG [210ms]"
+      - "17. 🇭🇰www.v2nodes.com vless-HK [215ms]"
+      - "18. HK 🇭🇰 | @Raydikalx | 6A0ADC [215ms]"
+      - "19. SG 🇸🇬 | @Raydikalx | CAF34F [224ms]"
+      - "20. 🇸🇬www.v2nodes.com ss-SG-1615... [225ms]"
+      - "21. 🇸🇬www.v2nodes.com ss-SG-1616... #1 [225ms]"
+      - "22. SG 🇸🇬 | @Raydikalx | 8EEE09 [227ms]"
+      - "23. 🇸🇬SG-149.88.107.47-0159 [228ms]"
+      - "24. 🇸🇬 新加坡 | SGP [229ms]"
+      - "25. SG 🇸🇬 | @Raydikalx | 77AF8A [229ms]"
+      - "26. 🇭🇰HK-156.245.232.239-5748 [229ms]"
+      - "27. 🇹🇼 🇨🇳 台湾 | TWN [232ms]"
+      - "28. 🇸🇬www.v2nodes.com vless-SG-1... #1 [235ms]"
+      - "29. 🇯🇵www.v2nodes.com ss-JP-1544... [251ms]"
+      - "30. 🆔soskeynet 🔒 VL-TCP-N/A 🇭🇰 HK 230ms [339ms]"
+      - "31. 🇸🇬SG-68.183.227.4-0173 [449ms]"
+      - "32. 🇭🇰HK-20.187.85.198-5192 [609ms]"
+      - "33. 🇸🇬SG-18.140.67.76-6175 [684ms]"
+      - "34. 🇭🇰HK-119.246.1.143-1030 [718ms]"
+      - "35. ⚙️73@oneclickvpnkeys [67ms]"
+      - "36. 🇬🇧GB-146.70.61.37-0258 [83ms]"
+      - "37. GB 🇬🇧 | @Raydikalx | C1EF8C [84ms]"
+      - "38. GB 🇬🇧 | @Raydikalx | 033C21 [84ms]"
+      - "39. 🇪🇸ES-5.188.181.201-0232 [88ms]"
+      - "40. 🇪🇸ES-5.188.181.201-5714 [88ms]"
+      - "41. 🇪🇸ES-5.188.181.201-5659 [89ms]"
+      - "42. 🇬🇧www.v2nodes.com ss-GB-1247... [89ms]"
+      - "43. 🇳🇱www.v2nodes.com trojan-NL-... #2 [90ms]"
+      - "44. 🇪🇸ES-5.188.181.201-0231 [92ms]"
+      - "45. 🇪🇸ES-5.188.181.201-0216 [92ms]"
+      - "46. 🇳🇱NL-66.163.127.225-0511 [92ms]"
+      - "47. 🆔capoit 🔒 VL-TCP- ❔ XX 90ms [92ms]"
+      - "48. 🇪🇸ES-5.188.181.201-5652 [93ms]"
+      - "49. 🇩🇪 德国 | DEU #7 [93ms]"
+      - "50. 🇩🇪DE_1|3.2MB/s [94ms]"
 
   - name: "⚡ 最快 10"
     type: fallback
     url: http://cp.cloudflare.com/generate_204
     interval: 300
     proxies:
-      - "01. 🇯🇵www.v2nodes.com ss-JP-9223... [136ms]"
-      - "02. 🇯🇵www.v2nodes.com ss-JP-5141... [138ms]"
-      - "03. 🇯🇵JP-168.138.205.100-0258 [138ms]"
-      - "04. 🇯🇵www.v2nodes.com ss-JP-1291... [140ms]"
-      - "05. 🇯🇵JP-168.138.205.100-0268 [142ms]"
-      - "06. 🇸🇬_新加坡 (21) [142ms]"
-      - "07. 🇯🇵_日本 (11) [143ms]"
-      - "08. 🇯🇵_日本 (10) [147ms]"
-      - "09. 🇭🇰HK-213.176.92.148-0238 [152ms]"
-      - "10. 韩国|@ripaojiedian 2 [161ms]"
+      - "01. 🇯🇵www.v2nodes.com ss-JP-1291... [154ms]"
+      - "02. 🇯🇵www.v2nodes.com ss-JP-9223... [154ms]"
+      - "03. 🇯🇵www.v2nodes.com ss-JP-5141... [154ms]"
+      - "04. 🇯🇵JP-168.138.205.100-0217 [156ms]"
+      - "05. 🇯🇵JP-168.138.205.100-0213 [158ms]"
+      - "06. JP 🇯🇵 | @Raydikalx | 8E5B58 [162ms]"
+      - "07. JP 🇯🇵 | @Raydikalx | 98A489 [164ms]"
+      - "08. KR 🇰🇷 | @Raydikalx | 168118 [177ms]"
+      - "09. KR 🇰🇷 | @Raydikalx | E9F97A [181ms]"
+      - "10. 🇰🇷www.v2nodes.com vless-KR-1... [196ms]"
 
   - name: "♻️ 自动选择"
     type: url-test
@@ -624,56 +571,56 @@ proxy-groups:
     tolerance: 50
     lazy: true
     proxies:
-      - "01. 🇯🇵www.v2nodes.com ss-JP-9223... [136ms]"
-      - "02. 🇯🇵www.v2nodes.com ss-JP-5141... [138ms]"
-      - "03. 🇯🇵JP-168.138.205.100-0258 [138ms]"
-      - "04. 🇯🇵www.v2nodes.com ss-JP-1291... [140ms]"
-      - "05. 🇯🇵JP-168.138.205.100-0268 [142ms]"
-      - "06. 🇸🇬_新加坡 (21) [142ms]"
-      - "07. 🇯🇵_日本 (11) [143ms]"
-      - "08. 🇯🇵_日本 (10) [147ms]"
-      - "09. 🇭🇰HK-213.176.92.148-0238 [152ms]"
-      - "10. 韩国|@ripaojiedian 2 [161ms]"
-      - "11. 🇰🇷_韩国 (5) [166ms]"
-      - "12. 🇰🇷www.v2nodes.com trojan-KR-... [167ms]"
-      - "13. 🇰🇷_韩国 (2) [169ms]"
-      - "14. 🇭🇰www.v2nodes.com trojan-HK-... [179ms]"
-      - "15. 🇭🇰_香港 (12) [179ms]"
-      - "16. 🇭🇰HK_2|2.5MB/s [179ms]"
-      - "17. 🇭🇰_香港 (10) [180ms]"
-      - "18. 🇭🇰 香港 | HKG [181ms]"
-      - "19. 🇭🇰_香港 (13) [182ms]"
-      - "20. 🇰🇷KR-211.178.105.134-0245 [190ms]"
-      - "21. 🇰🇷www.v2nodes.com ss-KR-1126... [194ms]"
-      - "22. 🇯🇵 日本 | JPN [194ms]"
-      - "23. 🇭🇰_香港 (11) [198ms]"
-      - "24. 🇰🇷www.v2nodes.com vless-KR-1... [199ms]"
-      - "25. 🇸🇬www.v2nodes.com ss-SG-1615... #1 2 [200ms]"
-      - "26. 🇸🇬SG-68.183.227.4-0174 [200ms]"
-      - "27. 🇸🇬SG-149.88.106.73-0180 [200ms]"
-      - "28. 香港|@ripaojiedian [200ms]"
-      - "29. 🇸🇬www.v2nodes.com ss-SG-1616... [201ms]"
-      - "30. 🇸🇬_新加坡 (11) [201ms]"
-      - "31. 🇸🇬www.v2nodes.com vless-SG-1... [201ms]"
-      - "32. 🇯🇵 日本 | JPN 2 [201ms]"
-      - "33. 🇸🇬 新加坡 | SGP 2 [201ms]"
-      - "34. 🇰🇷_韩国 (3) [202ms]"
-      - "35. 🇸🇬_新加坡 (12) [202ms]"
-      - "36. 🇸🇬_新加坡 (13) [202ms]"
-      - "37. 香港2|@ripaojiedian [203ms]"
-      - "38. 🇸🇬 新加坡 | SGP 3 [206ms]"
-      - "39. SG 🇸🇬 | @Raydikalx | 77AF8A [209ms]"
-      - "40. 🇸🇬www.v2nodes.com ss-SG-1623... [211ms]"
-      - "41. 🇸🇬_新加坡 (14) [212ms]"
-      - "42. 新加坡2|@ripaojiedian 2 [214ms]"
-      - "43. 台湾|@ripaojiedian 2 [222ms]"
-      - "44. SG 🇸🇬 | @Raydikalx | 18AE85 [231ms]"
-      - "45. 🇯🇵JP-84.247.155.196-0240 [234ms]"
-      - "46. 🇯🇵www.v2nodes.com ss-JP-1544... [251ms]"
-      - "47. 🇭🇰www.v2nodes.com ss-HK-1621... [333ms]"
-      - "48. 日本|@ripaojiedian 2 [383ms]"
-      - "49. 🇯🇵JP-18.179.31.199-5402 [403ms]"
-      - "50. 🇨🇳_CN_中国_IPV4 [427ms]"
+      - "01. 🇯🇵www.v2nodes.com ss-JP-1291... [154ms]"
+      - "02. 🇯🇵www.v2nodes.com ss-JP-9223... [154ms]"
+      - "03. 🇯🇵www.v2nodes.com ss-JP-5141... [154ms]"
+      - "04. 🇯🇵JP-168.138.205.100-0217 [156ms]"
+      - "05. 🇯🇵JP-168.138.205.100-0213 [158ms]"
+      - "06. JP 🇯🇵 | @Raydikalx | 8E5B58 [162ms]"
+      - "07. JP 🇯🇵 | @Raydikalx | 98A489 [164ms]"
+      - "08. KR 🇰🇷 | @Raydikalx | 168118 [177ms]"
+      - "09. KR 🇰🇷 | @Raydikalx | E9F97A [181ms]"
+      - "10. 🇰🇷www.v2nodes.com vless-KR-1... [196ms]"
+      - "11. 🇯🇵JP-84.247.155.196-0242 [200ms]"
+      - "12. 🇰🇷KR-211.178.105.134-0202 [203ms]"
+      - "13. KR 🇰🇷 | @Raydikalx | 7E8798 [203ms]"
+      - "14. HK 🇭🇰 | @Raydikalx | ACC2C3 [205ms]"
+      - "15. 🇭🇰 香港 | HKG #2 2 [206ms]"
+      - "16. 🇭🇰 香港 | HKG [210ms]"
+      - "17. 🇭🇰www.v2nodes.com vless-HK [215ms]"
+      - "18. HK 🇭🇰 | @Raydikalx | 6A0ADC [215ms]"
+      - "19. SG 🇸🇬 | @Raydikalx | CAF34F [224ms]"
+      - "20. 🇸🇬www.v2nodes.com ss-SG-1615... [225ms]"
+      - "21. 🇸🇬www.v2nodes.com ss-SG-1616... #1 [225ms]"
+      - "22. SG 🇸🇬 | @Raydikalx | 8EEE09 [227ms]"
+      - "23. 🇸🇬SG-149.88.107.47-0159 [228ms]"
+      - "24. 🇸🇬 新加坡 | SGP [229ms]"
+      - "25. SG 🇸🇬 | @Raydikalx | 77AF8A [229ms]"
+      - "26. 🇭🇰HK-156.245.232.239-5748 [229ms]"
+      - "27. 🇹🇼 🇨🇳 台湾 | TWN [232ms]"
+      - "28. 🇸🇬www.v2nodes.com vless-SG-1... #1 [235ms]"
+      - "29. 🇯🇵www.v2nodes.com ss-JP-1544... [251ms]"
+      - "30. 🆔soskeynet 🔒 VL-TCP-N/A 🇭🇰 HK 230ms [339ms]"
+      - "31. 🇸🇬SG-68.183.227.4-0173 [449ms]"
+      - "32. 🇭🇰HK-20.187.85.198-5192 [609ms]"
+      - "33. 🇸🇬SG-18.140.67.76-6175 [684ms]"
+      - "34. 🇭🇰HK-119.246.1.143-1030 [718ms]"
+      - "35. ⚙️73@oneclickvpnkeys [67ms]"
+      - "36. 🇬🇧GB-146.70.61.37-0258 [83ms]"
+      - "37. GB 🇬🇧 | @Raydikalx | C1EF8C [84ms]"
+      - "38. GB 🇬🇧 | @Raydikalx | 033C21 [84ms]"
+      - "39. 🇪🇸ES-5.188.181.201-0232 [88ms]"
+      - "40. 🇪🇸ES-5.188.181.201-5714 [88ms]"
+      - "41. 🇪🇸ES-5.188.181.201-5659 [89ms]"
+      - "42. 🇬🇧www.v2nodes.com ss-GB-1247... [89ms]"
+      - "43. 🇳🇱www.v2nodes.com trojan-NL-... #2 [90ms]"
+      - "44. 🇪🇸ES-5.188.181.201-0231 [92ms]"
+      - "45. 🇪🇸ES-5.188.181.201-0216 [92ms]"
+      - "46. 🇳🇱NL-66.163.127.225-0511 [92ms]"
+      - "47. 🆔capoit 🔒 VL-TCP- ❔ XX 90ms [92ms]"
+      - "48. 🇪🇸ES-5.188.181.201-5652 [93ms]"
+      - "49. 🇩🇪 德国 | DEU #7 [93ms]"
+      - "50. 🇩🇪DE_1|3.2MB/s [94ms]"
 
 rules:
   - "GEOIP,CN,DIRECT"
