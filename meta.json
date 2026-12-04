@@ -1,26 +1,26 @@
 {
   "count": 50,
-  "rawTotal": 8757,
-  "tcpAlive": 2167,
-  "measuredAlive": 284,
+  "rawTotal": 8888,
+  "tcpAlive": 2210,
+  "measuredAlive": 304,
   "published": 50,
-  "fastestMs": 102,
-  "medianMs": 153,
-  "slowestMs": 544,
+  "fastestMs": 74,
+  "medianMs": 151,
+  "slowestMs": 596,
   "protoAll": {
-    "hysteria2": 44,
-    "ss": 2010,
-    "ssr": 62,
-    "trojan": 709,
-    "vless": 721,
-    "vmess": 5210,
+    "hysteria2": 85,
+    "ss": 2016,
+    "ssr": 61,
+    "trojan": 705,
+    "vless": 788,
+    "vmess": 5232,
     "tuic": 1
   },
   "protoAlive": {
-    "ss": 151,
-    "trojan": 21,
-    "vmess": 65,
-    "vless": 47
+    "ss": 186,
+    "trojan": 19,
+    "vmess": 74,
+    "vless": 25
   },
   "clashCount": 50,
   "clashSkipped": 38,
@@ -30,7 +30,7 @@
     {
       "url": "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt",
       "ok": true,
-      "count": 2742,
+      "count": 2811,
       "error": ""
     },
     {
@@ -42,19 +42,19 @@
     {
       "url": "https://raw.githubusercontent.com/free18/v2ray/main/v.txt",
       "ok": true,
-      "count": 401,
+      "count": 410,
       "error": ""
     },
     {
       "url": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
       "ok": true,
-      "count": 5184,
+      "count": 5241,
       "error": ""
     },
     {
       "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
       "ok": true,
-      "count": 319,
+      "count": 314,
       "error": ""
     },
     {
@@ -66,7 +66,7 @@
     {
       "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt",
       "ok": true,
-      "count": 385,
+      "count": 392,
       "error": ""
     },
     {
@@ -84,7 +84,7 @@
     {
       "url": "https://raw.githubusercontent.com/mfuu/FreeProxies/master/sub",
       "ok": true,
-      "count": 73,
+      "count": 76,
       "error": ""
     },
     {
@@ -120,13 +120,13 @@
     {
       "url": "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt",
       "ok": true,
-      "count": 4,
+      "count": 6,
       "error": ""
     }
   ],
-  "generatedAt": "2026-12-03T21:40:51.306Z",
-  "generatedAtBJ": "2026-12-04 05:40:51",
-  "elapsedSec": 723,
+  "generatedAt": "2026-12-04T11:11:23.139Z",
+  "generatedAtBJ": "2026-12-04 19:11:23",
+  "elapsedSec": 696,
   "method": {
     "stage1": "TCP probe x600, 1000ms",
     "stage2": "mihomo v1.19.34 delay x300, 1800ms",
