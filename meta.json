@@ -1,61 +1,61 @@
 {
   "count": 50,
-  "rawTotal": 8968,
-  "tcpAlive": 2112,
-  "measuredAlive": 278,
+  "rawTotal": 9011,
+  "tcpAlive": 2185,
+  "measuredAlive": 226,
   "published": 50,
-  "fastestMs": 30,
-  "medianMs": 194,
-  "slowestMs": 733,
+  "fastestMs": 38,
+  "medianMs": 151,
+  "slowestMs": 636,
   "protoAll": {
-    "hysteria2": 67,
-    "ss": 1986,
+    "hysteria2": 62,
+    "ss": 1979,
     "ssr": 61,
-    "trojan": 727,
-    "vless": 691,
-    "vmess": 5434,
+    "trojan": 737,
+    "vless": 673,
+    "vmess": 5497,
     "tuic": 2
   },
   "protoAlive": {
-    "hysteria2": 2,
-    "trojan": 22,
-    "ss": 121,
-    "vmess": 67,
-    "vless": 66
+    "ss": 122,
+    "trojan": 17,
+    "vmess": 48,
+    "vless": 35,
+    "hysteria2": 4
   },
   "clashCount": 50,
-  "clashSkipped": 44,
+  "clashSkipped": 45,
   "sourceTotal": 16,
   "sourceOk": 16,
   "sources": [
     {
       "url": "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt",
       "ok": true,
-      "count": 2833,
+      "count": 2831,
       "error": ""
     },
     {
       "url": "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge_base64.txt",
       "ok": true,
-      "count": 4496,
+      "count": 4479,
       "error": ""
     },
     {
       "url": "https://raw.githubusercontent.com/free18/v2ray/main/v.txt",
       "ok": true,
-      "count": 276,
+      "count": 162,
       "error": ""
     },
     {
       "url": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
       "ok": true,
-      "count": 5631,
+      "count": 5665,
       "error": ""
     },
     {
       "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
       "ok": true,
-      "count": 303,
+      "count": 365,
       "error": ""
     },
     {
@@ -67,7 +67,7 @@
     {
       "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt",
       "ok": true,
-      "count": 365,
+      "count": 349,
       "error": ""
     },
     {
@@ -85,7 +85,7 @@
     {
       "url": "https://raw.githubusercontent.com/mfuu/FreeProxies/master/sub",
       "ok": true,
-      "count": 79,
+      "count": 84,
       "error": ""
     },
     {
@@ -109,25 +109,25 @@
     {
       "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
       "ok": true,
-      "count": 11,
+      "count": 12,
       "error": ""
     },
     {
       "url": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub",
       "ok": true,
-      "count": 0,
+      "count": 22,
       "error": ""
     },
     {
       "url": "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt",
       "ok": true,
-      "count": 3,
+      "count": 1,
       "error": ""
     }
   ],
-  "generatedAt": "2026-12-14T10:06:00.308Z",
-  "generatedAtBJ": "2026-12-14 18:06:00",
-  "elapsedSec": 493,
+  "generatedAt": "2026-12-15T16:05:06.886Z",
+  "generatedAtBJ": "2026-12-16 00:05:06",
+  "elapsedSec": 334,
   "method": {
     "stage1": "TCP probe x600, 1000ms",
     "stage2": "mihomo v1.19.34 delay x300, 1800ms",
