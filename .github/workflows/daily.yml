@@ -1,22 +1,30 @@
-name: FN daily crawl
+name: FN pool refresh
+
+# 2026-12-26 架构修正：
+#   Actions（美国 runner）只负责「抓全量候选池」——它的网络不在国内，
+#   测速结论与国内用户实际可用性无关（实测 50 条里只有 10 条国内能连）。
+#   真正的筛选在 WorkBuddy 应用（腾讯云国内出口）里做：
+#     TCP 探活 → mihomo 真实拨测 → 多站点真实验证 + 8 连接测速。
+#   所以这里每 2 小时只产出 pool.json（gzip+base64，约 300KB），不再覆盖
+#   clash.yaml / sub.txt / sub.base64.txt 里的国内实测结果。
 
 on:
   schedule:
-    # 每天北京时间 06:10 抓一次（UTC 22:10）
-    - cron: "10 22 * * *"
+    # 每 2 小时第 10 分（UTC），即北京时间 00:10 / 02:10 / ... / 22:10
+    - cron: "10 */2 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: fn-crawl
+  group: fn-pool
   cancel-in-progress: false
 
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
 
     steps:
       - name: Checkout
@@ -27,72 +35,38 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Crawl nodes
+      - name: Crawl candidate pool
         env:
           FN_TIMEOUT_MS: "45000"
           FN_CONCURRENCY: "8"
         run: node fetch.js
 
-      - name: Speed test funnel
-        env:
-          MIHOMO_VERSION: "v1.19.34"
-          # 阶段1 TCP 探活
-          TCP_CONCURRENCY: "600"
-          TCP_TIMEOUT: "1000"
-          # 阶段2 真实拨测（亚洲优先入测，攒够目标即停）
-          PROBE_CONCURRENCY: "300"
-          PROBE_TIMEOUT: "1800"
-          PROBE_BATCH: "800"
-          PROBE_TARGET: "220"
-          # 阶段3 发布
-          PUBLISH_COUNT: "50"
-          MAX_DELAY_MS: "3000"
-          MIN_DELAY_MS: "30"
-          MAX_PER_CRED: "3"
-          MIN_ALIVE: "30"
-          BLOCK_REGIONS: "US,United States,美国,CA,Canada,加拿大"
-        run: node speedtest.js
-
-      - name: Commit results
+      - name: Commit pool only
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sub.txt sub.base64.txt clash.yaml meta.json pool.txt pool.json
+          git add pool.json pool.txt
           if git diff --staged --quiet; then
-            echo "no changes"
+            echo "no pool change"
           else
-            COUNT=$(node -e "console.log(require('./meta.json').count)")
-            git commit -m "chore: refresh nodes (${COUNT} alive)"
+            COUNT=$(node -e "const fs=require('fs'),z=require('zlib');try{const b=Buffer.from(fs.readFileSync('pool.json','utf8').trim(),'base64');console.log(JSON.parse(z.gunzipSync(b)).length)}catch(e){console.log('?')}")
+            git commit -m "chore: refresh pool (${COUNT} candidates)"
             git push
           fi
 
       - name: Summary
         if: always()
         run: |
-          if [ -f meta.json ]; then
+          if [ -f pool.json ]; then
             node -e "
-              const m=require('./meta.json');
-              console.log('### FN 抓取 + 测速漏斗');
-              console.log('');
-              console.log('| 阶段 | 数量 |');
-              console.log('|---|---|');
-              console.log('| 抓取去重 | '+(m.rawTotal||m.count)+' |');
-              console.log('| TCP 端口可达 | '+(m.tcpAlive||'-')+' |');
-              console.log('| 实测能上外网 | '+(m.measuredAlive||'-')+' |');
-              console.log('| 最终发布 | '+(m.published||m.count)+' |');
-              console.log('');
-              console.log('发布节点的延迟：最快 '+m.fastestMs+'ms ｜ 中位 '+m.medianMs+'ms ｜ 最慢 '+m.slowestMs+'ms');
-              console.log('');
-              console.log('总耗时 '+m.elapsedSec+'s ｜ 数据时间 '+m.generatedAtBJ+'（北京）');
-              if (m.protoAlive && m.protoAll) {
+              const fs=require('fs'),z=require('zlib');
+              try{
+                const b=Buffer.from(fs.readFileSync('pool.json','utf8').trim(),'base64');
+                const items=JSON.parse(z.gunzipSync(b));
+                console.log('### FN 候选池刷新');
                 console.log('');
-                console.log('**各协议实测存活率**');
-                console.log('');
-                console.log('| 协议 | 存活/抓取 |');
-                console.log('|---|---|');
-                Object.keys(m.protoAlive).sort((a,b)=>m.protoAlive[b]-m.protoAlive[a]).forEach(k=>{
-                  console.log('| '+k+' | '+m.protoAlive[k]+'/'+m.protoAll[k]+' |');
-                });
-              }
+                console.log('- 候选节点：'+items.length+' 条');
+                console.log('- 说明：这里只产候选池；国内筛选在 WorkBuddy 应用内完成（每 2 小时）');
+              }catch(e){ console.log('pool.json 解析失败: '+e.message); }
             " >> $GITHUB_STEP_SUMMARY
           fi
