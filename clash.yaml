@@ -1,6 +1,6 @@
 # Clash Meta · 国内实测可用节点
-# 2026-12-26 15:40:32 北京时间
-# 共 21 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
+# 2026-12-26 15:44:09 北京时间
+# 共 18 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
 # 速度档：🚀极快(≥1MB/s) ⚡快(≥300KB/s) ▶中(≥100) ·慢(>0) ×弱(失败)
 # 生成方式：GitHub 候选池 → 国内 TCP 探活 → mihomo 拨测 → 真实下载测速
 
@@ -34,121 +34,7 @@ proxies:
     tls: true
     skip-cert-verify: true
 
-  - name: "02. ▶中 🇩🇪德国 VLESS"
-    type: "vless"
-    server: "46.28.69.209"
-    port: 443
-    uuid: "f129b529-b45c-4c42-887f-9c311e157b5d"
-    udp: true
-    tls: true
-    servername: "www.ubuntu.com"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "u2PdzKen_5-t9FgXTEMyNTWEEjbVYDeBsWCTJxrZjhs"
-      short-id: "4258ff6011769b10"
-    flow: "xtls-rprx-vision"
-    skip-cert-verify: true
-
-  - name: "03. ▶中 🇩🇪德国 VMESS"
-    type: "vmess"
-    server: "64.204.147.251"
-    port: 1270
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    tls: true
-    skip-cert-verify: true
-
-  - name: "04. ▶中 🇩🇪德国 VMESS"
-    type: "vmess"
-    server: "64.204.147.161"
-    port: 1270
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    tls: true
-    skip-cert-verify: true
-
-  - name: "05. ▶中 🇬🇧英国 SS"
-    type: "ss"
-    server: "82.153.62.145"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-    skip-cert-verify: true
-
-  - name: "06. ▶中 墨西哥 VMESS"
-    type: "vmess"
-    server: "151.242.20.26"
-    port: 1270
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    tls: true
-    skip-cert-verify: true
-
-  - name: "07. ▶中 巴西 VMESS"
-    type: "vmess"
-    server: "151.244.213.6"
-    port: 11371
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    tls: true
-    skip-cert-verify: true
-
-  - name: "08. ▶中 巴西 VLESS"
-    type: "vless"
-    server: "151.244.213.25"
-    port: 52014
-    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
-    udp: true
-    tls: true
-    servername: "cloudflare.com"
-    client-fingerprint: "random"
-    reality-opts:
-      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
-      short-id: "d4b7e8c1a9f2b3e5"
-    flow: "xtls-rprx-vision"
-    skip-cert-verify: true
-
-  - name: "09. ▶中 巴西 SS"
-    type: "ss"
-    server: "151.244.213.45"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-    skip-cert-verify: true
-
-  - name: "10. ▶中 巴西 VMESS"
-    type: "vmess"
-    server: "151.244.213.62"
-    port: 1270
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    tls: true
-    skip-cert-verify: true
-
-  - name: "11. ▶中 巴西 VMESS"
-    type: "vmess"
-    server: "151.244.213.35"
-    port: 1270
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    tls: true
-    skip-cert-verify: true
-
-  - name: "12. ▶中 巴西 VLESS"
+  - name: "02. ▶中 巴西 VLESS"
     type: "vless"
     server: "151.244.213.7"
     port: 52014
@@ -163,19 +49,10 @@ proxies:
     flow: "xtls-rprx-vision"
     skip-cert-verify: true
 
-  - name: "13. ▶中 巴西 SS"
-    type: "ss"
-    server: "151.244.213.9"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-    skip-cert-verify: true
-
-  - name: "14. ▶中 巴西 VMESS"
+  - name: "03. ▶中 巴西 VMESS"
     type: "vmess"
-    server: "151.244.213.53"
-    port: 1270
+    server: "151.244.213.6"
+    port: 11371
     uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
     alterId: 0
     cipher: "auto"
@@ -183,39 +60,9 @@ proxies:
     tls: true
     skip-cert-verify: true
 
-  - name: "15. ▶中 🇰🇷韩国 VLESS"
+  - name: "04. ▶中 巴西 VLESS"
     type: "vless"
-    server: "89.19.49.175"
-    port: 443
-    uuid: "7e2f2c84-98dc-46a5-a641-83bd90625bd2"
-    udp: true
-    tls: true
-    servername: "www.ubuntu.com"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "LXK0Tpr1hvjmn46-5LmXg3S_vcpmAZPmoi19jQK_7DE"
-      short-id: "f0b83ca39040cf62"
-    flow: "xtls-rprx-vision"
-    skip-cert-verify: true
-
-  - name: "16. ·慢 🇸🇬新加坡 VLESS"
-    type: "vless"
-    server: "38.127.216.82"
-    port: 443
-    uuid: "89900e62-0bb3-410e-991f-73001837294c"
-    udp: true
-    tls: true
-    servername: "www.ubuntu.com"
-    client-fingerprint: "chrome"
-    reality-opts:
-      public-key: "1lHyOfeMQnJ6e6tq75lwxCeLH6TGvjWoMP4R8zlCcBI"
-      short-id: "13f0524036c12fc7"
-    flow: "xtls-rprx-vision"
-    skip-cert-verify: true
-
-  - name: "17. ·慢 🇩🇪德国 VLESS"
-    type: "vless"
-    server: "64.204.147.25"
+    server: "151.244.213.25"
     port: 52014
     uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
     udp: true
@@ -228,16 +75,144 @@ proxies:
     flow: "xtls-rprx-vision"
     skip-cert-verify: true
 
-  - name: "18. ·慢 🇬🇧英国 SS"
+  - name: "05. ▶中 SS"
     type: "ss"
-    server: "38.114.120.97"
+    server: "151.244.213.45"
     port: 19999
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
     skip-cert-verify: true
 
-  - name: "19. ·慢 🇩🇪德国 VMESS"
+  - name: "06. ▶中 巴西 VMESS"
+    type: "vmess"
+    server: "151.244.213.24"
+    port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+
+  - name: "07. ▶中 巴西 VMESS"
+    type: "vmess"
+    server: "151.244.213.60"
+    port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+
+  - name: "08. ▶中 巴西 SS"
+    type: "ss"
+    server: "151.244.213.9"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "09. ▶中 巴西 SS"
+    type: "ss"
+    server: "151.244.213.27"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "10. ▶中 墨西哥 VMESS"
+    type: "vmess"
+    server: "151.242.20.26"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+
+  - name: "11. ·慢 🇩🇪德国 VMESS"
+    type: "vmess"
+    server: "64.204.147.89"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+
+  - name: "12. ·慢 🇹🇼台湾 VLESS"
+    type: "vless"
+    server: "130.94.36.68"
+    port: 443
+    uuid: "1e95ba10-cae4-4ecc-b8c9-f170fb71e401"
+    udp: true
+    tls: true
+    servername: "www.ubuntu.com"
+    client-fingerprint: "chrome"
+    reality-opts:
+      public-key: "G45q_rRSLtVkkIbM8Uvgrzd1P0-vctdMIXH_--H93hs"
+      short-id: "5d8f27f6f68c50ed"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+
+  - name: "13. ·慢 🇩🇪德国 VMESS"
+    type: "vmess"
+    server: "64.204.147.53"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+
+  - name: "14. ·慢 尼日尔 VLESS"
+    type: "vless"
+    server: "196.196.148.227"
+    port: 443
+    uuid: "2d0e52a0-2600-46a2-9b98-14ac868ce341"
+    udp: true
+    tls: true
+    servername: "6d0d3ct.se5.h1clayd.shop"
+    client-fingerprint: "firefox"
+    reality-opts:
+      public-key: "N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k"
+      short-id: "5d790b096b251cd7"
+    skip-cert-verify: true
+
+  - name: "15. ·慢 🇩🇪德国 VMESS"
+    type: "vmess"
+    server: "64.204.147.161"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+
+  - name: "16. ·慢 🇩🇪德国 VLESS"
+    type: "vless"
+    server: "151.242.31.25"
+    port: 52014
+    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    udp: true
+    tls: true
+    servername: "cloudflare.com"
+    client-fingerprint: "random"
+    reality-opts:
+      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
+      short-id: "d4b7e8c1a9f2b3e5"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+
+  - name: "17. ·慢 🇩🇪德国 VMESS"
     type: "vmess"
     server: "64.204.147.69"
     port: 11371
@@ -248,18 +223,7 @@ proxies:
     tls: true
     skip-cert-verify: true
 
-  - name: "20. ·慢 🇬🇧英国 VMESS"
-    type: "vmess"
-    server: "38.114.120.97"
-    port: 1270
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    tls: true
-    skip-cert-verify: true
-
-  - name: "21. ·慢 VMESS"
+  - name: "18. ·慢 VMESS"
     type: "vmess"
     server: "hs.tkgcloud.cn"
     port: 55590
@@ -276,26 +240,23 @@ proxy-groups:
       - "♻️ 自动选择"
       - "DIRECT"
       - "01. ▶中 🇬🇧英国 VMESS"
-      - "02. ▶中 🇩🇪德国 VLESS"
-      - "03. ▶中 🇩🇪德国 VMESS"
-      - "04. ▶中 🇩🇪德国 VMESS"
-      - "05. ▶中 🇬🇧英国 SS"
-      - "06. ▶中 墨西哥 VMESS"
+      - "02. ▶中 巴西 VLESS"
+      - "03. ▶中 巴西 VMESS"
+      - "04. ▶中 巴西 VLESS"
+      - "05. ▶中 SS"
+      - "06. ▶中 巴西 VMESS"
       - "07. ▶中 巴西 VMESS"
-      - "08. ▶中 巴西 VLESS"
+      - "08. ▶中 巴西 SS"
       - "09. ▶中 巴西 SS"
-      - "10. ▶中 巴西 VMESS"
-      - "11. ▶中 巴西 VMESS"
-      - "12. ▶中 巴西 VLESS"
-      - "13. ▶中 巴西 SS"
-      - "14. ▶中 巴西 VMESS"
-      - "15. ▶中 🇰🇷韩国 VLESS"
-      - "16. ·慢 🇸🇬新加坡 VLESS"
-      - "17. ·慢 🇩🇪德国 VLESS"
-      - "18. ·慢 🇬🇧英国 SS"
-      - "19. ·慢 🇩🇪德国 VMESS"
-      - "20. ·慢 🇬🇧英国 VMESS"
-      - "21. ·慢 VMESS"
+      - "10. ▶中 墨西哥 VMESS"
+      - "11. ·慢 🇩🇪德国 VMESS"
+      - "12. ·慢 🇹🇼台湾 VLESS"
+      - "13. ·慢 🇩🇪德国 VMESS"
+      - "14. ·慢 尼日尔 VLESS"
+      - "15. ·慢 🇩🇪德国 VMESS"
+      - "16. ·慢 🇩🇪德国 VLESS"
+      - "17. ·慢 🇩🇪德国 VMESS"
+      - "18. ·慢 VMESS"
 
   - name: "♻️ 自动选择"
     type: url-test
@@ -305,26 +266,23 @@ proxy-groups:
     lazy: true
     proxies:
       - "01. ▶中 🇬🇧英国 VMESS"
-      - "02. ▶中 🇩🇪德国 VLESS"
-      - "03. ▶中 🇩🇪德国 VMESS"
-      - "04. ▶中 🇩🇪德国 VMESS"
-      - "05. ▶中 🇬🇧英国 SS"
-      - "06. ▶中 墨西哥 VMESS"
+      - "02. ▶中 巴西 VLESS"
+      - "03. ▶中 巴西 VMESS"
+      - "04. ▶中 巴西 VLESS"
+      - "05. ▶中 SS"
+      - "06. ▶中 巴西 VMESS"
       - "07. ▶中 巴西 VMESS"
-      - "08. ▶中 巴西 VLESS"
+      - "08. ▶中 巴西 SS"
       - "09. ▶中 巴西 SS"
-      - "10. ▶中 巴西 VMESS"
-      - "11. ▶中 巴西 VMESS"
-      - "12. ▶中 巴西 VLESS"
-      - "13. ▶中 巴西 SS"
-      - "14. ▶中 巴西 VMESS"
-      - "15. ▶中 🇰🇷韩国 VLESS"
-      - "16. ·慢 🇸🇬新加坡 VLESS"
-      - "17. ·慢 🇩🇪德国 VLESS"
-      - "18. ·慢 🇬🇧英国 SS"
-      - "19. ·慢 🇩🇪德国 VMESS"
-      - "20. ·慢 🇬🇧英国 VMESS"
-      - "21. ·慢 VMESS"
+      - "10. ▶中 墨西哥 VMESS"
+      - "11. ·慢 🇩🇪德国 VMESS"
+      - "12. ·慢 🇹🇼台湾 VLESS"
+      - "13. ·慢 🇩🇪德国 VMESS"
+      - "14. ·慢 尼日尔 VLESS"
+      - "15. ·慢 🇩🇪德国 VMESS"
+      - "16. ·慢 🇩🇪德国 VLESS"
+      - "17. ·慢 🇩🇪德国 VMESS"
+      - "18. ·慢 VMESS"
 
 rules:
   - "GEOIP,CN,DIRECT"
