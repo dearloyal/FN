@@ -1,6 +1,6 @@
 # Clash Meta · 国内实测可用节点
-# 2026-12-26 07:52:32 北京时间
-# 共 13 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
+# 2026-12-26 08:17:38 北京时间
+# 共 17 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
 # 速度档：🚀极快(≥1MB/s) ⚡快(≥300KB/s) ▶中(≥100) ·慢(>0) ×弱(失败)
 # 生成方式：GitHub 候选池 → 国内 TCP 探活 → mihomo 拨测 → 真实下载测速
 
@@ -56,16 +56,92 @@ proxies:
     tls: true
     skip-cert-verify: true
 
-  - name: "04. ⚡快 🇩🇪德国 SS"
+  - name: "04. ⚡快 巴西 VMESS"
+    type: "vmess"
+    server: "151.244.213.42"
+    port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+
+  - name: "05. ⚡快 🇩🇪德国 VMESS"
+    type: "vmess"
+    server: "64.204.147.69"
+    port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+
+  - name: "06. ⚡快 🇬🇧英国 VMESS"
+    type: "vmess"
+    server: "38.114.120.97"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "07. ⚡快 巴西 VMESS"
+    type: "vmess"
+    server: "151.244.213.62"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+
+  - name: "08. ⚡快 巴西 VMESS"
+    type: "vmess"
+    server: "151.244.213.51"
+    port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+
+  - name: "09. ▶中 巴西 SS"
     type: "ss"
-    server: "47.254.142.167"
-    port: 443
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+    server: "151.244.213.45"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
     skip-cert-verify: true
 
-  - name: "05. ⚡快 巴西 VLESS"
+  - name: "10. ▶中 巴西 SS"
+    type: "ss"
+    server: "151.244.213.27"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "11. ▶中 巴西 VMESS"
+    type: "vmess"
+    server: "151.244.213.24"
+    port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+
+  - name: "12. ▶中 巴西 VLESS"
     type: "vless"
     server: "151.244.213.52"
     port: 52014
@@ -80,16 +156,7 @@ proxies:
     flow: "xtls-rprx-vision"
     skip-cert-verify: true
 
-  - name: "06. ⚡快 巴西 SS"
-    type: "ss"
-    server: "151.244.213.27"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-    skip-cert-verify: true
-
-  - name: "07. ⚡快 巴西 VLESS"
+  - name: "13. ▶中 巴西 VLESS"
     type: "vless"
     server: "151.244.213.61"
     port: 52014
@@ -104,48 +171,7 @@ proxies:
     flow: "xtls-rprx-vision"
     skip-cert-verify: true
 
-  - name: "08. ⚡快 🇩🇪德国 VMESS"
-    type: "vmess"
-    server: "64.204.147.69"
-    port: 11371
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    tls: true
-    skip-cert-verify: true
-
-  - name: "09. ⚡快 🇬🇧英国 VMESS"
-    type: "vmess"
-    server: "38.114.120.97"
-    port: 1270
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    tls: true
-    servername: "xmfhlpy.com"
-    skip-cert-verify: true
-
-  - name: "10. ⚡快 巴西 SS"
-    type: "ss"
-    server: "151.244.213.45"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-    skip-cert-verify: true
-
-  - name: "11. ⚡快 巴西 SS"
-    type: "ss"
-    server: "151.244.213.9"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-    skip-cert-verify: true
-
-  - name: "12. ▶中 🇩🇪德国 VLESS"
+  - name: "14. ▶中 🇩🇪德国 VLESS"
     type: "vless"
     server: "153.56.231.178"
     port: 443
@@ -159,7 +185,7 @@ proxies:
       short-id: "5d790b096b251cd7"
     skip-cert-verify: true
 
-  - name: "13. ▶中 尼日尔 VLESS"
+  - name: "15. ▶中 尼日尔 VLESS"
     type: "vless"
     server: "196.196.148.227"
     port: 443
@@ -173,6 +199,36 @@ proxies:
       short-id: "5d790b096b251cd7"
     skip-cert-verify: true
 
+  - name: "16. ·慢 🇵🇱波兰 VLESS"
+    type: "vless"
+    server: "199.19.77.70"
+    port: 443
+    uuid: "55bd4521-3f45-4749-9855-6f37d0140984"
+    udp: true
+    tls: true
+    servername: "da1c91t.es2.hopnode.icu"
+    client-fingerprint: "firefox"
+    reality-opts:
+      public-key: "DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ"
+      short-id: "495b02e4ce9bacd3"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+
+  - name: "17. ·慢 以色列 VLESS"
+    type: "vless"
+    server: "109.66.98.63"
+    port: 443
+    uuid: "55bd4521-3f45-4749-9855-6f37d0140984"
+    udp: true
+    tls: true
+    servername: "33999at.de22.hopnode.icu"
+    client-fingerprint: "firefox"
+    reality-opts:
+      public-key: "HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q"
+      short-id: "217d9020b82aa769"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+
 proxy-groups:
   - name: "🚀 节点选择"
     type: select
@@ -182,16 +238,20 @@ proxy-groups:
       - "01. ⚡快 🇩🇪德国 VMESS"
       - "02. ⚡快 🇩🇪德国 VMESS"
       - "03. ⚡快 🇩🇪德国 VMESS"
-      - "04. ⚡快 🇩🇪德国 SS"
-      - "05. ⚡快 巴西 VLESS"
-      - "06. ⚡快 巴西 SS"
-      - "07. ⚡快 巴西 VLESS"
-      - "08. ⚡快 🇩🇪德国 VMESS"
-      - "09. ⚡快 🇬🇧英国 VMESS"
-      - "10. ⚡快 巴西 SS"
-      - "11. ⚡快 巴西 SS"
-      - "12. ▶中 🇩🇪德国 VLESS"
-      - "13. ▶中 尼日尔 VLESS"
+      - "04. ⚡快 巴西 VMESS"
+      - "05. ⚡快 🇩🇪德国 VMESS"
+      - "06. ⚡快 🇬🇧英国 VMESS"
+      - "07. ⚡快 巴西 VMESS"
+      - "08. ⚡快 巴西 VMESS"
+      - "09. ▶中 巴西 SS"
+      - "10. ▶中 巴西 SS"
+      - "11. ▶中 巴西 VMESS"
+      - "12. ▶中 巴西 VLESS"
+      - "13. ▶中 巴西 VLESS"
+      - "14. ▶中 🇩🇪德国 VLESS"
+      - "15. ▶中 尼日尔 VLESS"
+      - "16. ·慢 🇵🇱波兰 VLESS"
+      - "17. ·慢 以色列 VLESS"
 
   - name: "♻️ 自动选择"
     type: url-test
@@ -203,16 +263,20 @@ proxy-groups:
       - "01. ⚡快 🇩🇪德国 VMESS"
       - "02. ⚡快 🇩🇪德国 VMESS"
       - "03. ⚡快 🇩🇪德国 VMESS"
-      - "04. ⚡快 🇩🇪德国 SS"
-      - "05. ⚡快 巴西 VLESS"
-      - "06. ⚡快 巴西 SS"
-      - "07. ⚡快 巴西 VLESS"
-      - "08. ⚡快 🇩🇪德国 VMESS"
-      - "09. ⚡快 🇬🇧英国 VMESS"
-      - "10. ⚡快 巴西 SS"
-      - "11. ⚡快 巴西 SS"
-      - "12. ▶中 🇩🇪德国 VLESS"
-      - "13. ▶中 尼日尔 VLESS"
+      - "04. ⚡快 巴西 VMESS"
+      - "05. ⚡快 🇩🇪德国 VMESS"
+      - "06. ⚡快 🇬🇧英国 VMESS"
+      - "07. ⚡快 巴西 VMESS"
+      - "08. ⚡快 巴西 VMESS"
+      - "09. ▶中 巴西 SS"
+      - "10. ▶中 巴西 SS"
+      - "11. ▶中 巴西 VMESS"
+      - "12. ▶中 巴西 VLESS"
+      - "13. ▶中 巴西 VLESS"
+      - "14. ▶中 🇩🇪德国 VLESS"
+      - "15. ▶中 尼日尔 VLESS"
+      - "16. ·慢 🇵🇱波兰 VLESS"
+      - "17. ·慢 以色列 VLESS"
 
 rules:
   - "GEOIP,CN,DIRECT"
