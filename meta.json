@@ -1,23 +1,23 @@
 {
-  "count": 13,
+  "count": 17,
   "poolTotal": 9197,
-  "tcpAlive": 2146,
-  "verified": 77,
-  "published": 13,
-  "fastestMs": 215,
-  "medianMs": 318,
-  "slowestMs": 384,
-  "speedMaxKB": 667.8,
-  "speedMedianKB": 434.5,
+  "tcpAlive": 2197,
+  "verified": 85,
+  "published": 17,
+  "fastestMs": 226,
+  "medianMs": 341,
+  "slowestMs": 425,
+  "speedMaxKB": 430.0,
+  "speedMedianKB": 295.3,
   "speedRocketCount": 0,
-  "speedFastCount": 11,
-  "speedMidCount": 2,
+  "speedFastCount": 8,
+  "speedMidCount": 7,
   "protoCount": {
-    "vmess": 5,
-    "ss": 4,
-    "vless": 4
+    "vmess": 9,
+    "ss": 2,
+    "vless": 6
   },
-  "generatedAtBJ": "2026-12-26 07:52:32",
+  "generatedAtBJ": "2026-12-26 08:17:38",
   "cnFilter": true,
   "method": "CN TCP + mihomo dial + REAL multi-site check (yt/gh/cf/wiki, >=3) + 8-conn speed-first rank"
 }
