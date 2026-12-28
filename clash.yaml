@@ -1,6 +1,6 @@
 # Clash Meta · 国内实测可用节点
-# 2026-12-27 14:43:37 北京时间
-# 共 3 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
+# 2026-12-29 07:51:46 北京时间
+# 共 8 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
 # 速度档：🚀极快(≥1MB/s) ⚡快(≥300KB/s) ▶中(≥100) ·慢(>0) ×弱(失败)
 # 生成方式：GitHub 候选池 → 国内 TCP 探活 → mihomo 拨测 → 真实下载测速
 
@@ -23,51 +23,98 @@ dns:
     - "119.29.29.29"
 
 proxies:
-  - name: "01. ⚡快 🇺🇸美国 VLESS"
-    type: "vless"
-    server: "151.101.161.242"
-    port: 443
-    uuid: "d2285863-72f2-4ba5-8046-21f5066877ab"
+  - name: "01. ⚡快 🇩🇪德国 VMESS"
+    type: "vmess"
+    server: "64.204.147.98"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
     udp: true
     tls: true
-    servername: "barbered-mattocks.video-streams.org"
-    client-fingerprint: "chrome"
-    network: "ws"
-    ws-opts:
-      path: "/ws"
-      headers: {'Host': 'barbered-mattocks.video-streams.org'}
     skip-cert-verify: true
 
-  - name: "02. ⚡快 🇺🇸美国 VLESS"
-    type: "vless"
-    server: "140.248.145.242"
-    port: 443
-    uuid: "d2285863-72f2-4ba5-8046-21f5066877ab"
+  - name: "02. ⚡快 🇩🇪德国 VMESS"
+    type: "vmess"
+    server: "151.242.31.177"
+    port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
     udp: true
     tls: true
-    servername: "piracy-android.video-streams.org"
-    client-fingerprint: "chrome"
-    alpn:
-      - "http/1.1"
-    network: "ws"
-    ws-opts:
-      path: "/ws"
-      headers: {'Host': 'piracy-android.video-streams.org'}
     skip-cert-verify: true
 
-  - name: "03. ⚡快 🇺🇸美国 VLESS"
-    type: "vless"
-    server: "146.75.37.242"
-    port: 443
-    uuid: "d2285863-72f2-4ba5-8046-21f5066877ab"
+  - name: "03. ⚡快 🇩🇪德国 VMESS"
+    type: "vmess"
+    server: "64.204.147.134"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
     udp: true
     tls: true
-    servername: "joyfuller-altruists.quick-cdn.net"
-    client-fingerprint: "chrome"
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "04. ⚡快 🇪🇸西班牙 VMESS"
+    type: "vmess"
+    server: "151.247.78.6"
+    port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "05. ⚡快 🇩🇪德国 VMESS"
+    type: "vmess"
+    server: "151.242.31.125"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+
+  - name: "06. ⚡快 🇩🇪德国 VMESS"
+    type: "vmess"
+    server: "64.204.147.80"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+
+  - name: "07. ⚡快 🇬🇧英国 VMESS"
+    type: "vmess"
+    server: "82.153.62.171"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "08. ·慢 🇭🇰香港 VMESS"
+    type: "vmess"
+    server: "47.86.198.75"
+    port: 80
+    uuid: "f0d3987f-84f5-417d-95ad-2a2f3df2a00c"
+    alterId: 0
+    cipher: "auto"
+    udp: true
     network: "ws"
     ws-opts:
-      path: "/ws"
-      headers: {'Host': 'joyfuller-altruists.quick-cdn.net'}
+      path: "/spn.html"
+      headers: {'Host': 'realname.chinatelecomhk.com'}
     skip-cert-verify: true
 
 proxy-groups:
@@ -76,9 +123,14 @@ proxy-groups:
     proxies:
       - "♻️ 自动选择"
       - "DIRECT"
-      - "01. ⚡快 🇺🇸美国 VLESS"
-      - "02. ⚡快 🇺🇸美国 VLESS"
-      - "03. ⚡快 🇺🇸美国 VLESS"
+      - "01. ⚡快 🇩🇪德国 VMESS"
+      - "02. ⚡快 🇩🇪德国 VMESS"
+      - "03. ⚡快 🇩🇪德国 VMESS"
+      - "04. ⚡快 🇪🇸西班牙 VMESS"
+      - "05. ⚡快 🇩🇪德国 VMESS"
+      - "06. ⚡快 🇩🇪德国 VMESS"
+      - "07. ⚡快 🇬🇧英国 VMESS"
+      - "08. ·慢 🇭🇰香港 VMESS"
 
   - name: "♻️ 自动选择"
     type: url-test
@@ -87,9 +139,14 @@ proxy-groups:
     tolerance: 100
     lazy: true
     proxies:
-      - "01. ⚡快 🇺🇸美国 VLESS"
-      - "02. ⚡快 🇺🇸美国 VLESS"
-      - "03. ⚡快 🇺🇸美国 VLESS"
+      - "01. ⚡快 🇩🇪德国 VMESS"
+      - "02. ⚡快 🇩🇪德国 VMESS"
+      - "03. ⚡快 🇩🇪德国 VMESS"
+      - "04. ⚡快 🇪🇸西班牙 VMESS"
+      - "05. ⚡快 🇩🇪德国 VMESS"
+      - "06. ⚡快 🇩🇪德国 VMESS"
+      - "07. ⚡快 🇬🇧英国 VMESS"
+      - "08. ·慢 🇭🇰香港 VMESS"
 
 rules:
   - "GEOIP,CN,DIRECT"
