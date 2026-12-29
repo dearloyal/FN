@@ -1,6 +1,6 @@
 # Clash Meta · 国内实测可用节点
-# 2026-12-29 15:40:35 北京时间
-# 共 3 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
+# 2026-12-29 21:13:30 北京时间
+# 共 5 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
 # 速度档：🚀极快(≥1MB/s) ⚡快(≥300KB/s) ▶中(≥100) ·慢(>0) ×弱(失败)
 # 生成方式：GitHub 候选池 → 国内 TCP 探活 → mihomo 拨测 → 真实下载测速
 
@@ -23,18 +23,41 @@ dns:
     - "119.29.29.29"
 
 proxies:
-  - name: "01. ▶中 🇫🇷法国 SS"
+  - name: "01. ▶中 🇬🇧英国 SS"
     type: "ss"
-    server: "35.180.134.33"
+    server: "3.10.139.148"
     port: 443
     cipher: "2022-blake3-chacha20-poly1305"
-    password: "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg="
+    password: "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
     udp: true
     skip-cert-verify: true
 
-  - name: "02. ·慢 🇬🇧英国 VMESS"
+  - name: "02. ▶中 VLESS"
+    type: "vless"
+    server: "f-input-1.kryvento.ir"
+    port: 443
+    uuid: "f45a9021-3ce4-419b-9c43-c1f1703ee168"
+    udp: true
+    tls: true
+    servername: "f-output-1.kryvento.ir"
+    client-fingerprint: "chrome"
+    alpn:
+      - "h2"
+      - "http/1.1"
+    skip-cert-verify: true
+
+  - name: "03. ▶中 🇩🇪德国 SS"
+    type: "ss"
+    server: "47.87.178.171"
+    port: 443
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "04. ·慢 🇩🇪德国 VMESS"
     type: "vmess"
-    server: "149.7.16.241"
+    server: "151.242.31.35"
     port: 1270
     uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
     alterId: 0
@@ -43,18 +66,15 @@ proxies:
     tls: true
     skip-cert-verify: true
 
-  - name: "03. ·慢 哈萨克斯 VMESS"
+  - name: "05. ·慢 🇩🇪德国 VMESS"
     type: "vmess"
-    server: "89.44.193.52"
-    port: 443
-    uuid: "34417210-fdd7-4168-f99f-9b68e8874a7d"
+    server: "64.204.147.62"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
     alterId: 0
     cipher: "auto"
     udp: true
     tls: true
-    network: "ws"
-    ws-opts:
-      path: "/7788/secret"
     skip-cert-verify: true
 
 proxy-groups:
@@ -63,9 +83,11 @@ proxy-groups:
     proxies:
       - "♻️ 自动选择"
       - "DIRECT"
-      - "01. ▶中 🇫🇷法国 SS"
-      - "02. ·慢 🇬🇧英国 VMESS"
-      - "03. ·慢 哈萨克斯 VMESS"
+      - "01. ▶中 🇬🇧英国 SS"
+      - "02. ▶中 VLESS"
+      - "03. ▶中 🇩🇪德国 SS"
+      - "04. ·慢 🇩🇪德国 VMESS"
+      - "05. ·慢 🇩🇪德国 VMESS"
 
   - name: "♻️ 自动选择"
     type: url-test
@@ -74,9 +96,11 @@ proxy-groups:
     tolerance: 100
     lazy: true
     proxies:
-      - "01. ▶中 🇫🇷法国 SS"
-      - "02. ·慢 🇬🇧英国 VMESS"
-      - "03. ·慢 哈萨克斯 VMESS"
+      - "01. ▶中 🇬🇧英国 SS"
+      - "02. ▶中 VLESS"
+      - "03. ▶中 🇩🇪德国 SS"
+      - "04. ·慢 🇩🇪德国 VMESS"
+      - "05. ·慢 🇩🇪德国 VMESS"
 
 rules:
   - "GEOIP,CN,DIRECT"
