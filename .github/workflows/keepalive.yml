@@ -1,12 +1,12 @@
 name: FN app keepalive (cloud only)
 
-# 纯云端保活：GitHub Actions 每 5 分钟自动访问 WorkBuddy 正式应用，
+# 纯云端保活：GitHub Actions 每 6 小时自动访问 WorkBuddy 正式应用，
 # 不发送对话、不依赖本机开机、不触发任何聊天上下文。
-# 应用侧 server.py 另有 300s 内部自访问心跳；本工作流提供外部真实入口探活。
+# 与 daily.yml 同频（北京时间 00:10 / 06:10 / 12:10 / 18:10）。
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "10 */6 * * *"
   workflow_dispatch:
 
 permissions:
