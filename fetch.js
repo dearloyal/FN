@@ -95,6 +95,20 @@ function fetchText(url, redirects = 5) {
   });
 }
 
+// 直连 raw.githubusercontent.com 超时时自动回落 ghproxy.net 镜像。
+// 镜像域名不在 GH_HOSTS 内，绝不会把 GitHub Token 发给第三方代理。
+async function fetchTextWithFallback(url) {
+  try {
+    return await fetchText(url);
+  } catch (e) {
+    if (/^https:\/\/raw\.githubusercontent\.com\//i.test(url)) {
+      log(`RETRY mirror ${url}`);
+      return fetchText("https://ghproxy.net/" + url);
+    }
+    throw e;
+  }
+}
+
 function maybeDecodeBase64(text) {
   const trimmed = text.trim();
   if (NODE_RE.test(trimmed.split(/\r?\n/)[0] || "")) return text;
@@ -149,7 +163,7 @@ async function main() {
     sources,
     async (url) => {
       try {
-        const text = await fetchText(url);
+        const text = await fetchTextWithFallback(url);
         const found = extractNodes(text);
         for (const n of found) all.add(n);
         log(`OK   ${found.size} 条  ${url}`);
