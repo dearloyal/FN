@@ -1,6 +1,6 @@
 # Clash Meta · 国内实测可用节点
-# 2026-12-30 21:08:41 北京时间
-# 共 6 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
+# 2026-12-30 21:13:42 北京时间
+# 共 7 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
 # 速度档：🚀极快(≥1MB/s) ⚡快(≥300KB/s) ▶中(≥100) ·慢(>0) ×弱(失败)
 # 生成方式：GitHub 候选池 → 国内 TCP 探活 → mihomo 拨测 → 真实下载测速
 
@@ -32,25 +32,61 @@ proxies:
     udp: true
     skip-cert-verify: true
 
-  - name: "02. ▶中 🇩🇪德国 SS"
-    type: "ss"
-    server: "47.87.184.200"
+  - name: "02. ▶中 🇸🇪瑞典 VLESS"
+    type: "vless"
+    server: "82.41.162.192"
     port: 443
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI="
+    uuid: "2fdf0aa3-2133-471b-a20e-c1abcf3fee74"
     udp: true
+    tls: true
+    servername: "ad3b88t.se5.h1clayd.shop"
+    client-fingerprint: "firefox"
+    reality-opts:
+      public-key: "9sETnOcz2p5pbH57mEmUWYbW6iKx9efc9ScWZjhBLgM"
+      short-id: "72970fffa25bc747"
+    flow: "xtls-rprx-vision"
     skip-cert-verify: true
 
-  - name: "03. ▶中 🇩🇪德国 SS"
-    type: "ss"
-    server: "47.87.184.48"
-    port: 443
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI="
+  - name: "03. ▶中 保加利亚 VLESS"
+    type: "vless"
+    server: "143.246.207.12"
+    port: 8443
+    uuid: "afb9a21c-f774-4a20-a594-34b846194854"
     udp: true
+    tls: true
+    servername: "tg.aerthion.ru"
+    client-fingerprint: "firefox"
+    reality-opts:
+      public-key: "JGhXGwr3nDHTevDIpkTWWUknvyayA-pPmyv8_BLPIk0"
+      short-id: "6164056fb5b6be"
+    flow: "xtls-rprx-vision"
     skip-cert-verify: true
 
   - name: "04. ▶中 🇩🇪德国 SS"
+    type: "ss"
+    server: "47.87.185.104"
+    port: 443
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "05. ▶中 芬兰 VLESS"
+    type: "vless"
+    server: "144.31.150.19"
+    port: 443
+    uuid: "06285b43-b428-4512-9e49-715154406d4a"
+    udp: true
+    tls: true
+    servername: "fi-outgress.cdn.msemse.ru"
+    client-fingerprint: "chrome"
+    reality-opts:
+      public-key: "9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww"
+      short-id: "56cf3d9448b626bf"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+
+  - name: "06. ▶中 🇩🇪德国 SS"
     type: "ss"
     server: "47.87.179.3"
     port: 443
@@ -59,23 +95,14 @@ proxies:
     udp: true
     skip-cert-verify: true
 
-  - name: "05. ·慢 🇩🇪德国 SS"
-    type: "ss"
-    server: "47.245.174.186"
-    port: 443
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+  - name: "07. ·慢 比利时 TROJAN"
+    type: "trojan"
+    server: "13.143.171.36"
+    port: 8443
+    password: "hgjkkjk66-vpnjantit.com"
     udp: true
-    skip-cert-verify: true
-
-  - name: "06. ·慢 🇩🇪德国 VMESS"
-    type: "vmess"
-    server: "188.40.20.154"
-    port: 443
-    uuid: "e265efc4-9000-4167-9641-151bf3876f2d"
-    alterId: 0
-    cipher: "auto"
-    udp: true
+    tls: true
+    servername: "be1.vpnjantit.com"
     skip-cert-verify: true
 
 proxy-groups:
@@ -85,11 +112,12 @@ proxy-groups:
       - "♻️ 自动选择"
       - "DIRECT"
       - "01. ▶中 SS"
-      - "02. ▶中 🇩🇪德国 SS"
-      - "03. ▶中 🇩🇪德国 SS"
+      - "02. ▶中 🇸🇪瑞典 VLESS"
+      - "03. ▶中 保加利亚 VLESS"
       - "04. ▶中 🇩🇪德国 SS"
-      - "05. ·慢 🇩🇪德国 SS"
-      - "06. ·慢 🇩🇪德国 VMESS"
+      - "05. ▶中 芬兰 VLESS"
+      - "06. ▶中 🇩🇪德国 SS"
+      - "07. ·慢 比利时 TROJAN"
 
   - name: "♻️ 自动选择"
     type: url-test
@@ -99,11 +127,12 @@ proxy-groups:
     lazy: true
     proxies:
       - "01. ▶中 SS"
-      - "02. ▶中 🇩🇪德国 SS"
-      - "03. ▶中 🇩🇪德国 SS"
+      - "02. ▶中 🇸🇪瑞典 VLESS"
+      - "03. ▶中 保加利亚 VLESS"
       - "04. ▶中 🇩🇪德国 SS"
-      - "05. ·慢 🇩🇪德国 SS"
-      - "06. ·慢 🇩🇪德国 VMESS"
+      - "05. ▶中 芬兰 VLESS"
+      - "06. ▶中 🇩🇪德国 SS"
+      - "07. ·慢 比利时 TROJAN"
 
 rules:
   - "GEOIP,CN,DIRECT"
