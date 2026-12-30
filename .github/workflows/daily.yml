@@ -14,6 +14,12 @@ on:
     # 每 6 小时第 10 分（UTC），即北京时间 00:10 / 06:10 / 12:10 / 18:10
     - cron: "10 */6 * * *"
   workflow_dispatch:
+    inputs:
+      test_github:
+        description: "验证 GitHub 兜底通道（不覆盖线上订阅文件）"
+        type: boolean
+        default: false
+        required: false
 
 permissions:
   contents: write
@@ -50,9 +56,12 @@ jobs:
           FN_CN_MAX_AGE_H: "12"
           FN_CN_MIN_COUNT: "8"
           FN_CN_MIN_REGIONS: "2"
+          FN_FORCE_GITHUB: ${{ inputs.test_github && '1' || '0' }}
+          FN_DRY_RUN: ${{ inputs.test_github && '1' || '0' }}
         run: python3 run_refresh.py
 
       - name: Commit all outputs
+        if: ${{ !inputs.test_github }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
