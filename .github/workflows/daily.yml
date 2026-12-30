@@ -54,7 +54,7 @@ jobs:
       - name: Run full filter mechanism
         env:
           FN_CN_MAX_AGE_H: "12"
-          FN_CN_MIN_COUNT: "8"
+          FN_CN_MIN_COUNT: "5"
           FN_CN_MIN_REGIONS: "2"
           FN_FORCE_GITHUB: ${{ inputs.test_github && '1' || '0' }}
           FN_DRY_RUN: ${{ inputs.test_github && '1' || '0' }}
