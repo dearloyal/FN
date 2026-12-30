@@ -226,7 +226,7 @@ def mihomo_filter(items, core_path, workdir):
                             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     try:
         ready = False
-        deadline = time.time() + 25
+        deadline = time.time() + 40
         while time.time() < deadline:
             s, _ = _controller_get(CONTROLLER_PORT, "/version", 1)
             if s == 200:
@@ -301,7 +301,7 @@ def speed_probe(verified, core_path, workdir):
                             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     try:
         ready = False
-        deadline = time.time() + 25
+        deadline = time.time() + 40
         while time.time() < deadline:
             s, _ = _controller_get(CONTROLLER_PORT + 1, "/version", 1)
             if s == 200:
