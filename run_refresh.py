@@ -43,6 +43,8 @@ def read_pool():
 
 def load_cn_verified():
     """返回 (是否可直接使用, 产物 dict, 说明)。"""
+    if os.environ.get("FN_FORCE_GITHUB", "0") == "1":
+        return False, None, "已指定强制 GitHub 自筛（验证兜底通道）"
     p = os.path.join(HERE, "cn_verified.json")
     if not os.path.exists(p):
         return False, None, "无国内实测回写文件"
@@ -95,6 +97,9 @@ def main():
         os.makedirs(work, exist_ok=True)
         out = engine.run_filter(pool, core, work, gen)
         source = "github-actions"
+    if os.environ.get("FN_DRY_RUN", "0") == "1":
+        print("[fn-refresh] DRY_RUN：跳过写文件，仅验证机制", flush=True)
+        return
     atomic_write(out)
     meta = json.loads(out["meta.json"].decode("utf-8"))
     if source == "github-actions":
