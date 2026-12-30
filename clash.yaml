@@ -1,6 +1,6 @@
 # Clash Meta · 国内实测可用节点
-# 2026-12-30 20:29:04 北京时间
-# 共 1 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
+# 2026-12-30 20:34:04 北京时间
+# 共 2 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
 # 速度档：🚀极快(≥1MB/s) ⚡快(≥300KB/s) ▶中(≥100) ·慢(>0) ×弱(失败)
 # 生成方式：GitHub 候选池 → 国内 TCP 探活 → mihomo 拨测 → 真实下载测速
 
@@ -25,6 +25,15 @@ dns:
 proxies:
   - name: "01. ▶中 🇩🇪德国 SS"
     type: "ss"
+    server: "47.87.184.48"
+    port: 443
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "02. ▶中 🇩🇪德国 SS"
+    type: "ss"
     server: "47.87.179.3"
     port: 443
     cipher: "2022-blake3-chacha20-poly1305"
@@ -39,6 +48,7 @@ proxy-groups:
       - "♻️ 自动选择"
       - "DIRECT"
       - "01. ▶中 🇩🇪德国 SS"
+      - "02. ▶中 🇩🇪德国 SS"
 
   - name: "♻️ 自动选择"
     type: url-test
@@ -48,6 +58,7 @@ proxy-groups:
     lazy: true
     proxies:
       - "01. ▶中 🇩🇪德国 SS"
+      - "02. ▶中 🇩🇪德国 SS"
 
 rules:
   - "GEOIP,CN,DIRECT"
