@@ -774,9 +774,18 @@ def ensure_core():
         p = shutil.which(name)
         if p:
             return p
+    tag = "v1.19.36"
+    try:
+        with urllib.request.urlopen(
+            urllib.request.Request("https://api.github.com/repos/MetaCubeX/mihomo/releases/latest",
+                                   headers={"User-Agent": "fn-actions"}), timeout=20) as r:
+            tag = json.loads(r.read().decode())["tag_name"]
+    except Exception:
+        pass
+    asset = "mihomo-linux-amd64-compatible-%s.gz" % tag
     urls = [
-        "https://github.com/MetaCubeX/mihomo/releases/latest/download/mihomo-linux-amd64-compatible.gz",
-        "https://ghproxy.net/https://github.com/MetaCubeX/mihomo/releases/latest/download/mihomo-linux-amd64-compatible.gz",
+        "https://github.com/MetaCubeX/mihomo/releases/download/%s/%s" % (tag, asset),
+        "https://ghproxy.net/https://github.com/MetaCubeX/mihomo/releases/download/%s/%s" % (tag, asset),
     ]
     for u in urls:
         try:
