@@ -1,6 +1,6 @@
 # Clash Meta · 国内实测可用节点
-# 2026-12-29 21:13:30 北京时间
-# 共 5 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
+# 2026-12-30 20:23:54 北京时间
+# 共 1 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
 # 速度档：🚀极快(≥1MB/s) ⚡快(≥300KB/s) ▶中(≥100) ·慢(>0) ×弱(失败)
 # 生成方式：GitHub 候选池 → 国内 TCP 探活 → mihomo 拨测 → 真实下载测速
 
@@ -23,58 +23,13 @@ dns:
     - "119.29.29.29"
 
 proxies:
-  - name: "01. ▶中 🇬🇧英国 SS"
+  - name: "01. ▶中 🇩🇪德国 SS"
     type: "ss"
-    server: "3.10.139.148"
-    port: 443
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
-    udp: true
-    skip-cert-verify: true
-
-  - name: "02. ▶中 VLESS"
-    type: "vless"
-    server: "f-input-1.kryvento.ir"
-    port: 443
-    uuid: "f45a9021-3ce4-419b-9c43-c1f1703ee168"
-    udp: true
-    tls: true
-    servername: "f-output-1.kryvento.ir"
-    client-fingerprint: "chrome"
-    alpn:
-      - "h2"
-      - "http/1.1"
-    skip-cert-verify: true
-
-  - name: "03. ▶中 🇩🇪德国 SS"
-    type: "ss"
-    server: "47.87.178.171"
+    server: "47.87.179.3"
     port: 443
     cipher: "2022-blake3-chacha20-poly1305"
     password: "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI="
     udp: true
-    skip-cert-verify: true
-
-  - name: "04. ·慢 🇩🇪德国 VMESS"
-    type: "vmess"
-    server: "151.242.31.35"
-    port: 1270
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    tls: true
-    skip-cert-verify: true
-
-  - name: "05. ·慢 🇩🇪德国 VMESS"
-    type: "vmess"
-    server: "64.204.147.62"
-    port: 1270
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: "auto"
-    udp: true
-    tls: true
     skip-cert-verify: true
 
 proxy-groups:
@@ -83,11 +38,7 @@ proxy-groups:
     proxies:
       - "♻️ 自动选择"
       - "DIRECT"
-      - "01. ▶中 🇬🇧英国 SS"
-      - "02. ▶中 VLESS"
-      - "03. ▶中 🇩🇪德国 SS"
-      - "04. ·慢 🇩🇪德国 VMESS"
-      - "05. ·慢 🇩🇪德国 VMESS"
+      - "01. ▶中 🇩🇪德国 SS"
 
   - name: "♻️ 自动选择"
     type: url-test
@@ -96,11 +47,7 @@ proxy-groups:
     tolerance: 100
     lazy: true
     proxies:
-      - "01. ▶中 🇬🇧英国 SS"
-      - "02. ▶中 VLESS"
-      - "03. ▶中 🇩🇪德国 SS"
-      - "04. ·慢 🇩🇪德国 VMESS"
-      - "05. ·慢 🇩🇪德国 VMESS"
+      - "01. ▶中 🇩🇪德国 SS"
 
 rules:
   - "GEOIP,CN,DIRECT"
