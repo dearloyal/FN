@@ -1,0 +1,40 @@
+name: FN app keepalive (cloud only)
+
+# 纯云端保活：GitHub Actions 每 5 分钟自动访问 WorkBuddy 正式应用，
+# 不发送对话、不依赖本机开机、不触发任何聊天上下文。
+# 应用侧 server.py 另有 300s 内部自访问心跳；本工作流提供外部真实入口探活。
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fn-keepalive
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+
+    steps:
+      - name: Ping WorkBuddy app endpoints
+        env:
+          APP_URL: "https://free-node-87441.app.workbuddy.host"
+          SHARECODE: "KOG3DAYJXF"
+        run: |
+          set -e
+          for path in "/" "/status?sharecode=${SHARECODE}" "/clash.yaml?sharecode=${SHARECODE}" "/sub.txt?sharecode=${SHARECODE}"; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 20 \
+              -H "User-Agent: Mozilla/5.0 (compatible; FN-KeepAlive/1.0)" \
+              "${APP_URL}${path}")
+            echo "${path} -> ${code}"
+            if [ "${code}" != "200" ]; then
+              echo "::warning::keepalive ${path} returned ${code}"
+            fi
+          done
+          echo "keepalive done at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
