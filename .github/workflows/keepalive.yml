@@ -28,7 +28,7 @@ jobs:
           SHARECODE: "KOG3DAYJXF"
         run: |
           set -e
-          for path in "/" "/status?sharecode=${SHARECODE}" "/clash.yaml?sharecode=${SHARECODE}" "/sub.txt?sharecode=${SHARECODE}"; do
+          for path in "/?sharecode=${SHARECODE}" "/status?sharecode=${SHARECODE}" "/clash.yaml?sharecode=${SHARECODE}" "/sub.txt?sharecode=${SHARECODE}"; do
             code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 20 \
               -H "User-Agent: Mozilla/5.0 (compatible; FN-KeepAlive/1.0)" \
               "${APP_URL}${path}")
