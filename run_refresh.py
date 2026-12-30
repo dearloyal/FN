@@ -25,7 +25,7 @@ import filter as engine
 
 FILES = ("clash.yaml", "sub.txt", "sub.base64.txt", "meta.json")
 CN_VERIFIED_MAX_AGE_H = int(os.environ.get("FN_CN_MAX_AGE_H", "12"))
-CN_MIN_COUNT = int(os.environ.get("FN_CN_MIN_COUNT", "8"))
+CN_MIN_COUNT = int(os.environ.get("FN_CN_MIN_COUNT", "5"))
 CN_MIN_REGIONS = int(os.environ.get("FN_CN_MIN_REGIONS", "2"))
 
 
