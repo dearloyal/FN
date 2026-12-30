@@ -702,9 +702,9 @@ def run_filter(pool_bytes, core_path, workdir, gen_time):
         raise RuntimeError("本轮测速全灭（0 条有速度），判定为瞬时故障，保留旧数据")
     _log("速度优先排序后入选 %d 条: " % len(selected) + ", ".join(
         "%s=%d" % (k, v) for k, v in sorted(proto_count.items())))
-    fast = sum(1 for _, _, kb in selected if kb >= 300)
-    mid = sum(1 for _, _, kb in selected if 100 <= kb < 300)
     rocket = sum(1 for _, _, kb in selected if kb >= 1024)
+    fast = sum(1 for _, _, kb in selected if 300 <= kb < 1024)
+    mid = sum(1 for _, _, kb in selected if 100 <= kb < 300)
     _log("速度档分布: 🚀极快 %d / ⚡快 %d / ▶中 %d / 慢+弱 %d" % (
         rocket, fast, mid, len(selected) - fast - mid - rocket))
     if not selected:
