@@ -19,5 +19,5 @@
   },
   "generatedAtBJ": "2026-12-30 21:13:42",
   "cnFilter": true,
-  "method": "CN TCP + mihomo dial + REAL multi-site check (yt/gh/cf/wiki, >=3) + 8-conn speed-first rank"
+  "method": "CN TCP + mihomo dial + REAL multi-site check (>=2 of yt/gh/cf/wiki) + low-concurrency speed rank + region caps"
 }
