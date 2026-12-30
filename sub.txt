@@ -1,2 +1,9 @@
+vless://6e60223a-064c-405a-9ed9-f1f4402bcaf5@fdn2.code-academy.ir:8080?encryption=none&security=reality&type=tcp&sni=tgju.org&flow=xtls-rprx-vision&fp=firefox&pbk=tIQQp41fRrliguh9hOjPdKHkR5P_tFHqfhpHU_SKazc&sid=eb11f7630faaaf60#N3042
+vless://6e60223a-064c-405a-9ed9-f1f4402bcaf5@ona.cryo-networks.com:443?encryption=none&security=reality&type=tcp&sni=tgju.org&flow=xtls-rprx-vision&fp=edge&pbk=tIQQp41fRrliguh9hOjPdKHkR5P_tFHqfhpHU_SKazc&sid=eb11f7630faaaf60#N3044
+vless://6e60223a-064c-405a-9ed9-f1f4402bcaf5@up.code-academy.ir:443?encryption=none&security=tls&type=ws&sni=up.code-academy.ir&fp=edge#N3046
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpnQXc2SVIxb1dYNTJTSXF2M2tRSlBsM3BPV2NCSS1aMjBGM1lwWFlzQURv@a-3f5364904830.cuivert.ir:443#N318
 ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6cXdJa3k1VmpDVDlOMEtnMFhDMlNWL29FNExMbW9qMkpnQTY3OXhTYWh4ST0@47.87.184.48:443#N76
 ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6cXdJa3k1VmpDVDlOMEtnMFhDMlNWL29FNExMbW9qMkpnQTY3OXhTYWh4ST0@47.87.179.3:443#N71
+ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6cXdJa3k1VmpDVDlOMEtnMFhDMlNWL29FNExMbW9qMkpnQTY3OXhTYWh4ST0@47.87.184.200:443#N72
+vmess://eyJ2IjogIjIiLCAicHMiOiAiTjYyNjMiLCAiYWRkIjogIjE4OC40MC4yMC4xNTQiLCAicG9ydCI6ICI0NDMiLCAiaWQiOiAiZTI2NWVmYzQtOTAwMC00MTY3LTk2NDEtMTUxYmYzODc2ZjJkIiwgImFpZCI6ICIwIiwgInNjeSI6ICJhdXRvIiwgIm5ldCI6ICJ0Y3AiLCAidHlwZSI6ICJub25lIiwgImhvc3QiOiAiIiwgInRscyI6ICIiLCAic25pIjogIiJ9
+ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6OHlPM0FOV2VmdXVHczFsUktYRUNRQTFGRWh4bFdGVjJwcFFNY0JhWm81WT0@47.245.174.186:443#N56
