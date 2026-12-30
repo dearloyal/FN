@@ -1,39 +1,43 @@
-name: FN pool refresh
+name: FN auto refresh (6h)
 
-# 2026-12-26 架构修正：
-#   Actions（美国 runner）只负责「抓全量候选池」——它的网络不在国内，
-#   测速结论与国内用户实际可用性无关（实测 50 条里只有 10 条国内能连）。
-#   真正的筛选在 WorkBuddy 应用（腾讯云国内出口）里做：
-#     TCP 探活 → mihomo 真实拨测 → 多站点真实验证 + 8 连接测速。
-#   所以这里每 2 小时只产出 pool.json（gzip+base64，约 300KB），不再覆盖
-#   clash.yaml / sub.txt / sub.base64.txt 里的国内实测结果。
+# 机制全部固化在本仓库，自动运行，无需对话、无需本机开机：
+#   fetch.js       → 24 个公开源抓全量候选池 pool.json
+#   run_refresh.py → 两级机制自动产出 clash.yaml / sub.txt / sub.base64.txt / meta.json
+#      ① 优先采用 cn_verified.json（本机计划任务每 6h 自动回写的国内实测结果，<=12h 新鲜）
+#      ② 无国内实测时，用同源 filter.py 在 runner 上完整跑三层筛选兜底：
+#         TCP 探活 → mihomo 拨测 → 多站点真实验证(>=2) → 速度排序
+#         → 同 /24 与同国家配额(<=2) → 意大利硬屏蔽 → 发布 >=8 条多地区节点
+#   WorkBuddy 云端应用每 10 分钟从本仓库同步分发。
 
 on:
   schedule:
-    # 每 2 小时第 10 分（UTC），即北京时间 00:10 / 02:10 / ... / 22:10
-    - cron: "10 */2 * * *"
+    # 每 6 小时第 10 分（UTC），即北京时间 00:10 / 06:10 / 12:10 / 18:10
+    - cron: "10 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: fn-pool
+  group: fn-refresh
   cancel-in-progress: false
 
 jobs:
-  crawl:
+  refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node & Python
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
       - name: Crawl candidate pool
         env:
@@ -41,32 +45,21 @@ jobs:
           FN_CONCURRENCY: "8"
         run: node fetch.js
 
-      - name: Commit pool only
+      - name: Run full filter mechanism
+        env:
+          FN_CN_MAX_AGE_H: "12"
+          FN_CN_MIN_COUNT: "8"
+          FN_CN_MIN_REGIONS: "2"
+        run: python3 run_refresh.py
+
+      - name: Commit all outputs
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pool.json pool.txt
+          git add pool.json pool.txt clash.yaml sub.txt sub.base64.txt meta.json
           if git diff --staged --quiet; then
-            echo "no pool change"
+            echo "no change"
           else
-            COUNT=$(node -e "const fs=require('fs'),z=require('zlib');try{const b=Buffer.from(fs.readFileSync('pool.json','utf8').trim(),'base64');console.log(JSON.parse(z.gunzipSync(b)).length)}catch(e){console.log('?')}")
-            git commit -m "chore: refresh pool (${COUNT} candidates)"
+            git commit -m "chore: FN auto refresh $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git push
-          fi
-
-      - name: Summary
-        if: always()
-        run: |
-          if [ -f pool.json ]; then
-            node -e "
-              const fs=require('fs'),z=require('zlib');
-              try{
-                const b=Buffer.from(fs.readFileSync('pool.json','utf8').trim(),'base64');
-                const items=JSON.parse(z.gunzipSync(b));
-                console.log('### FN 候选池刷新');
-                console.log('');
-                console.log('- 候选节点：'+items.length+' 条');
-                console.log('- 说明：这里只产候选池；国内筛选在 WorkBuddy 应用内完成（每 2 小时）');
-              }catch(e){ console.log('pool.json 解析失败: '+e.message); }
-            " >> $GITHUB_STEP_SUMMARY
           fi
