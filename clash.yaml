@@ -1,6 +1,6 @@
 # Clash Meta · 国内实测可用节点
-# 2026-12-30 21:13:42 北京时间
-# 共 7 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
+# 2026-12-30 21:40:59 北京时间
+# 共 12 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
 # 速度档：🚀极快(≥1MB/s) ⚡快(≥300KB/s) ▶中(≥100) ·慢(>0) ×弱(失败)
 # 生成方式：GitHub 候选池 → 国内 TCP 探活 → mihomo 拨测 → 真实下载测速
 
@@ -47,31 +47,7 @@ proxies:
     flow: "xtls-rprx-vision"
     skip-cert-verify: true
 
-  - name: "03. ▶中 保加利亚 VLESS"
-    type: "vless"
-    server: "143.246.207.12"
-    port: 8443
-    uuid: "afb9a21c-f774-4a20-a594-34b846194854"
-    udp: true
-    tls: true
-    servername: "tg.aerthion.ru"
-    client-fingerprint: "firefox"
-    reality-opts:
-      public-key: "JGhXGwr3nDHTevDIpkTWWUknvyayA-pPmyv8_BLPIk0"
-      short-id: "6164056fb5b6be"
-    flow: "xtls-rprx-vision"
-    skip-cert-verify: true
-
-  - name: "04. ▶中 🇩🇪德国 SS"
-    type: "ss"
-    server: "47.87.185.104"
-    port: 443
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI="
-    udp: true
-    skip-cert-verify: true
-
-  - name: "05. ▶中 芬兰 VLESS"
+  - name: "03. ▶中 芬兰 VLESS"
     type: "vless"
     server: "144.31.150.19"
     port: 443
@@ -86,9 +62,32 @@ proxies:
     flow: "xtls-rprx-vision"
     skip-cert-verify: true
 
+  - name: "04. ▶中 VLESS"
+    type: "vless"
+    server: "f-input-1.kryvento.ir"
+    port: 443
+    uuid: "f45a9021-3ce4-419b-9c43-c1f1703ee168"
+    udp: true
+    tls: true
+    servername: "f-output-1.kryvento.ir"
+    client-fingerprint: "chrome"
+    alpn:
+      - "h2"
+      - "http/1.1"
+    skip-cert-verify: true
+
+  - name: "05. ▶中 🇩🇪德国 SS"
+    type: "ss"
+    server: "47.254.130.164"
+    port: 443
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+    udp: true
+    skip-cert-verify: true
+
   - name: "06. ▶中 🇩🇪德国 SS"
     type: "ss"
-    server: "47.87.179.3"
+    server: "47.87.184.200"
     port: 443
     cipher: "2022-blake3-chacha20-poly1305"
     password: "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI="
@@ -105,6 +104,72 @@ proxies:
     servername: "be1.vpnjantit.com"
     skip-cert-verify: true
 
+  - name: "08. ·慢 🇨🇳大陆 VMESS"
+    type: "vmess"
+    server: "120.48.133.162"
+    port: 10086
+    uuid: "6ff08aee-7083-4ba1-a454-4555cde8dc18"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    network: "ws"
+    ws-opts:
+      path: "/"
+    skip-cert-verify: true
+
+  - name: "09. ·慢 🇬🇧英国 VLESS"
+    type: "vless"
+    server: "172.99.190.111"
+    port: 52014
+    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    udp: true
+    tls: true
+    servername: "cloudflare.com"
+    client-fingerprint: "random"
+    reality-opts:
+      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
+      short-id: "d4b7e8c1a9f2b3e5"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+
+  - name: "10. ▶中 🇵🇱波兰 VLESS"
+    type: "vless"
+    server: "177.202.71.170"
+    port: 443
+    uuid: "06285b43-b428-4512-9e49-715154406d4a"
+    udp: true
+    tls: true
+    servername: "plcdn-a1.msemse.ru"
+    client-fingerprint: "firefox"
+    reality-opts:
+      public-key: "0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA"
+      short-id: "58b281371fb21d07"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+
+  - name: "11. ·慢 🇬🇧英国 SS"
+    type: "ss"
+    server: "172.99.190.111"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "12. ·慢 俄罗斯联 VLESS"
+    type: "vless"
+    server: "84.38.184.32"
+    port: 443
+    uuid: "9791a066-8581-443f-84f5-2b63ba1eb4f8"
+    udp: true
+    tls: true
+    servername: "84-38-184-32.sslip.io"
+    network: "ws"
+    ws-opts:
+      path: "/stream/video41?smf_observe=m5GmY9XyqNcJARHXRT4koBYiluxXzrWjBpSH6anHHBAfp=chrome"
+      headers: {'Host': '84-38-184-32.sslip.io'}
+    skip-cert-verify: true
+
 proxy-groups:
   - name: "🚀 节点选择"
     type: select
@@ -113,11 +178,16 @@ proxy-groups:
       - "DIRECT"
       - "01. ▶中 SS"
       - "02. ▶中 🇸🇪瑞典 VLESS"
-      - "03. ▶中 保加利亚 VLESS"
-      - "04. ▶中 🇩🇪德国 SS"
-      - "05. ▶中 芬兰 VLESS"
+      - "03. ▶中 芬兰 VLESS"
+      - "04. ▶中 VLESS"
+      - "05. ▶中 🇩🇪德国 SS"
       - "06. ▶中 🇩🇪德国 SS"
       - "07. ·慢 比利时 TROJAN"
+      - "08. ·慢 🇨🇳大陆 VMESS"
+      - "09. ·慢 🇬🇧英国 VLESS"
+      - "10. ▶中 🇵🇱波兰 VLESS"
+      - "11. ·慢 🇬🇧英国 SS"
+      - "12. ·慢 俄罗斯联 VLESS"
 
   - name: "♻️ 自动选择"
     type: url-test
@@ -128,11 +198,16 @@ proxy-groups:
     proxies:
       - "01. ▶中 SS"
       - "02. ▶中 🇸🇪瑞典 VLESS"
-      - "03. ▶中 保加利亚 VLESS"
-      - "04. ▶中 🇩🇪德国 SS"
-      - "05. ▶中 芬兰 VLESS"
+      - "03. ▶中 芬兰 VLESS"
+      - "04. ▶中 VLESS"
+      - "05. ▶中 🇩🇪德国 SS"
       - "06. ▶中 🇩🇪德国 SS"
       - "07. ·慢 比利时 TROJAN"
+      - "08. ·慢 🇨🇳大陆 VMESS"
+      - "09. ·慢 🇬🇧英国 VLESS"
+      - "10. ▶中 🇵🇱波兰 VLESS"
+      - "11. ·慢 🇬🇧英国 SS"
+      - "12. ·慢 俄罗斯联 VLESS"
 
 rules:
   - "GEOIP,CN,DIRECT"
