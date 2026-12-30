@@ -1,6 +1,6 @@
 # Clash Meta · 国内实测可用节点
-# 2026-12-30 21:00:22 北京时间
-# 共 2 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
+# 2026-12-30 21:08:41 北京时间
+# 共 6 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
 # 速度档：🚀极快(≥1MB/s) ⚡快(≥300KB/s) ▶中(≥100) ·慢(>0) ×弱(失败)
 # 生成方式：GitHub 候选池 → 国内 TCP 探活 → mihomo 拨测 → 真实下载测速
 
@@ -23,7 +23,34 @@ dns:
     - "119.29.29.29"
 
 proxies:
-  - name: "01. ▶中 🇩🇪德国 SS"
+  - name: "01. ▶中 SS"
+    type: "ss"
+    server: "a-3f5364904830.cuivert.ir"
+    port: 443
+    cipher: "chacha20-ietf-poly1305"
+    password: "gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo"
+    udp: true
+    skip-cert-verify: true
+
+  - name: "02. ▶中 🇩🇪德国 SS"
+    type: "ss"
+    server: "47.87.184.200"
+    port: 443
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "03. ▶中 🇩🇪德国 SS"
+    type: "ss"
+    server: "47.87.184.48"
+    port: 443
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "04. ▶中 🇩🇪德国 SS"
     type: "ss"
     server: "47.87.179.3"
     port: 443
@@ -32,12 +59,22 @@ proxies:
     udp: true
     skip-cert-verify: true
 
-  - name: "02. ×弱 SS"
+  - name: "05. ·慢 🇩🇪德国 SS"
     type: "ss"
-    server: "a-3f5364904830.cuivert.ir"
+    server: "47.245.174.186"
     port: 443
-    cipher: "chacha20-ietf-poly1305"
-    password: "gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo"
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "06. ·慢 🇩🇪德国 VMESS"
+    type: "vmess"
+    server: "188.40.20.154"
+    port: 443
+    uuid: "e265efc4-9000-4167-9641-151bf3876f2d"
+    alterId: 0
+    cipher: "auto"
     udp: true
     skip-cert-verify: true
 
@@ -47,8 +84,12 @@ proxy-groups:
     proxies:
       - "♻️ 自动选择"
       - "DIRECT"
-      - "01. ▶中 🇩🇪德国 SS"
-      - "02. ×弱 SS"
+      - "01. ▶中 SS"
+      - "02. ▶中 🇩🇪德国 SS"
+      - "03. ▶中 🇩🇪德国 SS"
+      - "04. ▶中 🇩🇪德国 SS"
+      - "05. ·慢 🇩🇪德国 SS"
+      - "06. ·慢 🇩🇪德国 VMESS"
 
   - name: "♻️ 自动选择"
     type: url-test
@@ -57,8 +98,12 @@ proxy-groups:
     tolerance: 100
     lazy: true
     proxies:
-      - "01. ▶中 🇩🇪德国 SS"
-      - "02. ×弱 SS"
+      - "01. ▶中 SS"
+      - "02. ▶中 🇩🇪德国 SS"
+      - "03. ▶中 🇩🇪德国 SS"
+      - "04. ▶中 🇩🇪德国 SS"
+      - "05. ·慢 🇩🇪德国 SS"
+      - "06. ·慢 🇩🇪德国 VMESS"
 
 rules:
   - "GEOIP,CN,DIRECT"
