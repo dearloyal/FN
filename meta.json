@@ -1,24 +1,24 @@
 {
-  "count": 7,
-  "poolTotal": 13189,
-  "tcpAlive": 2200,
-  "verified": 70,
-  "published": 7,
-  "fastestMs": 177,
-  "medianMs": 267,
-  "slowestMs": 338,
-  "speedMaxKB": 190.0,
-  "speedMedianKB": 147.1,
+  "count": 12,
+  "poolTotal": 13190,
+  "tcpAlive": 2328,
+  "verified": 74,
+  "published": 12,
+  "fastestMs": 169,
+  "medianMs": 328,
+  "slowestMs": 2532,
+  "speedMaxKB": 208.5,
+  "speedMedianKB": 122.5,
   "speedRocketCount": 0,
   "speedFastCount": 0,
-  "speedMidCount": 6,
+  "speedMidCount": 7,
   "protoCount": {
-    "ss": 3,
-    "vless": 3,
-    "trojan": 1
+    "ss": 4,
+    "vless": 6,
+    "trojan": 1,
+    "vmess": 1
   },
-  "generatedAtBJ": "2026-12-30 21:13:42",
+  "generatedAtBJ": "2026-12-30 21:40:59",
   "cnFilter": true,
-  "method": "CN TCP + mihomo dial + REAL multi-site check (>=2 of yt/gh/cf/wiki) + low-concurrency speed rank + region caps",
-  "source": "cn-verified"
+  "method": "CN TCP + mihomo dial + REAL multi-site check (>=2 of yt/gh/cf/wiki) + low-concurrency speed rank + region caps"
 }
