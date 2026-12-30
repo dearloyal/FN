@@ -92,6 +92,17 @@ def main():
     else:
         print("[fn-refresh]", reason, "→ 启用 GitHub Actions 同源机制兜底", flush=True)
         pool = read_pool()
+        # GitHub runner 上全量 13k 端点经 TCP 后仍有 7000+ 代理，mihomo 加载配置
+        # 会超过 25s 就绪窗口。兜底通道均匀抽样到 FN_GH_POOL_CAP 条再跑同源三层机制。
+        cap = int(os.environ.get("FN_GH_POOL_CAP", "1500"))
+        try:
+            import random
+            items = json.loads(pool.decode("utf-8"))
+            if len(items) > cap:
+                pool = json.dumps(random.sample(items, cap), ensure_ascii=False).encode("utf-8")
+                print("[fn-refresh] 兜底抽样 %d/%d 条进入同源筛选" % (cap, len(items)), flush=True)
+        except Exception as e:
+            print("[fn-refresh] 抽样跳过: %s" % e, flush=True)
         core = engine.ensure_core()
         work = os.path.join(HERE, "_filter_home")
         os.makedirs(work, exist_ok=True)
