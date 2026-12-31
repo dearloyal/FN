@@ -1,25 +1,24 @@
 {
-  "count": 12,
-  "poolTotal": 13190,
-  "tcpAlive": 2328,
-  "verified": 74,
-  "published": 12,
-  "fastestMs": 169,
-  "medianMs": 328,
-  "slowestMs": 2532,
-  "speedMaxKB": 208.5,
-  "speedMedianKB": 122.5,
-  "speedRocketCount": 0,
-  "speedFastCount": 0,
-  "speedMidCount": 7,
+  "count": 42,
+  "poolTotal": 1500,
+  "tcpAlive": 798,
+  "verified": 419,
+  "published": 42,
+  "fastestMs": 38,
+  "medianMs": 70,
+  "slowestMs": 81,
+  "speedMaxKB": 1577.9,
+  "speedMedianKB": 1071.1,
+  "speedRocketCount": 25,
+  "speedFastCount": 41,
+  "speedMidCount": 1,
   "protoCount": {
-    "ss": 4,
-    "vless": 6,
-    "trojan": 1,
-    "vmess": 1
+    "vless": 10,
+    "ss": 20,
+    "vmess": 12
   },
-  "generatedAtBJ": "2026-12-30 21:40:59",
+  "generatedAtBJ": "2026-12-31 14:07:19",
   "cnFilter": true,
   "method": "CN TCP + mihomo dial + REAL multi-site check (>=2 of yt/gh/cf/wiki) + low-concurrency speed rank + region caps",
-  "source": "cn-verified"
+  "source": "github-actions"
 }
