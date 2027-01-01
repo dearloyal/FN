@@ -1,6 +1,6 @@
 # Clash Meta · 国内实测可用节点
-# 2027-01-01 07:28:51 北京时间
-# 共 5 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
+# 2027-01-01 14:41:15 北京时间
+# 共 70 条，国内真实拨测可翻墙 + 实测下载速度，按网速优先排序
 # 速度档：🚀极快(≥1MB/s) ⚡快(≥300KB/s) ▶中(≥100) ·慢(>0) ×弱(失败)
 # 生成方式：GitHub 候选池 → 国内 TCP 探活 → mihomo 拨测 → 真实下载测速
 
@@ -23,33 +23,692 @@ dns:
     - "119.29.29.29"
 
 proxies:
-  - name: "01. ⚡快 爱沙尼亚 VLESS"
+  - name: "01. 🚀极快 SS"
+    type: "ss"
+    server: "ca-mn-002.superfast-vpn.com"
+    port: 31358
+    cipher: "2022-blake3-aes-256-gcm"
+    password: "Dy541HxbJNx1Dymsz9Zmz7vFgR8i3o446hD8sxOKdh8="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "02. 🚀极快 🇺🇸美国 VLESS"
     type: "vless"
-    server: "98.142.251.115"
+    server: "144.225.240.85"
     port: 443
-    uuid: "2beff321-b4f8-43f9-ad90-a78833749406"
+    uuid: "755fc463-e20f-40ee-88c6-2783f85da778"
     udp: true
     tls: true
-    servername: "www.ubuntu.com"
-    client-fingerprint: "chrome"
+    servername: "fin.linkroute.ru"
+    client-fingerprint: "firefox"
     reality-opts:
-      public-key: "ZvC8yC7lAmp7WPwUhcy6LLauM8O-gMmUpBh6kJQO8QA"
-      short-id: "f7f234377cf6af72"
+      public-key: "eDY1YyoxhNWwBG3upVuAGL0XbaJTrRId_ZVktZDDfT4"
+      short-id: "a1b2c3d4e5f6"
     flow: "xtls-rprx-vision"
     skip-cert-verify: true
 
-  - name: "02. ⚡快 墨西哥 SS"
+  - name: "03. 🚀极快 🇺🇸美国 SS"
     type: "ss"
-    server: "151.242.20.18"
+    server: "31.56.102.18"
     port: 19999
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
     skip-cert-verify: true
 
-  - name: "03. ⚡快 墨西哥 VLESS"
+  - name: "04. 🚀极快 🇨🇦加拿大 VMESS"
+    type: "vmess"
+    server: "178.93.212.89"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "05. 🚀极快 🇨🇦加拿大 VMESS"
+    type: "vmess"
+    server: "178.93.212.62"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "06. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "142.202.48.60"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "07. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "172.111.38.170"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "08. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "169.197.141.74"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "09. 🚀极快 🇺🇸美国 VLESS"
     type: "vless"
-    server: "178.93.231.16"
+    server: "5.161.18.186"
+    port: 443
+    uuid: "3c86ce8d-764e-4268-8271-2b6315919a4c"
+    udp: true
+    tls: true
+    servername: "www.ya.ru"
+    client-fingerprint: "firefox"
+    reality-opts:
+      public-key: "TIsfOQUxVJdRqqUCH9v_8G2lVHH59z99BjMrjgfFj1M"
+      short-id: "82ac653a007b1ae8"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+
+  - name: "10. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "172.111.38.69"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "11. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "142.202.49.104"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "12. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "193.151.161.9"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "13. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "142.202.48.112"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "14. 🚀极快 🇺🇸美国 VMESS"
+    type: "vmess"
+    server: "40.160.12.168"
+    port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "15. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "216.106.176.109"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "16. 🚀极快 🇺🇸美国 VMESS"
+    type: "vmess"
+    server: "216.106.176.103"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "17. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "68.67.199.180"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "18. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "68.67.199.45"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "19. 🚀极快 🇺🇸美国 VLESS"
+    type: "vless"
+    server: "216.122.186.61"
+    port: 52014
+    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    udp: true
+    tls: true
+    servername: "cloudflare.com"
+    client-fingerprint: "firefox"
+    reality-opts:
+      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
+      short-id: "d4b7e8c1a9f2b3e5"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+
+  - name: "20. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "67.220.85.149"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "21. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "38.121.43.112"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "22. 🚀极快 🇺🇸美国 VMESS"
+    type: "vmess"
+    server: "157.254.251.17"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "23. 🚀极快 🇺🇸美国 VMESS"
+    type: "vmess"
+    server: "157.254.251.6"
+    port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "24. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "67.220.73.147"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "25. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "38.64.138.40"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "26. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "140.150.199.34"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "27. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "38.64.138.67"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "28. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "140.150.199.18"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "29. 🚀极快 🇺🇸美国 VLESS"
+    type: "vless"
+    server: "154.40.137.87"
+    port: 443
+    uuid: "48b0e993-c3a4-4f7e-a771-36c64095fb0e"
+    udp: true
+    tls: true
+    servername: "www.apple.com"
+    client-fingerprint: "safari"
+    reality-opts:
+      public-key: "6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng"
+      short-id: "93923204863bd5bd"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+
+  - name: "30. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "67.220.73.222"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "31. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "38.128.66.19"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "32. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "38.114.121.5"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "33. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "38.128.66.160"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "34. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "67.220.74.193"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "35. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "216.152.155.240"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "36. 🚀极快 🇺🇸美国 VLESS"
+    type: "vless"
+    server: "104.19.49.72"
+    port: 2096
+    uuid: "53e5ac92-a903-4bdc-8218-251cd35491ac"
+    udp: true
+    tls: true
+    servername: "sina-5sn.pages.dev"
+    client-fingerprint: "chrome"
+    network: "ws"
+    ws-opts:
+      path: "/htm"
+      headers: {'Host': 'sina-5sn.pages.dev'}
+    skip-cert-verify: true
+
+  - name: "37. 🚀极快 🇺🇸美国 VLESS"
+    type: "vless"
+    server: "38.91.106.78"
+    port: 52014
+    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    udp: true
+    tls: true
+    servername: "cloudflare.com"
+    client-fingerprint: "chrome"
+    reality-opts:
+      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
+      short-id: "d4b7e8c1a9f2b3e5"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+
+  - name: "38. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "216.152.155.192"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "39. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "23.108.41.80"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "40. 🚀极快 🇺🇸美国 SS"
+    type: "ss"
+    server: "67.220.74.152"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "41. ⚡快 🇺🇸美国 SS"
+    type: "ss"
+    server: "62.169.132.209"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "42. ⚡快 🇺🇸美国 SS"
+    type: "ss"
+    server: "38.110.1.250"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "43. ⚡快 🇺🇸美国 SS"
+    type: "ss"
+    server: "172.111.36.189"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "44. ⚡快 🇺🇸美国 SS"
+    type: "ss"
+    server: "38.83.114.97"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "45. ⚡快 🇺🇸美国 SS"
+    type: "ss"
+    server: "167.88.62.67"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "46. ⚡快 🇺🇸美国 SS"
+    type: "ss"
+    server: "38.68.135.114"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "47. ⚡快 🇺🇸美国 VMESS"
+    type: "vmess"
+    server: "173.232.182.132"
+    port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "48. ⚡快 🇺🇸美国 VMESS"
+    type: "vmess"
+    server: "173.232.182.96"
+    port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+
+  - name: "49. ⚡快 🇺🇸美国 VLESS"
+    type: "vless"
+    server: "67.219.151.14"
+    port: 52014
+    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    udp: true
+    tls: true
+    servername: "cloudflare.com"
+    client-fingerprint: "firefox"
+    reality-opts:
+      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
+      short-id: "d4b7e8c1a9f2b3e5"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+
+  - name: "50. ⚡快 🇺🇸美国 SS"
+    type: "ss"
+    server: "23.108.41.72"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "51. ⚡快 🇺🇸美国 SS"
+    type: "ss"
+    server: "169.197.140.159"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "52. ⚡快 🇺🇸美国 VMESS"
+    type: "vmess"
+    server: "169.197.140.212"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "53. ⚡快 🇨🇦加拿大 VMESS"
+    type: "vmess"
+    server: "66.154.101.91"
+    port: 2083
+    uuid: "e0b310f1-df35-4b2a-8953-0e49e661ecb8"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    skip-cert-verify: true
+
+  - name: "54. ⚡快 🇺🇸美国 SS"
+    type: "ss"
+    server: "76.9.109.45"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "55. ⚡快 🇺🇸美国 VLESS"
+    type: "vless"
+    server: "76.9.109.52"
+    port: 52014
+    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    udp: true
+    tls: true
+    servername: "cloudflare.com"
+    client-fingerprint: "chrome"
+    reality-opts:
+      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
+      short-id: "d4b7e8c1a9f2b3e5"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+
+  - name: "56. ⚡快 🇺🇸美国 SS"
+    type: "ss"
+    server: "173.249.164.36"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "57. ⚡快 🇺🇸美国 VMESS"
+    type: "vmess"
+    server: "92.113.194.8"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "58. ⚡快 🇺🇸美国 SS"
+    type: "ss"
+    server: "139.64.164.90"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "59. ⚡快 🇺🇸美国 SS"
+    type: "ss"
+    server: "109.104.152.88"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+    skip-cert-verify: true
+
+  - name: "60. ⚡快 🇺🇸美国 VMESS"
+    type: "vmess"
+    server: "139.64.165.116"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "61. ⚡快 🇺🇸美国 VMESS"
+    type: "vmess"
+    server: "162.251.61.162"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "62. ⚡快 🇺🇸美国 VMESS"
+    type: "vmess"
+    server: "66.163.114.233"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    skip-cert-verify: true
+
+  - name: "63. ⚡快 🇺🇸美国 VMESS"
+    type: "vmess"
+    server: "178.83.96.15"
+    port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "64. ⚡快 🇺🇸美国 VLESS"
+    type: "vless"
+    server: "45.86.50.7"
+    port: 52014
+    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    udp: true
+    tls: true
+    servername: "cloudflare.com"
+    client-fingerprint: "chrome"
+    reality-opts:
+      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
+      short-id: "d4b7e8c1a9f2b3e5"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+
+  - name: "65. ⚡快 🇺🇸美国 VMESS"
+    type: "vmess"
+    server: "173.232.201.15"
+    port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "66. ⚡快 🇺🇸美国 VLESS"
+    type: "vless"
+    server: "173.232.201.16"
     port: 52014
     uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
     udp: true
@@ -62,9 +721,9 @@ proxies:
     flow: "xtls-rprx-vision"
     skip-cert-verify: true
 
-  - name: "04. ⚡快 墨西哥 VMESS"
+  - name: "67. ⚡快 🇺🇸美国 VMESS"
     type: "vmess"
-    server: "151.242.20.33"
+    server: "50.3.39.33"
     port: 11371
     uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
     alterId: 0
@@ -74,10 +733,37 @@ proxies:
     servername: "xmfhlpy.com"
     skip-cert-verify: true
 
-  - name: "05. ⚡快 墨西哥 VMESS"
+  - name: "68. ⚡快 🇺🇸美国 VLESS"
+    type: "vless"
+    server: "50.3.39.34"
+    port: 52014
+    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    udp: true
+    tls: true
+    servername: "cloudflare.com"
+    client-fingerprint: "random"
+    reality-opts:
+      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
+      short-id: "d4b7e8c1a9f2b3e5"
+    flow: "xtls-rprx-vision"
+    skip-cert-verify: true
+
+  - name: "69. ×弱 🇺🇸美国 VMESS"
     type: "vmess"
-    server: "178.93.231.6"
+    server: "40.27.216.24"
     port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+    tls: true
+    servername: "xmfhlpy.com"
+    skip-cert-verify: true
+
+  - name: "70. ×弱 🇺🇸美国 VMESS"
+    type: "vmess"
+    server: "40.27.216.44"
+    port: 1270
     uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
     alterId: 0
     cipher: "auto"
@@ -92,11 +778,76 @@ proxy-groups:
     proxies:
       - "♻️ 自动选择"
       - "DIRECT"
-      - "01. ⚡快 爱沙尼亚 VLESS"
-      - "02. ⚡快 墨西哥 SS"
-      - "03. ⚡快 墨西哥 VLESS"
-      - "04. ⚡快 墨西哥 VMESS"
-      - "05. ⚡快 墨西哥 VMESS"
+      - "01. 🚀极快 SS"
+      - "02. 🚀极快 🇺🇸美国 VLESS"
+      - "03. 🚀极快 🇺🇸美国 SS"
+      - "04. 🚀极快 🇨🇦加拿大 VMESS"
+      - "05. 🚀极快 🇨🇦加拿大 VMESS"
+      - "06. 🚀极快 🇺🇸美国 SS"
+      - "07. 🚀极快 🇺🇸美国 SS"
+      - "08. 🚀极快 🇺🇸美国 SS"
+      - "09. 🚀极快 🇺🇸美国 VLESS"
+      - "10. 🚀极快 🇺🇸美国 SS"
+      - "11. 🚀极快 🇺🇸美国 SS"
+      - "12. 🚀极快 🇺🇸美国 SS"
+      - "13. 🚀极快 🇺🇸美国 SS"
+      - "14. 🚀极快 🇺🇸美国 VMESS"
+      - "15. 🚀极快 🇺🇸美国 SS"
+      - "16. 🚀极快 🇺🇸美国 VMESS"
+      - "17. 🚀极快 🇺🇸美国 SS"
+      - "18. 🚀极快 🇺🇸美国 SS"
+      - "19. 🚀极快 🇺🇸美国 VLESS"
+      - "20. 🚀极快 🇺🇸美国 SS"
+      - "21. 🚀极快 🇺🇸美国 SS"
+      - "22. 🚀极快 🇺🇸美国 VMESS"
+      - "23. 🚀极快 🇺🇸美国 VMESS"
+      - "24. 🚀极快 🇺🇸美国 SS"
+      - "25. 🚀极快 🇺🇸美国 SS"
+      - "26. 🚀极快 🇺🇸美国 SS"
+      - "27. 🚀极快 🇺🇸美国 SS"
+      - "28. 🚀极快 🇺🇸美国 SS"
+      - "29. 🚀极快 🇺🇸美国 VLESS"
+      - "30. 🚀极快 🇺🇸美国 SS"
+      - "31. 🚀极快 🇺🇸美国 SS"
+      - "32. 🚀极快 🇺🇸美国 SS"
+      - "33. 🚀极快 🇺🇸美国 SS"
+      - "34. 🚀极快 🇺🇸美国 SS"
+      - "35. 🚀极快 🇺🇸美国 SS"
+      - "36. 🚀极快 🇺🇸美国 VLESS"
+      - "37. 🚀极快 🇺🇸美国 VLESS"
+      - "38. 🚀极快 🇺🇸美国 SS"
+      - "39. 🚀极快 🇺🇸美国 SS"
+      - "40. 🚀极快 🇺🇸美国 SS"
+      - "41. ⚡快 🇺🇸美国 SS"
+      - "42. ⚡快 🇺🇸美国 SS"
+      - "43. ⚡快 🇺🇸美国 SS"
+      - "44. ⚡快 🇺🇸美国 SS"
+      - "45. ⚡快 🇺🇸美国 SS"
+      - "46. ⚡快 🇺🇸美国 SS"
+      - "47. ⚡快 🇺🇸美国 VMESS"
+      - "48. ⚡快 🇺🇸美国 VMESS"
+      - "49. ⚡快 🇺🇸美国 VLESS"
+      - "50. ⚡快 🇺🇸美国 SS"
+      - "51. ⚡快 🇺🇸美国 SS"
+      - "52. ⚡快 🇺🇸美国 VMESS"
+      - "53. ⚡快 🇨🇦加拿大 VMESS"
+      - "54. ⚡快 🇺🇸美国 SS"
+      - "55. ⚡快 🇺🇸美国 VLESS"
+      - "56. ⚡快 🇺🇸美国 SS"
+      - "57. ⚡快 🇺🇸美国 VMESS"
+      - "58. ⚡快 🇺🇸美国 SS"
+      - "59. ⚡快 🇺🇸美国 SS"
+      - "60. ⚡快 🇺🇸美国 VMESS"
+      - "61. ⚡快 🇺🇸美国 VMESS"
+      - "62. ⚡快 🇺🇸美国 VMESS"
+      - "63. ⚡快 🇺🇸美国 VMESS"
+      - "64. ⚡快 🇺🇸美国 VLESS"
+      - "65. ⚡快 🇺🇸美国 VMESS"
+      - "66. ⚡快 🇺🇸美国 VLESS"
+      - "67. ⚡快 🇺🇸美国 VMESS"
+      - "68. ⚡快 🇺🇸美国 VLESS"
+      - "69. ×弱 🇺🇸美国 VMESS"
+      - "70. ×弱 🇺🇸美国 VMESS"
 
   - name: "♻️ 自动选择"
     type: url-test
@@ -105,11 +856,76 @@ proxy-groups:
     tolerance: 100
     lazy: true
     proxies:
-      - "01. ⚡快 爱沙尼亚 VLESS"
-      - "02. ⚡快 墨西哥 SS"
-      - "03. ⚡快 墨西哥 VLESS"
-      - "04. ⚡快 墨西哥 VMESS"
-      - "05. ⚡快 墨西哥 VMESS"
+      - "01. 🚀极快 SS"
+      - "02. 🚀极快 🇺🇸美国 VLESS"
+      - "03. 🚀极快 🇺🇸美国 SS"
+      - "04. 🚀极快 🇨🇦加拿大 VMESS"
+      - "05. 🚀极快 🇨🇦加拿大 VMESS"
+      - "06. 🚀极快 🇺🇸美国 SS"
+      - "07. 🚀极快 🇺🇸美国 SS"
+      - "08. 🚀极快 🇺🇸美国 SS"
+      - "09. 🚀极快 🇺🇸美国 VLESS"
+      - "10. 🚀极快 🇺🇸美国 SS"
+      - "11. 🚀极快 🇺🇸美国 SS"
+      - "12. 🚀极快 🇺🇸美国 SS"
+      - "13. 🚀极快 🇺🇸美国 SS"
+      - "14. 🚀极快 🇺🇸美国 VMESS"
+      - "15. 🚀极快 🇺🇸美国 SS"
+      - "16. 🚀极快 🇺🇸美国 VMESS"
+      - "17. 🚀极快 🇺🇸美国 SS"
+      - "18. 🚀极快 🇺🇸美国 SS"
+      - "19. 🚀极快 🇺🇸美国 VLESS"
+      - "20. 🚀极快 🇺🇸美国 SS"
+      - "21. 🚀极快 🇺🇸美国 SS"
+      - "22. 🚀极快 🇺🇸美国 VMESS"
+      - "23. 🚀极快 🇺🇸美国 VMESS"
+      - "24. 🚀极快 🇺🇸美国 SS"
+      - "25. 🚀极快 🇺🇸美国 SS"
+      - "26. 🚀极快 🇺🇸美国 SS"
+      - "27. 🚀极快 🇺🇸美国 SS"
+      - "28. 🚀极快 🇺🇸美国 SS"
+      - "29. 🚀极快 🇺🇸美国 VLESS"
+      - "30. 🚀极快 🇺🇸美国 SS"
+      - "31. 🚀极快 🇺🇸美国 SS"
+      - "32. 🚀极快 🇺🇸美国 SS"
+      - "33. 🚀极快 🇺🇸美国 SS"
+      - "34. 🚀极快 🇺🇸美国 SS"
+      - "35. 🚀极快 🇺🇸美国 SS"
+      - "36. 🚀极快 🇺🇸美国 VLESS"
+      - "37. 🚀极快 🇺🇸美国 VLESS"
+      - "38. 🚀极快 🇺🇸美国 SS"
+      - "39. 🚀极快 🇺🇸美国 SS"
+      - "40. 🚀极快 🇺🇸美国 SS"
+      - "41. ⚡快 🇺🇸美国 SS"
+      - "42. ⚡快 🇺🇸美国 SS"
+      - "43. ⚡快 🇺🇸美国 SS"
+      - "44. ⚡快 🇺🇸美国 SS"
+      - "45. ⚡快 🇺🇸美国 SS"
+      - "46. ⚡快 🇺🇸美国 SS"
+      - "47. ⚡快 🇺🇸美国 VMESS"
+      - "48. ⚡快 🇺🇸美国 VMESS"
+      - "49. ⚡快 🇺🇸美国 VLESS"
+      - "50. ⚡快 🇺🇸美国 SS"
+      - "51. ⚡快 🇺🇸美国 SS"
+      - "52. ⚡快 🇺🇸美国 VMESS"
+      - "53. ⚡快 🇨🇦加拿大 VMESS"
+      - "54. ⚡快 🇺🇸美国 SS"
+      - "55. ⚡快 🇺🇸美国 VLESS"
+      - "56. ⚡快 🇺🇸美国 SS"
+      - "57. ⚡快 🇺🇸美国 VMESS"
+      - "58. ⚡快 🇺🇸美国 SS"
+      - "59. ⚡快 🇺🇸美国 SS"
+      - "60. ⚡快 🇺🇸美国 VMESS"
+      - "61. ⚡快 🇺🇸美国 VMESS"
+      - "62. ⚡快 🇺🇸美国 VMESS"
+      - "63. ⚡快 🇺🇸美国 VMESS"
+      - "64. ⚡快 🇺🇸美国 VLESS"
+      - "65. ⚡快 🇺🇸美国 VMESS"
+      - "66. ⚡快 🇺🇸美国 VLESS"
+      - "67. ⚡快 🇺🇸美国 VMESS"
+      - "68. ⚡快 🇺🇸美国 VLESS"
+      - "69. ×弱 🇺🇸美国 VMESS"
+      - "70. ×弱 🇺🇸美国 VMESS"
 
 rules:
   - "GEOIP,CN,DIRECT"
